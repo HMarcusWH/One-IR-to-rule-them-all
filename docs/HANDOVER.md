@@ -1,0 +1,44 @@
+# Research handover
+
+**29 December 2026 · Marcus Hermansson · Soundwoofer Early Access Pack**
+
+## What to preserve
+
+The two folders [pilot](../pilot) and [virt](../virt) contain the research snapshots. The 1,808 WAVs are grouped into [six archives](../audio) for distribution. Run `python tools/unpack.py` from the root to restore the complete original folders. Their original manifests are pinned in [tools/check.py](../tools/check.py). Treat statements in their historical readmes about the location of files as descriptions of the original runs. Each snapshot carries a copy of the same small RE2 runtime so it can be used independently.
+
+| Milestone | What changed | Evidence |
+|---|---|---|
+| Feasibility | Tested an exact gain constraint on synthetic examples | [Engineering brief](Soundwoofer-RE2.pdf) and [Node demo](../tools/soundwoofer-demo.mjs) |
+| Measured library | For each WAV, excluded it from the candidate library and used its samples as a fitting target. Exhausted 24,715,248 source pairs across all targets for the waveform loss | [Report](../pilot/Soundwoofer-RE2-results.pdf), [pair verifier](../pilot/replay/check.mjs), [matches](../pilot/data/matches.csv) |
+| Continuous control | Accounted for waveform cancellation, certified 12 tone palettes and searched shared recording layouts at two resolutions | [Report](../virt/Soundwoofer-Virtual-IRs.pdf), [proof](../virt/audit/METHOD.md), [results](../virt/audit/results.txt) |
+| New cabinet | Apply the fixed seven- and eleven-slot plans before opening the withheld measurements | [Recording sheet](NEXT-SESSION.md), [session tool](../virt/session.py) |
+
+## What follows from the evidence
+
+- The measured stereo waveform space has rank 368 under the documented padding convention. The exact fixed-gain substitution counts concern mixtures of those vectors. A different loss, retiming or an adaptive substitution model can change the answer.
+- The 25-band palette represents every convex combination of normalized dB curves. It requires the recipe for each original label. It covers a continuous mathematical family. It cannot infer an arbitrary room, speaker, angle or unseen microphone from its name.
+- The mic-position study uses the only two complete matching four-mic grids chosen for this test. Within each grid, the model estimates one term per microphone and one per track position for each band. Selection used both complete grids. Numerical predictions use only the selected cells after the layout is frozen.
+- Five of 612 seven-input designs passed at 25 bands. The winning seven reached 2.97 dB when refit at 100 bands. The sole passing eleven-input design at 100 bands omits the Beta 58 start position. See [layout counts](../virt/resolution.csv).
+- The earlier 20% waveform result of 348 is correct for individual targets. Keeping the same recipe inside any blend needs 354. For example, the finite solution for ID 348 has 19.34% relative error alone. Mix 85% of it with 15% of ID 265 and the error reaches 20.60%.
+
+## What the Encabulator checked
+
+The pinned upstream revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4dddfd116173ccdc715a0820f0dfdc2fdd284492). The [adapter](../virt/audit/re2.mjs) checks six Git blob IDs before loading them. In the later study, RE2 verified 2,858 linear programs, two positive definite matrices and 50 quadratic fits, with deliberately invalid witnesses rejected.
+
+| Included module | Role |
+|---|---|
+| [linear-program.mjs](../virt/RE2/companions/proof-runtime/domains/linear-program.mjs) | Minimum projection planning |
+| [certificates.mjs](../virt/RE2/companions/proof-runtime/domains/certificates.mjs) | Linear and quadratic certificate checks |
+| [ldl-verifier.mjs](../virt/RE2/companions/proof-runtime/ldl-verifier.mjs) | Exact matrix factor checks |
+| [exact.mjs](../virt/RE2/companions/proof-runtime/exact.mjs) | Rational arithmetic and dimension limits |
+| [algebra.mjs](../virt/RE2/companions/proof-runtime/domains/algebra.mjs) and [solve-square.mjs](../virt/RE2/companions/proof-runtime/domains/internal/solve-square.mjs) | Linear algebra |
+
+Python supplies PCM decoding, FFT features, candidate search, counting, proofs around the supplied witnesses, grid enumeration and the reference renderer. Browser DSP is implemented separately in JavaScript. No acoustic simulator, neural network or Lean proof is involved. Numerical checks do not determine audibility.
+
+## Inputs and rights
+
+The source pack contains 368 distinct WAVs. The [inventory](../virt/inventory.csv) records the source IDs and hashes. The measured archive stays outside this repository. For exact replay, the original ZIP SHA-256 must equal `8c674f057d0b25db90bb71682a90366ef5947c851d36472810c2c65980e4486a`.
+
+The original pilot results ZIP had SHA-256 `7a57c377dc22afcda3fa30db8ed3602ce04361e5fe035ebfa3ed7c9badf60d26`. The virtual study ZIP had SHA-256 `aaf2a4c5cb58cd1232fa9f7acba173543e15c980bf5925b153a6921dee708f0a`. The unpacked contents are checked against the original file manifests.
+
+The derived audio, measurements, names and models may carry distribution restrictions. Keep the research private until permissions are settled. The bundled RE2 code retains its [LICENSE](../virt/RE2/LICENSE) and [NOTICE](../virt/RE2/NOTICE). This handover makes no claim of market priority.
