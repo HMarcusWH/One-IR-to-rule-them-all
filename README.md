@@ -1,3 +1,5 @@
+![Sansa asks “What can the Encabulator do with impulse responses?” Daenerys replies “Whatever the fuck it wants.”](docs/encabulator-ir.svg)
+
 # One-IR-to-rule-them-all
 
 **How many real cabinet impulse responses do you need to record?**
