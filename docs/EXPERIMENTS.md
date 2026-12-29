@@ -118,3 +118,33 @@ Validate verifies the seal, model and WAV hashes before opening held-out audio. 
 On the [private-pack replay](../benchmarks/phase_validation.json), nine-take template exports peaked at 1.940 dB over six 100-band omissions. Cropping a zero-phase correction at the template boundaries peaked at 4.295 dB. Median relative waveform deviation went from 0.887 for the anchor to 0.794 after correction. The two outside-grid paths used a different, two-endpoint interpolation task. Both missed 2 dB at 100 bands. The split model also missed at 200 and 400 bands. Those resolutions are research diagnostics only.
 
 For a real listening study, use the [ABX protocol](LISTENING.md) with a frozen WAV and its measured counterpart. Preselect comparisons and preserve every completed log. Run `python -m capture abx logs/*.json --out work/listening.json` to validate votes and compute one-sided guessing probabilities with Bonferroni adjustments across the supplied logs. The command cannot establish that a log came from a human or that all planned comparisons are present. No independent full cabinet session or human listening result is included in this replay.
+
+## Detail refinement
+
+A further exploratory search kept the nine-take mask and varied the gains on two orthogonal detail layers. Use `--policy detail` with demo, plan or simulate. It applies (w, α) = (0.9, 0.6) at 25 bands, then (0.7, 0.2) on detail with unit gain up to 50 bands and 0.75 above. Measured values are preserved. The [search record](../benchmarks/detail.json) covers a grid of 240,100 possible settings per layout with gains in {0.25, 0.5, 0.75, 1, 1.25}. Nonnegative layer energy allows early pruning. The eight-take minimum in this grid was 2.145 dB. Exact integer squared margins are recorded for the selected nine-take predictions at both supported resolutions. The search itself is numerical.
+
+| Phase-template WAV, worst hidden RMS | Takes | 25 bands | 100 bands |
+|---|---:|---:|---:|
+| Scalar | 10 | 1.206 | 1.873 |
+| Split | 9 | 1.486 | 1.940 |
+| Detail | 9 | 1.542 | 1.916 |
+
+The detail variant improved the 100-band maximum slightly and worsened the 25-band result. All three are retrospective. At 200 and 400 bands even the detail model exceeded the 2 dB limit. A different resolution partitions the same passband into different power averages.
+
+## Integrated replay
+
+After building the [native adapter dependencies](#native-re2-replay), run the first command for all public experimental checks. The second includes private remeasurement and 12 frozen studio runs. The third is optional and requires a local Lean 4.37.1 installation.
+
+```sh
+python -m capture.study --re2 work/re2
+python -m capture.study --re2 work/re2 --pack /path/to/pack.zip
+python -m capture.formal --re2 work/re2 --lean /path/to/lean
+```
+
+You can combine all three with the two optional flags on `capture.study`. The [complete historical test instructions](REPRODUCE.md) also cover the pair enumeration, browser and archive checks.
+
+The [formal run](../capture/formal.py) sends eight actual first-band normal systems through RE2. For each of two cabinets it uses the ten-take coefficient and the three distinct nine-take corrections on the 100-band grid. These are the additive parts before blending with microphone means. RE2 rebuilds the condition and integral Schur requests from the source. It solves and checks every distinct request with Lean enabled. Identical requests share a replay within this run. [Request hashes and image decisions](../benchmarks/formal_blocks.json) are recorded for comparison. The proof scope is the finite chain bounds, contraction and image tests. RE2 does not certify the acoustic estimator, reconstruction thresholds or a general Boardman convergence result.
+
+## Check the cost of the reduced solve
+
+Run `OPENBLAS_NUM_THREADS=1 python -m benchmarks.time_schur` for seven-repeat medians on synthetic 100-band inputs. Time a new solve and reuse of the extension matrix separately. Both routes reuse the fixed slot design. On the development CPU a 4 × 3 fresh reduced solve took about 26 μs against 18 μs for the direct fit. At 48 × 9 it took about 502 μs against 579 μs. Reusing the matrix dominated both methods for repeated inputs. Timings depend on hardware and BLAS.

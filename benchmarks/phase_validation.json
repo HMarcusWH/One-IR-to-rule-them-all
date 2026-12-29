@@ -173,6 +173,105 @@
     },
     {
       "cabinet": "Marshall",
+      "bands": 25,
+      "policy": "detail",
+      "takes": 9,
+      "passed": {
+        "model_db": true,
+        "phase_db": true,
+        "minimum_db": true
+      },
+      "worst": {
+        "model_db": 1.412727,
+        "phase_db": 1.41054,
+        "minimum_db": 1.412073
+      },
+      "scores": [
+        {
+          "slot": [
+            "Beta58",
+            "start"
+          ],
+          "pack_id": 331,
+          "model_db": 1.412727,
+          "minimum_db": 1.412073,
+          "phase": {
+            "relative_wave": 1.356421,
+            "abs_lag_samples": 2.621174,
+            "db25": 1.41054,
+            "db100": 2.059483
+          },
+          "anchor": {
+            "relative_wave": 1.018994,
+            "abs_lag_samples": 1.846873,
+            "db25": 3.621904,
+            "db100": 4.044804
+          },
+          "cropped": {
+            "relative_wave": 1.080245,
+            "abs_lag_samples": 1.73009,
+            "db25": 1.721354,
+            "db100": 2.605785
+          }
+        },
+        {
+          "slot": [
+            "E906",
+            "middle"
+          ],
+          "pack_id": 337,
+          "model_db": 0.939893,
+          "minimum_db": 0.939877,
+          "phase": {
+            "relative_wave": 0.849144,
+            "abs_lag_samples": 2.098379,
+            "db25": 0.938718,
+            "db100": 1.786602
+          },
+          "anchor": {
+            "relative_wave": 0.877176,
+            "abs_lag_samples": 1.939422,
+            "db25": 1.306969,
+            "db100": 1.978619
+          },
+          "cropped": {
+            "relative_wave": 0.807573,
+            "abs_lag_samples": 1.901767,
+            "db25": 0.732159,
+            "db100": 1.721532
+          }
+        },
+        {
+          "slot": [
+            "SM7B",
+            "start"
+          ],
+          "pack_id": 338,
+          "model_db": 1.315408,
+          "minimum_db": 1.315121,
+          "phase": {
+            "relative_wave": 0.734027,
+            "abs_lag_samples": 0.866604,
+            "db25": 1.31448,
+            "db100": 2.036717
+          },
+          "anchor": {
+            "relative_wave": 0.633814,
+            "abs_lag_samples": 0.351814,
+            "db25": 4.219825,
+            "db100": 4.568682
+          },
+          "cropped": {
+            "relative_wave": 0.683471,
+            "abs_lag_samples": 0.48115,
+            "db25": 2.092299,
+            "db100": 3.399518
+          }
+        }
+      ]
+    },
+    {
+      "cabinet": "Marshall",
       "bands": 100,
       "policy": "ten",
       "takes": 10,
@@ -338,6 +437,105 @@
             "abs_lag_samples": 0.533507,
             "db25": 1.697989,
             "db100": 2.631701
+          }
+        }
+      ]
+    },
+    {
+      "cabinet": "Marshall",
+      "bands": 100,
+      "policy": "detail",
+      "takes": 9,
+      "passed": {
+        "model_db": true,
+        "phase_db": true,
+        "minimum_db": true
+      },
+      "worst": {
+        "model_db": 1.916168,
+        "phase_db": 1.915714,
+        "minimum_db": 1.916046
+      },
+      "scores": [
+        {
+          "slot": [
+            "Beta58",
+            "start"
+          ],
+          "pack_id": 331,
+          "model_db": 1.685158,
+          "minimum_db": 1.685219,
+          "phase": {
+            "relative_wave": 1.405507,
+            "abs_lag_samples": 2.830888,
+            "db25": 1.119074,
+            "db100": 1.684286
+          },
+          "anchor": {
+            "relative_wave": 1.018994,
+            "abs_lag_samples": 1.846873,
+            "db25": 3.621904,
+            "db100": 4.044804
+          },
+          "cropped": {
+            "relative_wave": 1.00086,
+            "abs_lag_samples": 1.717468,
+            "db25": 1.353665,
+            "db100": 1.776482
+          }
+        },
+        {
+          "slot": [
+            "E906",
+            "middle"
+          ],
+          "pack_id": 337,
+          "model_db": 1.725977,
+          "minimum_db": 1.725775,
+          "phase": {
+            "relative_wave": 0.844689,
+            "abs_lag_samples": 2.146587,
+            "db25": 0.806989,
+            "db100": 1.72625
+          },
+          "anchor": {
+            "relative_wave": 0.877176,
+            "abs_lag_samples": 1.939422,
+            "db25": 1.306969,
+            "db100": 1.978619
+          },
+          "cropped": {
+            "relative_wave": 0.808419,
+            "abs_lag_samples": 1.811162,
+            "db25": 0.706136,
+            "db100": 1.4095
+          }
+        },
+        {
+          "slot": [
+            "SM7B",
+            "start"
+          ],
+          "pack_id": 338,
+          "model_db": 1.916168,
+          "minimum_db": 1.916046,
+          "phase": {
+            "relative_wave": 0.728124,
+            "abs_lag_samples": 0.893012,
+            "db25": 1.358886,
+            "db100": 1.915714
+          },
+          "anchor": {
+            "relative_wave": 0.633814,
+            "abs_lag_samples": 0.351814,
+            "db25": 4.219825,
+            "db100": 4.568682
+          },
+          "cropped": {
+            "relative_wave": 0.689104,
+            "abs_lag_samples": 0.56494,
+            "db25": 1.632425,
+            "db100": 2.600879
           }
         }
       ]
@@ -515,6 +713,105 @@
     },
     {
       "cabinet": "Peavey",
+      "bands": 25,
+      "policy": "detail",
+      "takes": 9,
+      "passed": {
+        "model_db": true,
+        "phase_db": true,
+        "minimum_db": true
+      },
+      "worst": {
+        "model_db": 1.544817,
+        "phase_db": 1.54246,
+        "minimum_db": 1.544584
+      },
+      "scores": [
+        {
+          "slot": [
+            "Beta58",
+            "start"
+          ],
+          "pack_id": 344,
+          "model_db": 1.544817,
+          "minimum_db": 1.544584,
+          "phase": {
+            "relative_wave": 0.94288,
+            "abs_lag_samples": 2.024275,
+            "db25": 1.54246,
+            "db100": 2.748438
+          },
+          "anchor": {
+            "relative_wave": 1.085746,
+            "abs_lag_samples": 2.974769,
+            "db25": 3.373201,
+            "db100": 4.295252
+          },
+          "cropped": {
+            "relative_wave": 1.072987,
+            "abs_lag_samples": 2.974769,
+            "db25": 3.373198,
+            "db100": 4.295238
+          }
+        },
+        {
+          "slot": [
+            "E906",
+            "middle"
+          ],
+          "pack_id": 350,
+          "model_db": 0.844274,
+          "minimum_db": 0.84415,
+          "phase": {
+            "relative_wave": 0.369465,
+            "abs_lag_samples": 0.927352,
+            "db25": 0.843127,
+            "db100": 1.920679
+          },
+          "anchor": {
+            "relative_wave": 0.392847,
+            "abs_lag_samples": 0.846236,
+            "db25": 1.461928,
+            "db100": 2.432774
+          },
+          "cropped": {
+            "relative_wave": 0.370574,
+            "abs_lag_samples": 0.864225,
+            "db25": 0.828131,
+            "db100": 2.119349
+          }
+        },
+        {
+          "slot": [
+            "SM7B",
+            "start"
+          ],
+          "pack_id": 351,
+          "model_db": 1.168313,
+          "minimum_db": 1.16821,
+          "phase": {
+            "relative_wave": 0.644405,
+            "abs_lag_samples": 1.045349,
+            "db25": 1.165437,
+            "db100": 1.715161
+          },
+          "anchor": {
+            "relative_wave": 0.896867,
+            "abs_lag_samples": 2.182423,
+            "db25": 4.17957,
+            "db100": 4.412326
+          },
+          "cropped": {
+            "relative_wave": 0.846342,
+            "abs_lag_samples": 2.138118,
+            "db25": 1.159562,
+            "db100": 1.790688
+          }
+        }
+      ]
+    },
+    {
+      "cabinet": "Peavey",
       "bands": 100,
       "policy": "ten",
       "takes": 10,
@@ -683,6 +980,105 @@
           }
         }
       ]
+    },
+    {
+      "cabinet": "Peavey",
+      "bands": 100,
+      "policy": "detail",
+      "takes": 9,
+      "passed": {
+        "model_db": true,
+        "phase_db": true,
+        "minimum_db": true
+      },
+      "worst": {
+        "model_db": 1.915603,
+        "phase_db": 1.915577,
+        "minimum_db": 1.91561
+      },
+      "scores": [
+        {
+          "slot": [
+            "Beta58",
+            "start"
+          ],
+          "pack_id": 344,
+          "model_db": 1.915603,
+          "minimum_db": 1.91561,
+          "phase": {
+            "relative_wave": 0.859943,
+            "abs_lag_samples": 1.804501,
+            "db25": 1.377323,
+            "db100": 1.915577
+          },
+          "anchor": {
+            "relative_wave": 1.085746,
+            "abs_lag_samples": 2.974769,
+            "db25": 3.373201,
+            "db100": 4.295252
+          },
+          "cropped": {
+            "relative_wave": 1.072987,
+            "abs_lag_samples": 2.974769,
+            "db25": 3.373198,
+            "db100": 4.295238
+          }
+        },
+        {
+          "slot": [
+            "E906",
+            "middle"
+          ],
+          "pack_id": 350,
+          "model_db": 1.396015,
+          "minimum_db": 1.396037,
+          "phase": {
+            "relative_wave": 0.293407,
+            "abs_lag_samples": 0.553792,
+            "db25": 1.108257,
+            "db100": 1.395396
+          },
+          "anchor": {
+            "relative_wave": 0.392847,
+            "abs_lag_samples": 0.846236,
+            "db25": 1.461928,
+            "db100": 2.432774
+          },
+          "cropped": {
+            "relative_wave": 0.342841,
+            "abs_lag_samples": 0.876215,
+            "db25": 1.390506,
+            "db100": 1.736229
+          }
+        },
+        {
+          "slot": [
+            "SM7B",
+            "start"
+          ],
+          "pack_id": 351,
+          "model_db": 1.813588,
+          "minimum_db": 1.813523,
+          "phase": {
+            "relative_wave": 0.605502,
+            "abs_lag_samples": 0.886077,
+            "db25": 1.309973,
+            "db100": 1.812941
+          },
+          "anchor": {
+            "relative_wave": 0.896867,
+            "abs_lag_samples": 2.182423,
+            "db25": 4.17957,
+            "db100": 4.412326
+          },
+          "cropped": {
+            "relative_wave": 0.866688,
+            "abs_lag_samples": 2.246692,
+            "db25": 1.274065,
+            "db100": 1.712454
+          }
+        }
+      ]
     }
   ],
   "resolution": [
@@ -692,7 +1088,8 @@
       "additive": 1.631239,
       "same_mic": 4.529483,
       "quarter": 1.40673,
-      "split": 1.363584
+      "split": 1.363584,
+      "detail": 1.412727
     },
     {
       "bands": 25,
@@ -700,7 +1097,8 @@
       "additive": 1.593991,
       "same_mic": 4.877444,
       "quarter": 1.434546,
-      "split": 1.487959
+      "split": 1.487959,
+      "detail": 1.544817
     },
     {
       "bands": 50,
@@ -708,7 +1106,8 @@
       "additive": 2.225252,
       "same_mic": 4.707906,
       "quarter": 1.991083,
-      "split": 1.70822
+      "split": 1.70822,
+      "detail": 1.714
     },
     {
       "bands": 50,
@@ -716,7 +1115,8 @@
       "additive": 2.035894,
       "same_mic": 5.026079,
       "quarter": 1.791078,
-      "split": 1.685302
+      "split": 1.685302,
+      "detail": 1.671794
     },
     {
       "bands": 100,
@@ -724,7 +1124,8 @@
       "additive": 2.447816,
       "same_mic": 4.803388,
       "quarter": 2.266565,
-      "split": 1.930996
+      "split": 1.930996,
+      "detail": 1.916168
     },
     {
       "bands": 100,
@@ -732,7 +1133,8 @@
       "additive": 2.357445,
       "same_mic": 5.2236,
       "quarter": 2.174903,
-      "split": 1.939751
+      "split": 1.939751,
+      "detail": 1.915603
     },
     {
       "bands": 200,
@@ -740,7 +1142,8 @@
       "additive": 3.119979,
       "same_mic": 4.970752,
       "quarter": 2.973821,
-      "split": 2.408507
+      "split": 2.408507,
+      "detail": 2.349982
     },
     {
       "bands": 200,
@@ -748,7 +1151,8 @@
       "additive": 2.63427,
       "same_mic": 5.412559,
       "quarter": 2.494675,
-      "split": 2.289006
+      "split": 2.289006,
+      "detail": 2.211089
     },
     {
       "bands": 400,
@@ -756,7 +1160,8 @@
       "additive": 3.087391,
       "same_mic": 5.099209,
       "quarter": 2.958722,
-      "split": 2.502855
+      "split": 2.502855,
+      "detail": 2.409714
     },
     {
       "bands": 400,
@@ -764,7 +1169,8 @@
       "additive": 2.884736,
       "same_mic": 5.587491,
       "quarter": 2.760326,
-      "split": 2.578905
+      "split": 2.578905,
+      "detail": 2.452324
     }
   ],
   "external_tracks": [

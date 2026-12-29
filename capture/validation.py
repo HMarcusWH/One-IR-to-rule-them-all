@@ -17,7 +17,7 @@ from .phase import interpolate
 from .planner import rms
 from .replay import OUT, cab, idx, read_csv
 from .resynthesis import anchor, match, metrics
-from .scales import NINE, models
+from .scales import NINE, detail_model, models
 from .transfer import GRID, TEN
 from .trials import SITES, freeze, validate
 
@@ -29,6 +29,7 @@ def sweep(wavs):
         grid = np.array([[profile(44100,wavs[j],bands) for j in row] for row in idx])
         for k, name in enumerate(cab):
             q = models(GRID,NINE,grid[k,list(NINE)],grid[1-k])
+            q["detail"] = detail_model(GRID,NINE,grid[k,list(NINE)],grid[1-k])
             result.append(dict(bands=bands, cabinet=name, **{
                 key: round(float(rms(curves-grid[k]).max()),6) for key,curves in q.items()}))
     return result
@@ -59,7 +60,7 @@ def other_tracks(wavs):
 
 
 def run_trial(pack, wavs, k, bands, policy):
-    ids = NINE if policy == "split" else TEN
+    ids = TEN if policy == "ten" else NINE
     refrows = read_csv(OUT/"slots"/(cab[1-k]+".csv"))
     rows = read_csv(OUT/"slots"/(cab[k]+".csv"))
     with tempfile.TemporaryDirectory() as tmp:
@@ -123,7 +124,7 @@ def main():
     args = parser.parse_args()
     wavs = wav_bank(args.pack)
     trials = [run_trial(args.pack,wavs,k,b,policy)
-              for k in range(2) for b in (25,100) for policy in ("ten","split")]
+              for k in range(2) for b in (25,100) for policy in ("ten","split","detail")]
     data = dict(trials=trials, resolution=sweep(wavs), external_tracks=other_tracks(wavs),
                 independent_full_grids=0, human_sessions=0)
     compare(data, "phase_validation.json", args.out)

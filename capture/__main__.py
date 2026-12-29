@@ -20,7 +20,7 @@ def parser():
                        help="Number of level-normalized frequency bands (default 25)")
 
     def policy(p):
-        p.add_argument("--policy", choices=["classic", "ten", "split", "ambiguity"], default="classic",
+        p.add_argument("--policy", choices=["classic", "ten", "split", "detail", "ambiguity"], default="classic",
                        help="Classic, fixed ten, fixed multiscale nine or active query")
         p.add_argument("--re2", type=Path, help="Verify ambiguity decisions with a pinned checkout")
         p.add_argument("--alpha", type=float, help="ten correction in [0,1], default 0.25")

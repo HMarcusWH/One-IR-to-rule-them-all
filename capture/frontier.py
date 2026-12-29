@@ -12,7 +12,7 @@ from .bounds import X, inverse
 from .engine import Engine
 from .planner import Planner, acquire, rms
 from .replay import cab, dataset
-from .scales import NINE, Split, coarse, models, weights
+from .scales import NINE, Split, coarse, detail_model, models, weights
 from .session import evaluate
 from .transfer import GRID, Transfer
 
@@ -53,7 +53,7 @@ def search(grid, size):
                 worst_db=round(best[0], 6), hidden=best[1], broad_tenths=best[2], detail_tenths=best[3])
 
 
-def check_nine(grid):
+def check_nine(grid, shrink=False):
     """Independent integer calculation of the selected split fit and its threshold margins."""
     d, V, _ = inverse(NINE)
     ids = list(NINE)
@@ -70,12 +70,23 @@ def check_nine(grid):
     length = grid.shape[-1]//25
     e = length*detail+(broad-detail).reshape(2, 12, 25, length).sum(-1).repeat(length, axis=-1)
     scale = D*100*10000*length
+    if shrink:
+        broad = 90*u+10*v - 54*u[::-1]-6*v[::-1]
+        detail = 70*u+30*v - 14*u[::-1]-6*v[::-1]
+        e = length*detail+(broad-detail).reshape(2,12,25,length).sum(-1).repeat(length,axis=-1)
+        if length == 4:
+            # At 100 bands shrink the fine pair contrast of the prediction by 1/4.
+            pred = 100*D*z-detail
+            contrast = pred-pred.reshape(2,12,50,2)[:,:,:,::-1].reshape(pred.shape)
+            e = 2*e+contrast
+            scale *= 2
     err = e[:, [0,4,6]]
     margins = grid.shape[-1]*(2*scale)**2 - (err*err).sum(axis=-1)
     if np.min(margins) < 0:
         raise ValueError("Selected nine-take witness failed")
     for k in range(2):
-        q = models(GRID, NINE, grid[k, ids], grid[1-k])["split"]
+        args = (GRID, NINE, grid[k, ids], grid[1-k])
+        q = detail_model(*args) if shrink else models(*args)["split"]
         np.testing.assert_allclose((grid[k]-q)[[0,4,6]], err[k].astype(float)/scale, atol=1e-10, rtol=0)
     return dict(scale=scale, squared_margins=margins.tolist())
 

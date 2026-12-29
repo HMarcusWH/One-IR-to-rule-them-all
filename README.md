@@ -7,7 +7,9 @@
 
 [Four-page Soundwoofer brief](research/Soundwoofer-Capture-Study.pdf) · [Interactive replay](lab/Capture-Replay.html) · [Studio guide](docs/PLANNER.md) · [Paper](research/PAPER.md) · [Benchmarks](benchmarks/README.md)
 
-**New experiment** · [Nine-take multiscale capture, phase-aware export and RE2 checks](docs/EXPERIMENTS.md) passed a 2 dB threshold at 100 bands on the two known grids. The worst stereo export was 1.940 dB. We chose the layout and parameters using both cabinets. Independent recording and listening tests are pending.
+**New experiment** · [Nine-take multiscale capture, phase-aware export and RE2 checks](docs/EXPERIMENTS.md) passed a 2 dB threshold at 100 bands on the two known grids. The three-scale variant peaked at 1.916 dB on six stereo exports. We chose the layout and parameters using both cabinets. Independent recording and listening tests are pending.
+
+Try the experimental layout with `python -m capture demo --policy detail --bands 100 --out work/detail`. For the complete workflow see the [replay instructions](docs/EXPERIMENTS.md#integrated-replay).
 
 ## Original pilot
 

@@ -37,14 +37,17 @@ class Engine:
             raise ValueError("Mismatched RE2 source or native catalogue")
         self.call = shtuka.shtuka
 
-    def prove(self, operation, data):
+    def checked(self, operation, data):
         solved = self.call("solve", operation, data)
         replay = self.call("check", operation, data, solved["evidence"])
         if not replay["verified"] or replay != solved:
             raise ValueError("RE2 replay mismatch")
-        return solved["evidence"]["result"]
+        return replay
 
-    def normal_block(self, H, rhs):
+    def prove(self, operation, data):
+        return self.checked(operation, data)["evidence"]["result"]
+
+    def normal_block(self, H, rhs, handoffs=None):
         """One unit entry eliminates one variable over Z. Others filter one page later."""
         n = len(H)
         pivot = next(i for i, x in enumerate(H[0]) if x == 1)
@@ -52,8 +55,11 @@ class Engine:
                       differentials=[H.astype(str).tolist()], degree=0,
                       pivot=dict(rows=[0], columns=[pivot]), rhs=list(map(str, rhs)),
                       index=dict(assembly="direct_sum", linear=[[1]*n]*2, absolute=[[0]*n]*2))
-        answer = self.prove("compressed_tower", dict(source=source, block=0, step=4,
-                                                    stable_by=2, chain_at_most=1))
+        proof = self.checked("compressed_tower", dict(source=source, block=0, step=4,
+                                                     stable_by=2, chain_at_most=1))
+        if handoffs is not None:
+            handoffs.update(proof["handoffs"])
+        answer = proof["evidence"]["result"]
         summary = answer["subject"]["summary"].copy()
         for name in ("original", "reduced"):
             side = answer[name]
