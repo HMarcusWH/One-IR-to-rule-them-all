@@ -62,3 +62,27 @@ class Engine:
             summary[name] = dict(pages=side["active_pages"], bound=side["chain_bound"],
                                  translation=side["translation"]["summary"])
         return summary
+
+    def distinguish(self, bins, costs, observed):
+        """Realize the finite slot table as shift-register models for RE2's menu verifier."""
+        import importlib.util
+        if not hasattr(self, "_menu"):
+            path = self.root/"companions/discovery/distinguish_models.py"
+            spec = importlib.util.spec_from_file_location("ir_menu", path)
+            self._menu = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(self._menu)
+        n = len(next(iter(bins.values())))
+        shift = [[str(int(j == i+1)) for j in range(n)] for i in range(n)]
+        candidates = [dict(id=name, model=dict(matrix=shift, output=["1"]+["0"]*(n-1),
+                                              initial=list(map(str, values))))
+                      for name, values in bins.items()]
+        problem = dict(format="encabulator/distinguish-models-problem-v1", prefix=[],
+                       observations=[[i, "0"] for i in observed], candidates=candidates,
+                       menu=[dict(id=str(j), index=j, cost=str(cost)) for j,cost in costs.items()])
+        evidence = self._menu.propose(problem)
+        self._menu.checker().check(problem, evidence)
+        if evidence["status"] == "indistinguishable_on_menu":
+            return None
+        if evidence["status"] != "optimal":
+            raise ValueError("Incomplete RE2 menu search")
+        return int(evidence["chosen"]["query"])

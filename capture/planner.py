@@ -101,10 +101,13 @@ class Planner:
     def initial_layout(self):
         return seed_layout(self.X, self.reference)
 
+    def extension(self, ids, y):
+        return fit(self.X, ids, y)
+
     def estimate(self, ids, y):
         """Residual scale, locally shrunk by two global residual degrees of freedom."""
         X = self.X
-        predicted, W = fit(X, ids, y)
+        predicted, W = self.extension(ids, y)
         resid = (rms(y - predicted[list(ids)])) ** 2
         df = len(ids) - X.shape[1]
         if df < 1:
@@ -150,7 +153,7 @@ class Planner:
             if max(old.values()) <= self.tolerance and self.largest(old) == ids[-1]:
                 guard = float(rms(previous[ids[-1]] - y[-1]))
         candidate = self.largest(scores)
-        if scores[candidate] > self.tolerance:
+        if max(scores.values()) > self.tolerance:
             return Decision("measure", candidate, scores, prediction, guard)
         if guard is not None and guard <= self.tolerance:
             return Decision("provisional_stop", None, scores, prediction, guard)

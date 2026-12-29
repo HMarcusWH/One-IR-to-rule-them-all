@@ -1,0 +1,821 @@
+{
+  "search": [
+    {
+      "takes": 8,
+      "layouts": 456,
+      "pairs_per_layout": 9604,
+      "passing_layouts": 0,
+      "worst_db": 2.152739,
+      "hidden": [
+        2,
+        3,
+        6,
+        10
+      ],
+      "broad_tenths": [
+        9,
+        0
+      ],
+      "detail_tenths": [
+        2,
+        2
+      ]
+    },
+    {
+      "takes": 9,
+      "layouts": 216,
+      "pairs_per_layout": 9604,
+      "passing_layouts": 1,
+      "worst_db": 1.939751,
+      "hidden": [
+        0,
+        4,
+        6
+      ],
+      "broad_tenths": [
+        9,
+        5
+      ],
+      "detail_tenths": [
+        6,
+        2
+      ]
+    }
+  ],
+  "witness": {
+    "25": {
+      "scale": 132000000,
+      "squared_margins": [
+        [
+          977392406691385425,
+          1355715796618043100,
+          932461941307372425
+        ],
+        [
+          777972134467940850,
+          1442801984606447400,
+          1118958250399214850
+        ]
+      ]
+    },
+    "100": {
+      "scale": 528000000,
+      "squared_margins": [
+        [
+          31190399963868954996,
+          30833440280521316064,
+          7562120419178325396
+        ],
+        [
+          6617345942076986268,
+          58132234190491122960,
+          12700719810515206908
+        ]
+      ]
+    }
+  },
+  "runs": [
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "policy": "classic",
+      "takes": 9,
+      "order": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        10,
+        11,
+        2,
+        6
+      ],
+      "outcome": "pass",
+      "worst_db": 1.648256,
+      "same_mask_db": {
+        "additive": 1.648256,
+        "same_mic": 4.221589,
+        "quarter": 1.645376,
+        "split": 1.636689
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "policy": "ten",
+      "takes": 10,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.175168,
+      "same_mask_db": {
+        "additive": 1.288174,
+        "same_mic": 3.574117,
+        "quarter": 1.175168,
+        "split": 1.241447
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "policy": "split",
+      "takes": 9,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.363584,
+      "exported_db": 1.363359,
+      "same_mask_db": {
+        "additive": 1.631239,
+        "same_mic": 4.529483,
+        "quarter": 1.40673,
+        "split": 1.363584
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "policy": "active",
+      "takes": 9,
+      "order": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        10,
+        11,
+        2,
+        6
+      ],
+      "outcome": "pass",
+      "worst_db": 1.636689,
+      "exported_db": 1.636606,
+      "same_mask_db": {
+        "additive": 1.648256,
+        "same_mic": 4.221589,
+        "quarter": 1.645376,
+        "split": 1.636689
+      },
+      "menu": [
+        [
+          7,
+          2,
+          1
+        ],
+        [
+          8,
+          6,
+          2
+        ],
+        [
+          9,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "policy": "active_cold",
+      "takes": 8,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7
+      ],
+      "outcome": "fail",
+      "worst_db": 2.460532,
+      "exported_db": 2.460578,
+      "same_mask_db": {
+        "additive": 2.419839,
+        "same_mic": 4.221589,
+        "quarter": 2.419839,
+        "split": 2.460532
+      },
+      "menu": [
+        [
+          7,
+          7,
+          2
+        ],
+        [
+          8,
+          9,
+          2
+        ]
+      ]
+    },
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "policy": "cold",
+      "takes": 8,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7
+      ],
+      "outcome": "fail",
+      "worst_db": 2.419839,
+      "same_mask_db": {
+        "additive": 2.419839,
+        "same_mic": 4.221589,
+        "quarter": 2.419839,
+        "split": 2.460532
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "policy": "classic",
+      "takes": 9,
+      "order": [
+        0,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        4,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.460989,
+      "same_mask_db": {
+        "additive": 1.460989,
+        "same_mic": 4.877444,
+        "quarter": 1.483266,
+        "split": 1.550115
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "policy": "ten",
+      "takes": 10,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.207808,
+      "same_mask_db": {
+        "additive": 1.153922,
+        "same_mic": 4.352913,
+        "quarter": 1.207808,
+        "split": 1.295503
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "policy": "split",
+      "takes": 9,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.487959,
+      "exported_db": 1.487727,
+      "same_mask_db": {
+        "additive": 1.593991,
+        "same_mic": 4.877444,
+        "quarter": 1.434546,
+        "split": 1.487959
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "policy": "active",
+      "takes": 9,
+      "order": [
+        0,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        4,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.550115,
+      "exported_db": 1.550128,
+      "same_mask_db": {
+        "additive": 1.460989,
+        "same_mic": 4.877444,
+        "quarter": 1.483266,
+        "split": 1.550115
+      },
+      "menu": [
+        [
+          7,
+          4,
+          1
+        ],
+        [
+          8,
+          11,
+          1
+        ],
+        [
+          9,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "policy": "active_cold",
+      "takes": 8,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7
+      ],
+      "outcome": "pass",
+      "worst_db": 1.83395,
+      "exported_db": 1.833842,
+      "same_mask_db": {
+        "additive": 1.905382,
+        "same_mic": 4.549215,
+        "quarter": 1.905382,
+        "split": 1.83395
+      },
+      "menu": [
+        [
+          7,
+          7,
+          2
+        ],
+        [
+          8,
+          8,
+          2
+        ]
+      ]
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "policy": "cold",
+      "takes": 8,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7
+      ],
+      "outcome": "pass",
+      "worst_db": 1.905382,
+      "same_mask_db": {
+        "additive": 1.905382,
+        "same_mic": 4.549215,
+        "quarter": 1.905382,
+        "split": 1.83395
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "policy": "classic",
+      "takes": 12,
+      "order": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        9,
+        11,
+        1,
+        10,
+        2,
+        6,
+        5
+      ],
+      "outcome": "full_grid"
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "policy": "ten",
+      "takes": 10,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.868186,
+      "same_mask_db": {
+        "additive": 2.058165,
+        "same_mic": 4.064156,
+        "quarter": 1.868186,
+        "split": 1.666969
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "policy": "split",
+      "takes": 9,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.930996,
+      "exported_db": 1.930938,
+      "same_mask_db": {
+        "additive": 2.447816,
+        "same_mic": 4.803388,
+        "quarter": 2.266565,
+        "split": 1.930996
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "policy": "active",
+      "takes": 12,
+      "order": [
+        0,
+        3,
+        4,
+        7,
+        8,
+        9,
+        11,
+        1,
+        10,
+        2,
+        6,
+        5
+      ],
+      "outcome": "full_grid",
+      "menu": [
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          10,
+          1
+        ],
+        [
+          9,
+          2,
+          1
+        ],
+        [
+          10,
+          6,
+          1
+        ],
+        [
+          11,
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "policy": "active_cold",
+      "takes": 12,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7,
+        2,
+        9,
+        8,
+        4
+      ],
+      "outcome": "full_grid",
+      "menu": [
+        [
+          7,
+          7,
+          2
+        ],
+        [
+          8,
+          2,
+          2
+        ],
+        [
+          9,
+          9,
+          2
+        ],
+        [
+          10,
+          8,
+          2
+        ],
+        [
+          11,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "policy": "cold",
+      "takes": 12,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7,
+        2,
+        9,
+        8,
+        4
+      ],
+      "outcome": "full_grid"
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "policy": "classic",
+      "takes": 12,
+      "order": [
+        0,
+        1,
+        4,
+        6,
+        8,
+        10,
+        11,
+        3,
+        5,
+        7,
+        9,
+        2
+      ],
+      "outcome": "full_grid"
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "policy": "ten",
+      "takes": 10,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.87339,
+      "same_mask_db": {
+        "additive": 1.873801,
+        "same_mic": 4.708614,
+        "quarter": 1.87339,
+        "split": 1.971482
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "policy": "split",
+      "takes": 9,
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "outcome": "pass",
+      "worst_db": 1.939751,
+      "exported_db": 1.939738,
+      "same_mask_db": {
+        "additive": 2.357445,
+        "same_mic": 5.2236,
+        "quarter": 2.174903,
+        "split": 1.939751
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "policy": "active",
+      "takes": 12,
+      "order": [
+        0,
+        1,
+        4,
+        6,
+        8,
+        10,
+        11,
+        3,
+        5,
+        7,
+        9,
+        2
+      ],
+      "outcome": "full_grid",
+      "menu": [
+        [
+          7,
+          3,
+          1
+        ],
+        [
+          8,
+          5,
+          1
+        ],
+        [
+          9,
+          7,
+          1
+        ],
+        [
+          10,
+          9,
+          1
+        ],
+        [
+          11,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "policy": "active_cold",
+      "takes": 12,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7,
+        8,
+        9,
+        2,
+        4
+      ],
+      "outcome": "full_grid",
+      "menu": [
+        [
+          7,
+          7,
+          2
+        ],
+        [
+          8,
+          8,
+          2
+        ],
+        [
+          9,
+          9,
+          2
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          11,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "policy": "cold",
+      "takes": 12,
+      "order": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        7,
+        8,
+        9,
+        2,
+        4
+      ],
+      "outcome": "full_grid"
+    }
+  ]
+}
