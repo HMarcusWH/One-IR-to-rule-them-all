@@ -1,0 +1,9 @@
+{
+  "connected_masks": 1794,
+  "disconnected_masks": 2300,
+  "connected_rows": 8268,
+  "partial_rows": 4200,
+  "partial_passes": 62,
+  "blind_rows": 12096,
+  "table_sha256": "a7eba24d3bcb6e508873d6c7e1e6a1b721690b45dd5cf313a39a54a3f2d0ba6e"
+}

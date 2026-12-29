@@ -1,0 +1,76 @@
+{
+  "cabinet": "Marshall",
+  "band_index": 0,
+  "bands": 100,
+  "model": "detail-broad",
+  "membership": false,
+  "claim": {
+    "scope": "joint_checked_premises",
+    "operation": "compressed_tower",
+    "input_sha256": "dd28f168484d4bb554a273c69c2e06cc18983f7be58023e06f29b9fb6ee69e3b",
+    "schedule_pin": "5af18f89c08a85b6b2a9205eaf7be56d4141b6abcbdd2c85b4b4478abfbece3e",
+    "schedules": [
+      {
+        "goal_sha256": "1ec65378743d5fa352a80f8494724f1366edb0c6aefa3e91bdb8002c7b2b34e7",
+        "gaps": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stable_from": 2,
+        "survivors": 0
+      },
+      {
+        "goal_sha256": "dbfbc47da429cdc1e38ad7822b27552e10a47693747841ce71e6394dd8243df3",
+        "gaps": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stable_from": 2,
+        "survivors": 0
+      }
+    ],
+    "premises": {
+      "original_conditions": {
+        "formal": true,
+        "scope": "specified_integral_family",
+        "objective_met": true,
+        "proof_sha256": "26ef0cbf8c2950088ad7af5bf958636500dfe5abe40020e5f03718dc154df689",
+        "rule": "derive_conditions_v1"
+      },
+      "reduced_conditions": {
+        "formal": true,
+        "scope": "specified_integral_family",
+        "objective_met": true,
+        "proof_sha256": "e752b2067810fd10e9f29c904fd011c9bc8af3cec5c8052288b564efd13b52e5",
+        "rule": "derive_conditions_v1"
+      },
+      "integral_schur": {
+        "formal": true,
+        "scope": "integral_filtered_complex",
+        "objective_met": true,
+        "proof_sha256": "6773314a59a8412b924ea9197733b91ce12bc98fda89424342b2fbdd0bff51fd",
+        "rule": "integral_schur_v1"
+      }
+    },
+    "premises_met": true,
+    "outstanding": [
+      {
+        "witness": 0,
+        "side": "original",
+        "obligation": "theorem_8_2"
+      },
+      {
+        "witness": 0,
+        "side": "reduced",
+        "obligation": "theorem_8_2"
+      }
+    ]
+  }
+}

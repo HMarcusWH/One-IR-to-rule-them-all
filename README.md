@@ -2,56 +2,49 @@
 
 # One-IR-to-rule-them-all
 
-**How many real cabinet impulse responses do you need to record?**
+**Record a guitar or bass cabinet, predict missing microphone positions and export filters you can play through.**
 
 [![Verification](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml)
-[Apache-2.0 code](LICENSE) · [Data terms](DATA_LICENSE.md)
+[Guides](docs/README.md) · [Results](benchmarks/README.md) · [Roadmap](Roadmap/README.md) · [Contribute](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · [Data terms](DATA_LICENSE.md)
 
-[Four-page Soundwoofer brief](research/Soundwoofer-Capture-Study.pdf) · [Interactive replay](lab/Capture-Replay.html) · [Studio guide](docs/PLANNER.md) · [Paper](research/PAPER.md) · [Benchmarks](benchmarks/README.md)
+A cabinet impulse response (IR) is a short audio file that captures how a speaker and microphone color a signal. Load it in a convolution effect after an amp model to hear that sound. One-IR asks how many real recordings you need and what you lose when you estimate the rest.
 
-**New experiment** · [Nine-take multiscale capture, phase-aware export and RE2 checks](docs/EXPERIMENTS.md) passed a 2 dB threshold at 100 bands on the two known grids. The three-scale variant peaked at 1.916 dB on six stereo exports. We chose the layout and parameters using both cabinets. Independent recording and listening tests are pending.
-
-Try the experimental layout with `python -m capture demo --policy detail --bands 100 --out work/detail`. For the complete workflow see the [replay instructions](docs/EXPERIMENTS.md#integrated-replay).
-
-## Original pilot
-
-The planner stopped at **9 of 12 recordings** on both guitar cabinets in the Soundwoofer pilot. Each run used the other cabinet as a complete reference. That costs **21 recordings for a reference and one target**, saving three of 24. All six predicted positions passed the 2 dB test.
-
-![The Marshall and Peavey capture orders. Each cabinet used seven initial recordings and two additional takes. The three withheld errors per cabinet ranged from 1.20 to 1.65 dB.](docs/capture-map.svg)
-
-The numbers show recording order. The dB values show errors measured after the planner stopped. [Inspect the six predictions and the cold-start failure](benchmarks/held_out.csv).
+| I want to… | Start here |
+| --- | --- |
+| Hear it on my rig | [Try the offline tools](#try-it-in-a-browser) or [pick a ready-made WAV](audio/README.md) |
+| Capture my own cabinet | [Studio guide](docs/PLANNER.md) and [blank recording sheet](benchmarks/slots/template.csv) |
+| Understand the evidence | [Four-page brief](research/Soundwoofer-Capture-Study.pdf), [paper](research/PAPER.md) and [current experiments](docs/EXPERIMENTS.md) |
+| Work on the software | [Code map](docs/README.md#repository-map), [test guide](tests/README.md) and [build specifications](Roadmap/README.md#build-order) |
 
 ## Try it in a browser
 
-[Download the repository ZIP](https://github.com/HMarcusWH/One-IR-to-rule-them-all/archive/refs/heads/main.zip), extract it and open any of these HTML files locally. You can also download a single file with GitHub’s **Download raw file** button. They work offline in a modern browser. No installation or source pack is needed.
+[Download the repository ZIP](https://github.com/HMarcusWH/One-IR-to-rule-them-all/archive/refs/heads/main.zip), extract it and open one of these HTML files locally. You can also use GitHub’s **Download raw file** button for a single page. Each runs offline without Python or the source pack.
 
-| Open | Try this |
-|---|---|
-| [Capture replay](lab/Capture-Replay.html) | Start on Marshall. Go back one take to see why eight looked promising. Select **Cold** to find the missed SM7B position. Click an unrecorded slot to export its predicted WAV. |
-| [Virtual IR lab](virt/Soundwoofer-IR-Lab.html) | Move the mic along the speaker. Compare the fixed seven- and eleven-recording plans. Switch to **Tone blend** to mix two of 368 source profiles. |
-| [Blind listening test](lab/abx.html) | Load a dry guitar or bass take and two IRs, or two rendered clips. Complete 16 trials and save a private log. [Listening protocol](docs/LISTENING.md) |
+| Open | First thing to try |
+| --- | --- |
+| [Virtual IR lab](virt/Soundwoofer-IR-Lab.html) | Move the mic along the speaker. Try **Tone blend** with two of 368 profiles and export a WAV. |
+| [Capture replay](lab/Capture-Replay.html) | Step back one take on Marshall. Switch to **Cold** to find the missed SM7B slot. Click an unrecorded position to export its prediction. |
+| [Blind listening test](lab/abx.html) | Load a dry recording with two IRs, or two finished clips. Run 16 trials and save a private log. [How to listen](docs/LISTENING.md) |
 
-Use the exported mono 24-bit / 44.1 kHz WAVs in a convolution effect. These filters model spectral shape. Original phase, gain, timing and stereo detail are outside that model.
+Browser exports model spectral shape as mono 24-bit / 44.1 kHz filters. For stereo exports using a recorded phase template, see [frozen trials](docs/EXPERIMENTS.md#frozen-stereo-trials).
+
+## Original pilot
+
+**Nine of twelve target recordings** were enough on both Soundwoofer development grids at 25 bands. Each run also used a complete 12-recording reference, so the first pair cost **21 of 24 recordings**. Only 24 of the 368 source files formed matching four-mic grids.
+
+![Marshall and Peavey capture orders with seven initial recordings and two additional takes per cabinet. The six errors range from 1.20 to 1.65 dB.](docs/capture-map.svg)
+
+Numbers show the recording order. Errors were measured after stopping. Each missing position had to stay within 2 dB RMS across frequency bands after removing overall level. This measures spectral shape. Independent cabinet sessions and human listening tests are pending.
 
 ## Why seven, eight, nine or twelve?
 
-The study used a **2 dB RMS limit for every omitted position** after removing overall level. The score is the largest of the individual errors. The choice of recordings matters as much as the count.
+The answer depends on the reference, the layout and the frequency resolution. The classic planner peaked at **1.648 dB on Marshall and 1.461 dB on Peavey**. Without a reference it stopped too soon on Marshall at 2.420 dB. At 100 bands it requested all twelve takes.
 
-| Recordings per target | How the slots were selected | Worst result |
-|---:|---|---|
-| 7 | Best common layout after inspecting both cabinets | 1.71 dB. Only 5 of 612 seven-slot layouts passed. |
-| 8 | First eight requests of the reference-derived schedule | 1.94 dB. Both passed in hindsight. |
-| 8 | Planner without a reference | 2.42 dB. Marshall failed despite a successful guard. |
-| 9 | Planner with a complete reference and a final check | 1.65 dB on Marshall and 1.46 dB on Peavey. |
-| 12 | Both policies at finer, 100-band resolution | All positions recorded. No withheld test remained. |
-
-**The next experiment is a fixed eight-slot schedule.** A [reference-only control](benchmarks/reference_control.csv) reproduced the live order and stopping count in all four transfer runs. The current evidence shows no additional savings from adapting during the session.
-
-Only 24 of the 368 files formed the matching four-mic grids used here. Both cabinets were known before this retrospective study. These numbers need independent guitar and bass sessions and listening tests. The [validation plan](docs/ROADMAP.md) includes additional positions between the measured labels.
+A separate [nine-take detail model](docs/EXPERIMENTS.md#detail-refinement) peaked at **1.916 dB on six stereo exports at 100 bands**. Both cabinets informed its design. It missed the threshold at 200 and 400 bands. [Compare layouts and controls](docs/README.md#reading-the-numbers) · [Inspect individual errors](benchmarks/held_out.csv)
 
 ## Run a session
 
-Use Python 3.12 from the repository root. Start with a new output directory.
+Use Python 3.12 from the repository root and a fresh output directory. The demo uses public data.
 
 ```sh
 python -m pip install -r capture/requirements.txt
@@ -59,32 +52,19 @@ python -m capture demo --out work/demo
 python -m capture render work/demo/model.json --mic E906 --position 0.375 --out work/mic375.wav
 ```
 
-The demo uses public profiles. Expect nine recorded slots, three predicted WAVs and a worst error of about 1.648 dB. Try `python -m capture demo --cold --out work/cold` to reproduce a false stop. For a real session, [start with a blank sheet](docs/PLANNER.md), record the suggested slots, freeze the model and score it against later recordings.
+Expect a provisional stop at nine, three predicted WAVs and a separate E906 filter at 37.5% along the track. For your own measurements, [plan, freeze and score a session](docs/PLANNER.md). For the experimental model run `python -m capture demo --policy detail --bands 100 --out work/detail`.
 
 ## What the library can reproduce
 
-A separate experiment learned a recipe for **each of the 368 originals**. Its counts answer a library compression question. They cannot tell an engineer how few new measurements to take.
-
-| Target family | Required originals under the tested rules |
-|---|---|
-| Any convex blend of normalized 25-band tone profiles | **80** at 2 dB RMS or **35** at 3 dB RMS |
-| Any convex mixture of the padded waveforms, using fixed timing and substitution recipes | **354** at 20% relative error, **366** at 10%, **368** for exact recovery |
-
-[Method and bounds](virt/audit/METHOD.md) · [Why individual targets differ from mixtures](docs/HANDOVER.md) · [1,808 derived WAVs in six archives](audio/README.md) · [Related work](PRIOR_ART.md)
+A separate study compressed a known library of 368 responses. The tested 25-band blend model needed 80 originals at 2 dB. Reproducing waveform mixtures imposed stricter limits. [Compare the two tasks](docs/README.md#library-compression) · [See the method](virt/audit/METHOD.md)
 
 ## Reproduce and inspect
 
-With Python 3.12 and Node.js 24 on PATH, these commands verify the archived evidence, replay the planner and compare the reference-only schedule. Install the dependencies above for the last two commands.
+[Reproduction guide](docs/REPRODUCE.md) · [RE2 checks](docs/HANDOVER.md#what-the-encabulator-checked) · [Automated verification](.github/workflows/verify.yml) · [Prior work](PRIOR_ART.md) · [Citation](CITATION.cff)
 
-```sh
-python tools/check.py
-python -m capture.replay
-python -m capture.control
-```
+## What comes next
 
-[Riemann Encabulator 2](docs/HANDOVER.md#what-the-encabulator-checked) checks exact arithmetic for the fits and score maxima. Those checks cannot establish whether a new cabinet will pass. [GitHub Actions](.github/workflows/verify.yml) also runs the exhaustive pair checks, browser downloads and automated listening-app tests.
-
-[Full reproduction guide](docs/REPRODUCE.md) · [Code and data map](docs/HANDOVER.md) · [Contributing a replication](CONTRIBUTING.md) · [Citation](CITATION.cff)
+The [Roadmap](Roadmap/README.md) proposes two starting points. Let a player choose a sound by ear in eight comparisons, or tell an engineer which recording to repeat before moving the mic. The [research replays](Roadmap/replay/README.md) run today. The adaptive listening interface and automatic retake guidance are planned.
 
 ## License and data
 

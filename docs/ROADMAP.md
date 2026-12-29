@@ -1,5 +1,9 @@
 # Next experiment for Soundwoofer
 
+[All guides](README.md) · [Software roadmap](../Roadmap/README.md) · [Recording sheet](NEXT-SESSION.md)
+
+This is the **independent recording protocol**. A new cabinet session and human listening results are still pending. For proposed software, build order and acceptance tests, use the [Roadmap folder](../Roadmap/README.md).
+
 ## 1. Lock the comparison
 
 Choose independent guitar and bass cabinets before inspecting any evaluation WAVs. Include different speakers and a second recording day. Reserve the existing Marshall and Peavey grids for development. Pick the calibration cabinet and document its cost in advance. Use one fixed Git commit for the entire evaluation.

@@ -1,0 +1,99 @@
+[
+  {
+    "degree": 1,
+    "sites_eighths": [
+      0,
+      4,
+      8
+    ],
+    "targets_eighths": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "common_dimension": 2,
+    "all_sites_worst_squared_gain": "29/8",
+    "min_cost": null,
+    "winners": []
+  },
+  {
+    "degree": 1,
+    "sites_eighths": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "targets_eighths": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "common_dimension": 2,
+    "all_sites_worst_squared_gain": "21/20",
+    "min_cost": 4,
+    "winners": [
+      {
+        "sites_eighths": [
+          0,
+          2,
+          6,
+          8
+        ],
+        "worst_squared_gain": "75/56"
+      }
+    ]
+  },
+  {
+    "degree": 2,
+    "sites_eighths": [
+      0,
+      4,
+      8
+    ],
+    "targets_eighths": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "common_dimension": 0,
+    "all_sites_worst_squared_gain": null,
+    "min_cost": null,
+    "winners": []
+  },
+  {
+    "degree": 2,
+    "sites_eighths": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "targets_eighths": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "common_dimension": 3,
+    "all_sites_worst_squared_gain": "941/320",
+    "min_cost": 5,
+    "winners": [
+      {
+        "sites_eighths": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "worst_squared_gain": "941/320"
+      }
+    ]
+  }
+]
