@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'">
+<title>Cabinet ABX · One IR</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7f4e9;--muted:#a9b5b5;--bright:#ffbd66;--mint:#a2e8c9;--border:#39494d}
+body{margin:0;background:#10191d;color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(820px,94%);margin:0 auto;padding:32px 0}
+header,.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.tag,.meter,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.6px}
+.brand{color:var(--bright);display:flex;align-items:center;gap:10px}
+.tag{color:var(--mint)}
+h1{font-size:clamp(34px,6.2vw,56px);line-height:1.05;letter-spacing:-.043em;font-weight:650;margin:42px 0 16px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:10px 0 18px}p,small,footer{color:var(--muted)}
+section{border:1px solid var(--border);background:#19262b;border-radius:20px;padding:clamp(18px,4vw,36px);margin:24px 0}
+select,input,button,.download{font:inherit;max-width:100%;border-radius:9px}
+select,input[type=file]{font-size:15px;width:100%;display:block;border:1px solid var(--border);background:#10191d;color:var(--ink);padding:12px;margin:6px 0 16px}
+input::file-selector-button{border:0;border-radius:5px;padding:6px 9px;margin-right:10px;background:#34474f;color:#fff;cursor:pointer}
+label{font-weight:550;display:block}
+button,.download{border:1px solid #53656c;padding:12px 18px;background:#26383f;color:var(--ink);font-weight:650;cursor:pointer;text-decoration:none}
+button:enabled:hover,.download:hover{border-color:var(--ink)}
+button:disabled{opacity:.42;cursor:default}
+.primary,.download{background:var(--bright);color:#152127;border-color:transparent}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.trio button{font:600 36px ui-monospace,monospace;padding:24px 0}
+.trio button[aria-pressed=true]{color:#102a20;background:var(--mint);border-color:transparent}
+.meter{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:12px 0 28px}
+.meter div{height:5px;background:#526067;border-radius:2px}
+.meter .done{background:var(--mint)}.meter .now{background:var(--bright)}
+#message{font-size:15px;color:var(--bright);min-height:1.5em;margin:8px 0}
+#clock{font-family:ui-monospace,monospace;color:var(--mint)}
+hr{border:none;border-top:1px solid var(--border);margin:26px 0}
+#score{font-size:48px;color:var(--mint);letter-spacing:-.035em;margin:8px 0}
+footer{font-size:14px;max-width:70ch}
+[hidden]{display:none!important}
+@media(max-width:550px){.files{grid-template-columns:1fr;gap:0}button{padding:10px 12px}.row{gap:9px}h1{margin-top:30px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 36 24" width="36" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M1 12h5l3-10 4 20 4-17 4 14 4-11 3 7 3-3h4"/></svg>One IR / Listening lab</div>
+<span class="tag">Local only · 16 trials</span></header>
+<h1>Can you hear the difference?</h1>
+<p>Listen to A, B and a hidden copy called X. Decide which reference matches X. The answer stays hidden until the end of the session.</p>
+<section id="setup">
+<label>Source
+<select id="mode"><option value="irs">One dry take through two cabinet IRs</option><option value="clips">Two previously rendered clips</option></select></label>
+<div id="dryRow"><label>Dry guitar or bass take<input type="file" id="dry" accept="audio/*,.wav"></label></div>
+<div class="row files">
+<label><span id="one">Impulse response 1</span><input type="file" id="file1" accept="audio/*,.wav"></label>
+<label><span id="two">Impulse response 2</span><input type="file" id="file2" accept="audio/*,.wav"></label>
+</div>
+<p id="limits">Use one short take of up to 60 seconds and two mono or stereo IRs of up to 5 seconds. The browser matches RMS level and leaves peak headroom.</p>
+<button class="primary" id="begin">Prepare blind session</button>
+<div id="message" role="status"></div>
+</section>
+<section id="trial" hidden>
+<div class="spread"><small id="number" aria-live="polite"></small><span id="clock"></span></div>
+<div id="progress" class="meter" aria-hidden="true"></div>
+<h2>Listen and switch</h2>
+<p>Choose A, B or X to start. Switch at the same point in the loop. Hear all three before answering.</p>
+<div class="trio"><button data-play="A" aria-pressed="false">A</button><button data-play="B" aria-pressed="false">B</button><button data-play="X" aria-pressed="false">X</button></div>
+<div class="spread"><button id="restart">From start</button><button id="stop">Stop</button></div>
+<hr>
+<h2>Which one is X?</h2>
+<div class="row"><button id="pickA" disabled>X matches A</button><button id="pickB" disabled>X matches B</button></div>
+</section>
+<section id="result" hidden>
+<small>Session complete</small>
+<h2 id="score"></h2>
+<p id="prob"></p>
+<p id="key"></p>
+<div class="spread"><a class="download" id="download" download="abx-results.json">Save trial log</a><button id="again">New session</button></div>
+</section>
+<footer>Everything runs in your browser. The log contains filenames, gain settings and choices. It contains no audio. Start at a low monitoring level and keep it fixed. Reloading discards this session.</footer>
+</main>
+<script id="core">
+"use strict";
+const TRIALS=16;
+function randomBit(){return crypto.getRandomValues(new Uint8Array(1))[0]&1}
+function chance(k,n=TRIALS){
+  let ways=1,total=0;
+  for(let j=0;j<=n;j++){
+    if(j>=k) total+=ways;
+    ways=ways*(n-j)/(j+1);
+  }
+  return total/(2**n);
+}
+function gains(buffers){
+  const stats=buffers.map(b=>{
+    let power=0,peak=0;
+    for(let i=0;i<b.numberOfChannels;i++){
+      const channel=b.getChannelData(i);
+      for(const x of channel){power+=x*x;peak=Math.max(peak,Math.abs(x))}
+    }
+    if(!Number.isFinite(power)||!power)throw Error('Choose non-silent audio with finite samples.');
+    return {rms:Math.sqrt(power/(b.numberOfChannels*b.length)),peak};
+  });
+  const target=Math.min(.1,...stats.map(s=>.8*s.rms/s.peak));
+  return stats.map(s=>target/s.rms);
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const playButtons=[...document.querySelectorAll('[data-play]')];
+const labels=['A','B','X'];
+let ctx, clips, key, info, historyRows, answer, heard, current, started, timer, url;
+let sources=[], nodes=[];
+$('mode').onchange=()=>{
+  const ready=$('mode').value==='clips';
+  $('dryRow').hidden=ready;
+  $('one').textContent=ready?'Clip 1':'Impulse response 1';
+  $('two').textContent=ready?'Clip 2':'Impulse response 2';
+  $('limits').textContent=ready?'Choose matching excerpts of up to 60 seconds. Both must have the same decoded length. RMS is matched automatically.':'Use one short take of up to 60 seconds and two mono or stereo IRs of up to 5 seconds. The browser matches RMS level and leaves peak headroom.';
+  $('message').textContent='';
+};
+async function readFile(file,max){
+  const b=await ctx.decodeAudioData(await file.arrayBuffer());
+  if(b.duration>max||b.numberOfChannels>2)throw Error('Use mono or stereo audio within the stated length limits.');
+  return b;
+}
+async function render(dry,ir,n){
+  const offline=new OfflineAudioContext(2,n,ctx.sampleRate);
+  const input=offline.createBufferSource(), con=offline.createConvolver();
+  input.buffer=dry;con.normalize=false;con.buffer=ir;
+  input.connect(con);con.connect(offline.destination);input.start(0);
+  return offline.startRendering();
+}
+$('begin').onclick=async()=>{
+  const isIR=$('mode').value==='irs';
+  const files=[$('file1').files[0],$('file2').files[0]], dry=$('dry').files[0];
+  if(!files.every(Boolean)||(isIR&&!dry)){
+    $('message').textContent='Select every file for this mode.';return;
+  }
+  const controls=[...$('setup').querySelectorAll('button,input,select')];
+  controls.forEach(x=>x.disabled=true);
+  $('message').textContent='Decoding and matching levels locally…';
+  try{
+    if(!ctx)ctx=new AudioContext();
+    await ctx.resume();
+    const pair=await Promise.all(files.map(f=>readFile(f,isIR?5:60)));
+    if(isIR){
+      const take=await readFile(dry,60);
+      const n=take.length+Math.max(...pair.map(b=>b.length))-1;
+      clips=await Promise.all(pair.map(b=>render(take,b,n)));
+    }else{
+      if(pair[0].length!==pair[1].length)throw Error('Trim both clips to the same length before testing.');
+      clips=pair;
+    }
+    const gain=gains(clips);
+    clips.forEach((b,j)=>{
+      for(let i=0;i<b.numberOfChannels;i++){
+        const c=b.getChannelData(i);for(let t=0;t<c.length;t++)c[t]*=gain[j];
+      }
+    });
+    key=randomBit();
+    info={mode:$('mode').value,files:files.map(f=>f.name),dry:isIR?dry.name:null,
+          sampleRate:ctx.sampleRate,frames:clips[0].length,gainByFile:gain,
+          references:{A:files[key].name,B:files[1-key].name},fileNumberForA:key+1,
+          startedUTC:new Date().toISOString()};
+    historyRows=[];
+    $('setup').hidden=true;$('trial').hidden=false;$('message').textContent='';
+    nextTrial();
+  }catch(error){$('message').textContent=error.message||'Audio could not be decoded.'}
+  finally{controls.forEach(x=>x.disabled=false)}
+};
+function showClock(){
+  const time=sources.length?(ctx.currentTime-started)%clips[0].duration:0;
+  $('clock').textContent=time.toFixed(1)+' / '+clips[0].duration.toFixed(1)+' s';
+}
+function stop(){
+  sources.forEach(s=>{s.stop();s.disconnect()});nodes.forEach(g=>g.disconnect());
+  sources=[];nodes=[];clearInterval(timer);
+  playButtons.forEach(b=>b.setAttribute('aria-pressed','false'));
+  showClock();
+}
+function play(label){
+  if(ctx.state==='suspended')ctx.resume();
+  current=label;
+  const now=ctx.currentTime;
+  const init=!sources.length;
+  if(init){
+    started=now;
+    // Three identical signal paths keep the switching operation independent of X.
+    for(const l of labels){
+      const source=ctx.createBufferSource(), node=ctx.createGain();
+      const ref=l==='X'?answer:l;
+      source.buffer=clips[ref==='A'?key:1-key];
+      source.loop=true;node.gain.value=0;
+      source.connect(node);node.connect(ctx.destination);
+      sources.push(source);nodes.push(node);source.start(started);
+    }
+    timer=setInterval(showClock,100);
+  }
+  nodes.forEach((node,i)=>{
+    const g=node.gain, active=labels[i]===label;
+    const value=g.value;
+    g.cancelScheduledValues(now);g.setValueAtTime(value,now);
+    g.linearRampToValueAtTime(active?1:0,now+.008);
+    playButtons[i].setAttribute('aria-pressed',String(active));
+  });
+  heard.add(label);
+  $('pickA').disabled=$('pickB').disabled=heard.size<3;
+}
+function nextTrial(){
+  answer=randomBit()?'A':'B';heard=new Set();current='A';
+  $('pickA').disabled=$('pickB').disabled=true;
+  $('number').textContent='Trial '+(historyRows.length+1)+' of '+TRIALS;
+  $('progress').replaceChildren(...Array.from({length:TRIALS},(_,i)=>{
+    const d=document.createElement('div');
+    d.className=i<historyRows.length?'done':i===historyRows.length?'now':'';
+    return d;
+  }));
+  showClock();
+}
+function vote(choice){
+  if(heard.size<3||historyRows.length>=TRIALS)return;
+  stop();
+  historyRows.push({trial:historyRows.length+1,choice,answer,correct:choice===answer});
+  if(historyRows.length<TRIALS){nextTrial();return}
+  const k=historyRows.filter(t=>t.correct).length,p=chance(k);
+  $('trial').hidden=true;$('result').hidden=false;
+  $('score').textContent=k+' / '+TRIALS+' correct';
+  $('prob').textContent='One-sided probability of this score or better under independent guessing, p = '+p.toPrecision(4)+'. A low score cannot establish that the sounds are equivalent.';
+  $('key').textContent='A was file '+(key+1)+' ('+info.references.A+'). B was file '+(2-key)+' ('+info.references.B+').';
+  const report={...info,finishedUTC:new Date().toISOString(),correct:k,pOneSided:p,trials:historyRows};
+  url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  $('download').href=url;
+}
+playButtons.forEach(b=>b.onclick=()=>play(b.dataset.play));
+$('restart').onclick=()=>{stop();play(current)};
+$('stop').onclick=stop;
+$('pickA').onclick=()=>vote('A');$('pickB').onclick=()=>vote('B');
+$('again').onclick=()=>{
+  URL.revokeObjectURL(url);$('result').hidden=true;$('setup').hidden=false;
+};
+</script>
+</html>

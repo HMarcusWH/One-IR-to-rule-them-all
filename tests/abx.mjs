@@ -1,0 +1,22 @@
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+import {Script, runInNewContext} from "node:vm";
+
+const html=readFileSync(new URL("../lab/abx.html",import.meta.url),"utf8");
+const scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+assert.equal(scripts.length,2);
+new Script(scripts.join("\n"));
+const api=runInNewContext(scripts[0]+"\n({gains,chance,randomBit,TRIALS})",{crypto});
+assert.equal(api.TRIALS,16);
+assert.equal(api.chance(16),1/65536);
+assert.equal(api.chance(12),2517/65536);
+assert.equal(api.chance(0),1);
+assert.ok([0,1].includes(api.randomBit()));
+const clip=x=>({numberOfChannels:1,length:x.length,getChannelData:()=>x});
+const g=api.gains([clip([1,-1]),clip([.5,-.5])]);
+assert.equal(g[0]*2,g[1]);
+assert.equal(g[1],.2);
+const peak=api.gains([clip([1,...Array(511).fill(0)]),clip([.5,.5])]);
+assert.ok(peak[0]<=.8);
+for(const v of [0, Infinity, NaN])assert.throws(()=>api.gains([clip([v])]));
+console.log("ABX scripts parsed, binomial tails and level matching passed.");

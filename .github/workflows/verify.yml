@@ -48,3 +48,22 @@ jobs:
           node-version: "24"
       - name: Reverify every pair and exclusion certificate with RE2
         run: python tools/check_pairs.py --workers 3
+
+  listening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Check blind scoring, level matching and local audio playback
+        run: |
+          node tests/abx.mjs
+          python -m pip install playwright==1.56.0
+          python tools/test_abx_browser.py
