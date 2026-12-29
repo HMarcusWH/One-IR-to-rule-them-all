@@ -28,6 +28,10 @@ We evaluated 1,795 connected layouts at each resolution. Only five of the 612 se
 
 The earlier **348** result was for individual waveform targets at 20% error. Cancellation can make mixtures harder. The example in [finite_results.txt](virt/audit/finite_results.txt) shows a replacement that passes alone and fails in a mix. [The stronger certificate](virt/audit/results.txt) covers all convex mixtures.
 
+### Comparison with conventional placement rules
+
+[The benchmark](benchmarks/README.md) gives every method its own best common layout. At a 2 dB limit in 25 bands, same-mic interpolation needed 11 recordings and the additive model needed seven. At 100 bands they needed 12 and 11. Run `python benchmarks/compare_capture_plans.py` from the root. Both layouts were selected retrospectively.
+
 ## Where to start
 
 | Audience | Files |
@@ -59,9 +63,9 @@ python tools/check.py
 
 For the numerical layout search, simulated browser export checks or new sessions, install NumPy from [requirements.txt](requirements.txt). The [reproduction guide](docs/REPRODUCE.md) explains the optional full replay and how to rebuild the certificates.
 
-## Scope and access
+## License and attribution
 
-This is private research material. Check the rights to the Soundwoofer-derived files before sharing them or changing repository visibility. The bundled [RE2 runtime](virt/RE2) carries its own Apache 2.0 license and notice. No public license has been selected for the rest of the handover.
+The original source code is available under [Apache-2.0](LICENSE). See [data terms](DATA_LICENSE.md) for the separate status of the Soundwoofer archive, derived audio and models, and [CITATION.cff](CITATION.cff) for software citation details.
 
 **Next experiment**
 

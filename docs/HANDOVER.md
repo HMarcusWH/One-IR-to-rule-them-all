@@ -41,4 +41,4 @@ The source pack contains 368 distinct WAVs. The [inventory](../virt/inventory.cs
 
 The original pilot results ZIP had SHA-256 `7a57c377dc22afcda3fa30db8ed3602ce04361e5fe035ebfa3ed7c9badf60d26`. The virtual study ZIP had SHA-256 `aaf2a4c5cb58cd1232fa9f7acba173543e15c980bf5925b153a6921dee708f0a`. The unpacked contents are checked against the original file manifests.
 
-The derived audio, measurements, names and models may carry distribution restrictions. Keep the research private until permissions are settled. The bundled RE2 code retains its [LICENSE](../virt/RE2/LICENSE) and [NOTICE](../virt/RE2/NOTICE). This handover makes no claim of market priority.
+Project code is available under [Apache-2.0](../LICENSE). [Data terms](../DATA_LICENSE.md) cover the separate status of Soundwoofer-derived material. The two historical readmes have updated distribution notes and the manifests reflect those edits. The input and result bytes are unchanged.

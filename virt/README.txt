@@ -126,5 +126,5 @@ Original archive SHA-256
 The replay must use the exact uploaded ZIP, including file ordering. The
 new-session tool accepts other captures independently of the ZIP.
 RE2/LICENSE and RE2/NOTICE accompany the unmodified runtime subset.
-This private research package does not confer redistribution rights to
+See DATA_LICENSE.md at the repository root for the separate status of
 Soundwoofer material.

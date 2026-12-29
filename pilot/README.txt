@@ -11,8 +11,8 @@ per-input normalization when rebuilding a recipe. The supplied export is already
 mixed. Do not mix it with the original target when testing reconstruction.
 
 The report and index show one run on the user-supplied Early Access Pack.
-The source archive is not included. No files have been uploaded to Soundwoofer
-or GitHub. Check redistribution permissions before sharing derived audio.
+The source archive is not included. See the repository DATA_LICENSE.md for attribution
+and information about distributing derived audio.
 The included RE2 license and notice apply to the code, not to the audio.
 
 TRY THESE

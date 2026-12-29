@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the software and report the exact Git revision, source pack, metric and split used."
+title: "One-IR-to-rule-them-all"
+authors:
+  - family-names: Hermansson
+    given-names: Marcus
+repository-code: "https://github.com/HMarcusWH/One-IR-to-rule-them-all"
+date-released: "2026-12-29"
+license: Apache-2.0
+abstract: "Open research software for guitar and bass cabinet impulse response reconstruction, measurement planning and reproducible evaluation. Source material and derived data have separate terms."
+keywords:
+  - impulse responses
+  - cabinet modeling
+  - microphone placement
+  - experimental design
+  - digital signal processing

@@ -8,3 +8,5 @@ virt/** -text
 *.json -diff
 virt/Soundwoofer-IR-Lab.html -diff
 pilot/index.html -diff
+
+benchmarks/*.csv -text
