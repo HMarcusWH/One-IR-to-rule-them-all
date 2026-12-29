@@ -31,6 +31,7 @@ jobs:
           cmp "$RUNNER_TEMP/comparison.csv" benchmarks/capture_plan_comparison.csv
           python -m capture.replay
           python -m capture.control
+          python -m lab.replay
       - name: Check manifests, exact bounds, numerical layouts and browser DSP
         run: python tools/check.py --numeric --ui
 
@@ -66,5 +67,15 @@ jobs:
       - name: Check blind scoring, level matching and local audio playback
         run: |
           node tests/abx.mjs
-          python -m pip install playwright==1.56.0
+          python -m pip install playwright==1.56.0 -r requirements.txt
           python tools/test_abx_browser.py
+      - name: Test offline replay and instrument in Chrome
+        run: python tools/test_replay_browser.py "$RUNNER_TEMP/preview"
+      - name: Save desktop and phone layouts for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-previews
+          path: ${{ runner.temp }}/preview
+          retention-days: 3
+          if-no-files-found: ignore

@@ -60,6 +60,7 @@ def render(left, right, dest, weight, max_lag_ms, gain):
         raise ValueError("Sample rates must match")
     y, d = interpolate(a, b, weight, sr, max_lag_ms)
     data = encode(sr, y * gain)
+    dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("xb") as f:
         f.write(data)
     print(f"Common delay B minus A {d:.5f} samples at {sr} Hz. Wrote {dest}.")

@@ -3,6 +3,7 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 import csv
+import warnings
 import wave
 import zipfile
 
@@ -12,7 +13,11 @@ import numpy as np
 def decode(data):
     from scipy.io import wavfile
 
-    rate, pcm = wavfile.read(BytesIO(data))
+    with warnings.catch_warnings():
+        # Some IRs include ancillary WAV metadata that SciPy does not decode.
+        warnings.filterwarnings("ignore", r"Chunk \(non-data\) not understood, skipping it\.",
+                                category=wavfile.WavFileWarning)
+        rate, pcm = wavfile.read(BytesIO(data))
     if pcm.ndim == 1:
         pcm = pcm[:, None]
     if pcm.ndim != 2 or pcm.shape[1] not in (1, 2) or not len(pcm):

@@ -86,6 +86,11 @@ def check(case, archive, tmp):
     scores = sim.pop("evaluation")
     assert step == sim
     if j<len(rows):
+        scored = cli("score", tmp/f"step{j}"/"model.json", sheet, "--source", archive.filename)
+        frozen = scored["evaluation"]
+        assert frozen["worst_db"] == scores["worst_db"]
+        assert frozen["remaining"] == scores["remaining"]
+        assert abs(frozen["worst_exported_db"]-float(case["worst_exported_db"])) <= .00000051
         assert abs(scores["worst_db"] - float(case["worst_db"])) <= .00000051
     else:
         assert scores["worst_db"] is None
