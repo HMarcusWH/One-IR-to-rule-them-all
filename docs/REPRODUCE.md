@@ -2,9 +2,29 @@
 
 [All guides](README.md) · [Quick checks](../tests/README.md) · [Integrated native study](EXPERIMENTS.md#integrated-replay) · [Roadmap replays](../Roadmap/replay/README.md)
 
-Run commands from the repository root with Python 3.12 and Node.js 24 on PATH. The reference environment used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and Node.js 24.24.0 on Linux. Use Python with assertions enabled. Keep the measured source ZIP outside Git.
+Start from the repository root with Python 3.12. Install Node.js 24 for JavaScript verification and the integrated study. Shell examples assume a POSIX shell. The reference environment used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and Node.js 24.24.0 on Linux. Use Python with assertions enabled. Keep the measured source ZIP outside Git.
 
 For a first run without the private pack, follow [the public demo](PLANNER.md#try-the-public-demo). The checks below are independent. The [verification workflow](../.github/workflows/verify.yml) runs the public checks from a fresh checkout.
+
+## Which replay should I run?
+
+Use the [capture requirements](../capture/requirements.txt) for the module commands below. Each row describes a separate entry point. Unless a file is explicitly requested, the runners compare with the saved [benchmarks](../benchmarks/README.md).
+
+| Command | What it checks | Additional inputs |
+| --- | --- | --- |
+| `python -m capture.replay` | Classic decisions, trajectories, hidden errors and exact fits | Node. Add `--pack ZIP` to recompute the raw phase comparisons. |
+| `python -m capture.control` | Reference-only orders and the error at each fitted prefix | Public profiles |
+| `python -m capture.audit` | Ten-take transfer, interval search and checked fits | Node. Optional `--pack ZIP`, `--ledger FILE` and `--re2 DIR`. The last also checks native normal blocks. |
+| `python -m capture.frontier` | Split-model coefficient search, active queries and same-layout controls | Optional `--pack ZIP` and `--re2 DIR` for measured inputs and native query checks |
+| `python -m capture.detail` | Three-scale search and integer margins on the selected layout | Optional `--pack ZIP` |
+| `python -m capture.library_study --re2 DIR` | Geometry, jet tests and 25-band dictionary | Native RE2. Add `--pack ZIP` for 100-band library results. |
+| `python -m capture.validation --pack ZIP` | Twelve known-grid freeze/validate runs, resolution sweep and two extra paths | Original ZIP |
+| `python -m capture.formal --re2 DIR --lean EXE` | Eight first-band systems and finite proof obligations | Native RE2 and Lean 4.37.1 |
+| `python -m capture.study --re2 DIR` | Runs the first six rows together | Node and native RE2. `--pack ZIP` also runs validation. `--lean EXE` also runs formal checks. |
+
+Replace `ZIP` with the absolute path to the [original archive](HANDOVER.md#inputs-and-rights), `DIR` with a [built checkout at the supported pin](EXPERIMENTS.md#native-re2-replay) and `EXE` with the Lean executable. Check the [combined invocation](EXPERIMENTS.md#integrated-replay) before comparing results. `capture.validation` reproduces a study. The CLI command [capture validate](CLI.md#choose-a-command) scores your own sealed trial.
+
+For new output use `--out` instead of comparing. `capture.control` takes a new CSV filename. `capture.replay` creates a new directory. The six individual JSON runners take a directory and refuse to replace report files. `capture.study` only checks existing results. The [roadmap experiments](../Roadmap/replay/README.md), original archives, pair search and browser tests run separately.
 
 ## 1. Check the preserved evidence
 
@@ -12,7 +32,7 @@ For a first run without the private pack, follow [the public demo](PLANNER.md#tr
 python tools/check.py
 ```
 
-This uses only Python’s standard library and Node. It restores six ZIP collections into the two study folders. Existing identical WAVs are preserved and differing files stop the unpacker. To restore one collection alone, use `python tools/unpack.py --only positions-7`. It checks both SHA-256 manifests, all 1,808 derived WAVs, the input inventories, the Gram matrix and the offline HTML build. It checks the original index, the small gain demo, finite and all-mixture results, and the mathematical certificates. This step uses the saved measurements and witnesses. It does not rerun the original 24.7 million pair fits.
+This uses only Python’s standard library and Node. It restores six ZIP collections into the two study folders. Existing identical WAVs are preserved and differing files stop the unpacker. To restore one collection alone, use `python tools/unpack.py --only positions-7`. The full `check.py` run checks both SHA-256 manifests, all 1,808 derived WAVs, the input inventories, the Gram matrix and the offline HTML build. It checks the original index, the small gain demo, finite and all-mixture results, and the mathematical certificates. This step uses the saved measurements and witnesses. It does not rerun the original 24.7 million pair fits.
 
 Expected final line is `All requested checks passed.` The reference [RE2 log](../virt/audit/results.txt) lists the minimum counts, rejected invalid witnesses and checked programs.
 
@@ -34,7 +54,7 @@ python -m pip install -r research/requirements.txt
 python research/rebuild.py
 ```
 
-This reconstructs the waveform witnesses, all 12 palettes, integer directions, mass bounds, branch trees and summary table. It starts with saved search candidates and measurements, then runs the exact checker. See [the search notes](../research/README.md) for what is regenerated. Solver tie-breaking can yield different valid witnesses on different platforms.
+This reconstructs the waveform witnesses, all 12 palettes, integer directions, mass bounds, branch trees and summary table. It needs Node.js for the final verifier. It starts with saved search candidates and measurements, then runs the exact checker. See [the search notes](../research/README.md) for what is regenerated. Solver tie-breaking can yield different valid witnesses on different platforms.
 
 ## 4. Replay from the original measurements
 
@@ -46,25 +66,26 @@ python tools/check.py --pack "/path/to/PACK.zip"
 
 This compares numerical output byte for byte with the reference environment. Investigate platform differences if floating-point libraries produce slightly different bytes.
 
-The first pilot exhaustively checks all source pairs. Run that longer reconstruction in a separate working copy because it replaces result files. Its own [readme](../pilot/README.txt) specifies the metrics and inputs. From the repository root, an example using four workers is
+The first pilot exhaustively checks all source pairs. Install `requirements.txt` and have Node.js 24 available. Run this longer reconstruction in a separate working copy because it replaces result files. The example uses a Git checkout. If you downloaded a ZIP, extract a second copy and run the two Python commands there. Its own [readme](../pilot/README.txt) specifies the metrics and inputs. From the repository root, an example using four workers is
 
 ```sh
 git worktree add --detach ../ir-pilot-replay HEAD
-cd ../ir-pilot-replay
-python pilot/replay/run.py pilot/RE2 "/path/to/PACK.zip" 4
-python tools/check.py
+(
+  cd ../ir-pilot-replay || exit 1
+  python pilot/replay/run.py pilot/RE2 "/path/to/PACK.zip" 4 && python tools/check.py
+)
 ```
 
 ## 5. Generate new sounds
 
-These examples create new WAVs using the saved 25-band models. The destination must be new.
+These examples create new WAVs using the archived 25-band models and NumPy. The destination must be new. Source IDs here come from [the one-based study inventory](../virt/inventory.csv). For your own files use [the zero-based import workflow](CLI.md#quick-run-with-public-data).
 
 ```sh
 python virt/generate.py --mix 33:0.6,167:0.4 --limit 2 --out blend.wav
 python virt/generate.py --cab Marshall --mic SM7B --position 0.35 --out mic.wav
 ```
 
-The offline app also exposes the finer 100-band mic model. To use your own captures follow [the new-session protocol](NEXT-SESSION.md).
+The `--limit` option selects one of the [stored palettes](../virt/palette_counts.csv). The offline app also exposes the finer 100-band mic model. To use your own captures follow [the new-session protocol](NEXT-SESSION.md).
 
 ## 6. Verify the adaptive study and browser
 
@@ -95,7 +116,7 @@ This optional studio replay uses the original ZIP in a separate driver. It gives
 
 The pair verifier repeats all 24,715,248 quadratic optimizations from the integer Gram table in temporary files and compares every result with the archived witnesses. It requires no archive, solver package or write access to the studies. The ablation in `capture.control` is exploratory and separate from the frozen sequential plan.
 
-The [capture replay builder](../lab/replay.py) compares the generated HTML and SVG with the checked-in copies, checking all 90 steps against the trajectory. The browser checks below use Chrome on PATH. If needed, install Chromium with `python -m playwright install chromium` after installing Playwright.
+The [capture replay builder](../lab/replay.py) compares the generated HTML and SVG with the checked-in copies, checking all 90 steps against the trajectory. The browser checks below use `google-chrome` on PATH or the Chromium build installed for Playwright. If needed, install Chromium with `python -m playwright install chromium` after installing Playwright.
 
 ```sh
 python -m pip install playwright==1.56.0
@@ -104,5 +125,18 @@ python tools/test_abx_browser.py
 ```
 
 The [download test](../tools/test_replay_browser.py) opens both IR tools without a server and remeasures 21 WAV downloads, including all 14 final omissions. The [ABX test](../tools/test_abx_browser.py) exercises both modes with synthetic pulses and reads the hidden answers to test the scoring logic. It provides no perceptual evidence.
+
+## What continuous integration covers
+
+The [workflow](../.github/workflows/verify.yml) runs four public jobs.
+
+| Job | Scope |
+| --- | --- |
+| `study` | Markdown links, Python tests, fixed and classic tables, replay page, manifests, regenerated layouts and simulated DSP downloads |
+| `pairs` | All source pairs and the individual and grouped exclusion witnesses |
+| `listening` | ABX logic, real browser playback with synthetic inputs, mobile and desktop layouts and WAV downloads |
+| `transfer` | Release build of the pinned native worker and the public `capture.study` run |
+
+Check source-pack remeasurement, Lean review and [research witness regeneration](../research/README.md#rebuild-the-research-snapshot) separately. CI cannot report a new cabinet session or a human listening result.
 
 [Back to the project](../README.md) · [Study inputs and limitations](HANDOVER.md)

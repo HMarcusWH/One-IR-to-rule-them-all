@@ -33,4 +33,6 @@ A product’s number of controls does not identify its number of source recordin
 - [Masked replay](capture/replay.py) includes the first provisional stop even when it fails. The later [reference-only control](capture/control.py) reproduces the same full orders on both grids. Thus the pilot does not establish a capture advantage from updating the order during the session.
 - [The exact verifier](virt/audit/re2.mjs) checks rational optimization witnesses. [The earlier study](virt/audit/METHOD.md) also distinguishes guarantees for a finite set of individual tones from guarantees for entire families of blends. Neither verification step proves what an unknown room or cabinet sounds like.
 
+The later [experimental results](docs/EXPERIMENTS.md) separate spectral fit, rendered audio, storage and phase checks. For the requests behind the proposed listening and export workflows see [musician discussions](Roadmap/research/musicians.md).
+
 The practical contribution is a public, reproducible link from a recording budget to the chosen slots, exported filters, explicit errors and limits. It is an invitation to reproduce a result on independent cabinets.

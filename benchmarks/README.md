@@ -13,7 +13,29 @@ Find the protocol first, then compare the same withheld positions, frequency res
 | How do geometry and compression transfer? | [Geometry and dictionary](geometry_dictionary.json) and [100-band dictionary](dictionary100.json) | [Geometry](../docs/EXPERIMENTS.md#microphone-geometry) and [dictionary](../docs/EXPERIMENTS.md#tone-dictionary) |
 | What did RE2 check? | [Normal blocks](normal_blocks.json) and [formal blocks](formal_blocks.json) | [Native adapter](../docs/EXPERIMENTS.md#native-re2-replay) and [formal replay](../docs/EXPERIMENTS.md#integrated-replay) |
 
-[Slot sheets](slots/) supply the grid inputs. The [roadmap studies](../Roadmap/replay/README.md) add separate loss cases, sensitivity and simulated choices. The [library snapshots](../docs/HANDOVER.md#what-to-preserve) retain the original waveform and tone results.
+[template.csv](slots/template.csv) is the blank live sheet. [Marshall.csv](slots/Marshall.csv) and [Peavey.csv](slots/Peavey.csv) refer to exact paths in the original ZIP. The public demos load saved profiles. The [roadmap studies](../Roadmap/replay/README.md) add separate loss cases, sensitivity and simulated choices. The [library snapshots](../docs/HANDOVER.md#what-to-preserve) retain the original waveform and tone results.
+
+## Read the evidence
+
+| CSV | Rows | Unit and interpretation |
+| --- | ---: | --- |
+| [adaptive.csv](adaptive.csv) | 8 | One stop per target, resolution and classic policy. A `full_grid` has no hidden score. |
+| [trajectory.csv](trajectory.csv) | 90 | One decision per observed prefix, including the final one. `posthoc_worst_db` is visible only to the evaluator. |
+| [held_out.csv](held_out.csv) | 14 | One withheld slot from a run that stopped early. Six are reference-assisted and eight are cold. |
+| [reference_control.csv](reference_control.csv) | 18 | One reference-planned prefix. Each row names its order and remaining evaluation count. |
+| [phase.csv](phase.csv) | 10 | One three-point path. Compare raw and time-aligned endpoint blends at the hidden site. |
+| [capture_plan_comparison.csv](capture_plan_comparison.csv) | 50 | One method, budget and resolution. A 12-take entry uses zero error by convention because nothing is missing. |
+
+For a concrete example find `pack_id=336` in `held_out.csv`. Classic transfer predicted a risk of 1.664755 dB at Marshall E906 end. Its model missed the measurement by 1.648256 dB. Writing a mono WAV changed the model by 0.000836 dB. That WAV missed the same measurement by 1.648168 dB. The three distances compare different pairs. See [the ID guide](../docs/HANDOVER.md#match-the-right-recording).
+
+## Read the experimental reports
+
+- `transfer_bounds.json` gives the common-layout bounds for the scalar transfer model. `frontier.json` includes the split search and active runs. `detail.json` searches a different coefficient grid. Compare `same_mask_db` in the frontier runs to hold the omitted positions fixed.
+- In `phase_validation.json`, `trials` contains two cabinets × two resolutions × three fixed policies. Each trial has a separate maximum for its model, mono WAV and phase-template WAV. `resolution` varies the frequency grid on a fixed mask. `external_tracks` contains two additional paths. `independent_full_grids` and `human_sessions` are both zero.
+- `geometry_dictionary.json` contains the mic geometry and the 25-band library. `dictionary100.json` covers the finer library. Within each library use `auto` for the selected codec and `other_families` for the held-out basis experiment. The latter uses coefficients from the held-out profile.
+- `normal_blocks.json` contains four numerical diagnostics. `formal_blocks.json` records eight first-band systems and twelve distinct formal requests after reuse. See [what was checked](../docs/EXPERIMENTS.md#integrated-replay).
+
+Use the [runner table](../docs/REPRODUCE.md#which-replay-should-i-run) for dependencies and commands. The [Schur timing script](time_schur.py) measures synthetic solves on the local machine. Its output is separate from reconstruction accuracy.
 
 ## Adaptive replay
 
@@ -56,6 +78,6 @@ python benchmarks/compare_capture_plans.py --csv comparison.csv
 | Same-mic interpolation | 11 | 3.622 dB | 12 |
 | Additive | 7 | 1.709 dB | 11 |
 
-All minima use a 2 dB RMS limit for every omitted position. Twelve means no omissions met the goal. The `fixed7_` columns score all methods on the same seven measured slots and the same ten withheld targets across both cabinets. The transfer columns choose the layout on one cabinet, then fit and score it on the other. The shared optima have access to the evaluation data during layout selection and provide retrospective comparisons only.
+All minima use a 2 dB RMS limit for every omitted position. Twelve means the best incomplete layout for that method still failed the limit. The comparison script uses zero as a placeholder error for complete layouts. The `fixed7_` columns score all methods on the same seven measured slots and the same ten withheld targets across both cabinets. The transfer columns choose the layout on one cabinet, then fit and score it on the other. The shared optima have access to the evaluation data during layout selection and provide retrospective comparisons only.
 
 Slot indices start at zero in mic-major order. Within Beta 58, E906, SM7B and X1A the order is start, middle, end. See the [recording sheet](../docs/NEXT-SESSION.md).

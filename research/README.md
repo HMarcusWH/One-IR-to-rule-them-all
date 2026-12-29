@@ -6,11 +6,22 @@ This directory contains the original paper and the code used to find witnesses f
 
 [Sequential capture paper](PAPER.md) · [Printable summary](Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md)
 
-The [brief generator](brief.py) uses the published CSVs and ReportLab 4.4.10. Set `DM_SANS` to a directory containing the static font files `DMSans_400Regular.ttf` and `DMSans_700Bold.ttf`. From the repository root, `python research/brief.py` rebuilds the PDF. The paper describes the protocol, control experiment, scope of RE2 verification and unresolved questions.
+## Which report should I read?
+
+| Report | Scope |
+| --- | --- |
+| [Original concept](../docs/Soundwoofer-RE2.pdf) | Two-page engineering proposal for cabinet blends |
+| [Pilot results](../pilot/Soundwoofer-RE2-results.pdf) | Three pages on approximating known responses with different source pairs |
+| [Virtual IRs](../virt/Soundwoofer-Virtual-IRs.pdf) | Four pages on shared palettes, waveform mixtures and fixed mic positions |
+| [Sequential capture brief](Soundwoofer-Capture-Study.pdf) and [paper](PAPER.md) | The classic planner, masked replay and reference-only control |
+
+The later ten-take, split and detail results are in [the experimental guide](../docs/EXPERIMENTS.md) and [benchmarks](../benchmarks/README.md). The PDFs describe their respective stages of the research.
+
+The [brief generator](brief.py) uses the published CSVs and ReportLab 4.4.10. Set `DM_SANS` to a directory containing the static font files `DMSans_400Regular.ttf` and `DMSans_700Bold.ttf`. From the repository root, `python research/brief.py` writes directly to the tracked `research/Soundwoofer-Capture-Study.pdf`. Use a disposable checkout when checking reproducibility. The paper describes the protocol, control experiment, scope of RE2 verification and unresolved questions.
 
 ## How to continue the search
 
-The exact verifier needs no numerical solver. The code here shows how the candidate solutions were discovered and how to rebuild their certificates. Work from the repository root with the packages in [requirements.txt](requirements.txt).
+The exact verifier needs no numerical solver. The code here shows how the candidate solutions were discovered and how to rebuild their certificates. Work from the repository root with Python 3.12, Node.js 24 and `python -m pip install -r research/requirements.txt`. See the [dependency list](requirements.txt).
 
 ## Rebuild the research snapshot
 
@@ -48,12 +59,13 @@ Inspect the remaining misses before using the candidate. A time limit is never a
 
 ## Rebuild the reports
 
-The [reports](reports) directory includes source for the two results PDFs and the first HTML index. The earlier concept brief is preserved as a PDF in docs. From the repository root, create a directory named output. Set the environment variable DM_SANS_DIR to a folder containing DMSans_400Regular.ttf and DMSans_700Bold.ttf. The scripts use ReportLab and write into output.
+The [reports](reports) directory includes source for the two results PDFs and the first HTML index. The earlier concept brief is preserved as a PDF in docs. From the repository root, create a directory named output. Set the environment variable DM_SANS_DIR to a folder containing DMSans_400Regular.ttf and DMSans_700Bold.ttf. The two PDF scripts use ReportLab and read `DM_SANS_DIR`. The sequential brief above uses `DM_SANS`. Set both variables to the same font folder to regenerate all reports. The following commands write the two historical reports and HTML index into `output/`.
 
 ```sh
+mkdir -p output
 python research/reports/report.py
 python research/reports/vr.py
 python research/reports/index.py
 ```
 
-The generated index uses paths relative to the pilot folder. For auditioning use the [preserved index](../pilot/index.html) with the adjacent IRs folder. The later offline generator has its own [build script](../lab/build.py).
+The [summary script](reports/summary.py) reads the original pilot tables. Run `python research/reports/summary.py` to inspect the distributions and selected pairs. The generated index uses paths relative to the pilot folder. For auditioning use the [preserved index](../pilot/index.html) with the adjacent IRs folder. The later offline generator has its own [build script](../lab/build.py).

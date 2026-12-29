@@ -4,11 +4,23 @@
 
 Jump to [transfer](#ten-take-transfer), [nine takes](#nine-take-multiscale-fit), [query selection](#adaptive-query-control), [geometry](#microphone-geometry), [dictionary](#tone-dictionary), [phase exports](#frozen-stereo-trials), [detail](#detail-refinement) or [integrated replay](#integrated-replay).
 
-The Marshall and Peavey recordings were known during development. Treat all choices here as exploratory. The classic planner and its original frozen replay are still the default.
+The Marshall and Peavey recordings were known during development. Treat all choices here as exploratory. The classic planner and its original frozen replay are still the default. The experiments below are implemented. The [software roadmap](../Roadmap/README.md) describes proposed extensions.
+
+## What you need
+
+| Task | Inputs |
+| --- | --- |
+| Try a policy, render, build a dictionary or seal a trial | Python 3.12 and `python -m pip install -r capture/requirements.txt`. Demos use public profiles. Real sessions require your own WAVs. |
+| Check saved fits and numerical searches | See the [runner table](REPRODUCE.md#which-replay-should-i-run). Add Node.js 24 for the bundled JavaScript verifier. |
+| Run a command with `--re2` | Use the [pinned native build](#native-re2-replay). A separate checkout is unnecessary for ordinary capture. |
+| Run a study with `--pack` | Use the original Soundwoofer ZIP, including its original paths. Import, planning and scoring can use other libraries. |
+| Check formal handoffs | Add the Lean 4.37.1 executable. See [integrated replay](#integrated-replay). |
+
+Run from the root, using fresh output paths. `--bands` selects analysis resolution. It does not set the WAV sample rate.
 
 ## Ten-take transfer
 
-Run from the root with the usual [capture dependencies](REPRODUCE.md). Each output directory must be new.
+The first two commands use the [capture package](CLI.md). The last command also requires Node.js and writes a new ledger into the directory created by the demo.
 
 ```sh
 python -m capture demo --policy ten --bands 100 --out work/ten
@@ -16,7 +28,7 @@ python -m capture render work/ten/model.json --mic E906 --position 0.5 --out wor
 python -m capture.audit --ledger work/layouts.jsonl
 ```
 
-The same policy works with [plan and simulate](PLANNER.md) and a complete matching calibration. Use the four study microphone labels and start, middle, end. Sheet order can differ. The layout always asks for everything except Beta58 start and E906 middle. It accepts extra observations. The default correction is 0.25. Use `--alpha 0` for the same-layout additive control. The risk field reports correction magnitude only. A fixed stop can fail. Score withheld captures separately.
+The same policy works with [plan and simulate](PLANNER.md) and a complete matching calibration. Use the four study microphone labels and start, middle, end. Sheet order can differ. The required layout includes everything except Beta58 start and E906 middle. It accepts extra observations. The default correction is 0.25. Use `--alpha 0` for the same-layout additive control. The risk field reports correction magnitude only. A fixed stop can fail. Score withheld captures separately.
 
 For target Y, reference R and least-squares extension W from observed slots S, predict W Y[S] + α(R − W R[S]). Keep measurements unchanged. This costs 12 + 10 = 22 recordings for a reference and one target. At 100 bands the two hidden positions per cabinet gave worst errors of 1.868 and 1.873 dB. The [report](../benchmarks/transfer_bounds.json) separates measured export errors from model errors.
 
@@ -28,9 +40,10 @@ Each ledger line contains the measured zero-based indices, a positive inverse de
 
 ## Native RE2 replay
 
-Use a separate trusted checkout. The six historical JavaScript modules must match the pinned revision byte for byte. The public run works without the original audio. Append `--pack /path/to/pack.zip` to remeasure the private archive.
+The adapter loads the Python MCP handler and the matching release-mode Rust worker from a clean Git checkout. Use Git, Cargo, Node.js 24 and the Python dependencies above. The six historical JavaScript modules must match the bundled copies byte for byte. The [planning preview](../Roadmap/replay/planning/README.md#pinned-re2-preview) is a separate build. The public run works without the original audio. Append `--pack /path/to/pack.zip` to remeasure the private archive.
 
 ```sh
+mkdir -p work
 git clone https://github.com/HMarcusWH/Riemann-Encabulator-2.git work/re2
 git -C work/re2 checkout a699fe0810e45447ef43ecaf43ae1c18bb50af14
 (cd work/re2 && cargo build --locked --release --manifest-path companions/mcp/native/Cargo.toml)
@@ -44,11 +57,10 @@ The MCP handler calls Rust and independently replays the evidence in Python. Its
 
 ```sh
 python -m capture demo --policy split --bands 100 --out work/nine
-python -m capture demo --policy ambiguity --re2 work/re2 --out work/active
-python -m capture.frontier --re2 work/re2
+python -m capture.frontier
 ```
 
-For the fixed split policy leave out Beta58 start, E906 middle and SM7B start. Cost with one reference is 21 of 24. With the same four microphones the live planner accepts the same CSV as the ten-take experiment. Both fixed plans require a reference. Use the classic policy to reproduce the original paper.
+For the fixed split policy leave out Beta58 start, E906 middle and SM7B start. Cost with one reference is 21 of 24. With the same four microphones the live planner accepts the same CSV as the ten-take experiment. All three fixed policies require a reference. Use the classic policy to reproduce the original paper.
 
 Let W predict by the additive model and B predict by the same-mic mean. For each layer form L = w W + (1 − w) B and predict L Y[S] + α(R − L R[S]). For the broad component use (w, α) = (0.9, 0.5). For detail use (0.6, 0.2). The projection averages groups of four normalized dB values at 100 bands. This differs from recomputing power at 25 bands. At 25 bands all energy is in the broad component. Preserve actual measurements.
 
@@ -63,11 +75,25 @@ The [Schur implementation](../capture/scales.py) eliminates the diagonal microph
 
 ## Adaptive query control
 
-For each candidate slot, the active policy compares additive, same-mic, quarter transfer and split predictions. It bins the distance from the additive curve in half-dB increments. Measured slots have zero disagreement. A query minimizes the largest bin population, preferring higher estimated risk and then lower slot index. If the menu cannot separate the models, use the highest risk. The stop checks the maximum risk over **all** slots and a prospective guard. The models are refit from the observed prefix. A query recommends what to measure next, even when a provisional stop means it need not be taken.
+```sh
+python -m capture demo --policy ambiguity --out work/active
+python -m capture demo --policy ambiguity --cold --out work/active-cold
+```
+
+After [native setup](#native-re2-replay) compare the verified route.
+
+```sh
+python -m capture demo --policy ambiguity --re2 work/re2 --out work/active-checked
+python -m capture.frontier --re2 work/re2
+```
+
+For each candidate slot, the active policy compares additive, same-mic, quarter transfer and split predictions. It bins the distance from the additive curve in half-dB increments. Measured slots have zero disagreement. A query minimizes the largest bin population, preferring higher estimated risk and then lower slot index. If the menu cannot separate the models, use the highest risk. The stop checks the maximum risk over **all** slots and a prospective guard. The models are refit from the observed prefix. The `queries` trace can retain a proposed candidate even when `next_slot` is null. Follow `next_slot` for the actual acquisition decision. In [frontier.json](../benchmarks/frontier.json), `active` and `active_cold` refer to `--policy ambiguity` with and without a reference.
 
 With `--re2`, the exact finite-menu solver replays shift registers encoding those integer bins and independently checks the choice. This certifies the menu objective only. The standalone planner uses the same deterministic rule. [Replay](../capture/frontier.py) includes the alternatives on each policy's actual mask. At 25 bands reference-assisted active runs still used nine measurements. The cold Marshall run falsely stopped at eight (2.461 dB). All four active runs at 100 bands needed twelve. Keep the failed results when evaluating this policy.
 
 ## Microphone geometry
+
+Use `work/nine` from the [split demo](#nine-take-multiscale-fit). Only the second command needs native RE2.
 
 ```sh
 python -m capture render work/nine/model.json --mic E906 --position 0.375 --interpolation quadratic --out work/jet.wav
@@ -80,6 +106,8 @@ The [geometry experiment](../capture/geometry.py) constructs exact RE2 jet panel
 
 ## Tone dictionary
 
+For any WAV library, run the first three commands with at least two files. The fourth command specifically verifies the original Soundwoofer pack with native RE2. A [three-file public example](CLI.md#quick-run-with-public-data) is available without either.
+
 ```sh
 python -m capture import /path/to/pack.zip work/bank
 python -m capture dictionary work/bank/profiles.npz --bands 100 --tolerance 2 --out work/tones.npz
@@ -87,9 +115,11 @@ python -m capture blend work/tones.npz --indices 0 1 --weights 0.3 0.7 --out wor
 python -m capture.library_study --re2 work/re2 --pack /path/to/pack.zip
 ```
 
-Keep inventory.csv beside the dictionary. Indices are zero-based in the import order. The dictionary stores level-normalized tone curves only. The error limit compares decoded curves to the quantized input at the requested resolution. It does not bound individual bands, synthesis, timing, stereo or waveform error. Convex blends of corresponding profiles retain the RMS bound by the triangle inequality.
+Keep the original `inventory.csv` with the dictionary. Use zero-based indices from that import, in sorted relative-path order. Historical pack IDs in [virt/inventory.csv](../virt/inventory.csv) start at 1 and use a separate ordering. Use the [digest lookup example](HANDOVER.md#match-the-right-recording) to relate the two. The dictionary stores level-normalized tone curves only. The error limit compares decoded curves to the quantized input at the requested resolution. It does not bound individual bands, synthesis, timing, stereo or waveform error. Convex blends of corresponding profiles retain the RMS bound by the triangle inequality.
 
 With `--method basis` the encoder learns shared principal components, quantizes coefficients to signed bytes and stores exceptional curves losslessly. It chooses the smallest uncompressed array payload over ranks unless a rank is supplied. Auto also compares raw profiles and scalar codebooks, measures every decoded row and chooses the smallest tested NPZ meeting the tolerance.
+
+The next table comes from the study runner in **historical inventory order**. File sizes describe one compressed profile table at one resolution. The imported `profiles.npz` contains both resolutions. Changing row order can change compression sizes.
 
 | 368 profiles, 2 dB | Lossless NPZ | Basis NPZ | Auto NPZ | Auto worst RMS |
 |---|---:|---:|---:|---:|
@@ -98,32 +128,69 @@ With `--method basis` the encoder learns shared principal components, quantizes 
 
 Both auto runs chose a 5.5 dB scalar step. A finer byte-scale control had lower errors at more bytes. The table excludes filenames for all methods. Sizes refer to these toolchain runs. No physical capture savings follow from profile compression.
 
+For comparison, importing the same ZIP in sorted order produced 3,413 B and 9,904 B in auto mode at 25 and 100 bands in the reference environment. The worst errors were unchanged.
+
 The public 25-band and [pack-only 100-band](../benchmarks/dictionary100.json) runs also hold out each of 31 cabinet name families, merging known session prefixes. Train the basis and choose rank on the other families, project each held-out curve using its own coefficients and disable exceptions. At 25 bands 53 of 368 exceeded 2 dB. At 100 bands 91 did. This tests basis transfer to known measurements. It is separate from reconstructing a missing measurement.
 
 ## Frozen stereo trials
 
-Use the [studio workflow](PLANNER.md) with `--policy split --bands 100`. Stop when the planner returns a provisional model. Put the measured WAVs in a separate directory. Keep the two sheets in the original mic, position, file format. In this example the first sheet contains nine rows and the second contains only the three held-out rows.
+### Record a new trial
+
+Follow the [studio workflow](PLANNER.md#record-a-new-cabinet). At `provisional_stop` save your own model, for example `work/stopped/model.json`. The measured WAVs must reproduce the measured profiles in that exact model. A public demo model will not match a newly recorded cabinet.
+
+The full target sheet works for both steps. It can also be split into measured and withheld rows. Keep the labels `start`, `middle` and `end` and the original relative filenames. Use the actual recording order to decide which WAVs belong in each folder. The measured flags in the model determine what `freeze` reads.
 
 ```sh
-python -m capture freeze work/nine/model.json measured.csv --source captures/measured --out work/frozen
+python -m capture freeze work/stopped/model.json work/target.csv --source work/target --out work/sealed
 ```
 
-Record the printed seal, the Git commit, the reference, the recording day and the policy outside the trial folder **before** collecting the missing positions. Replace SEAL below with that original value. The seal detects changes against the recorded digest. It does not authenticate when or by whom a session was recorded.
+Save the printed seal, Git commit, policy, reference and recording day outside the trial folder **before** collecting the missing positions. The seal detects changes against the recorded digest. It does not authenticate when or by whom a session was recorded. Put the withheld WAVs under `work/validation` and replace `SEAL` below with the saved digest.
 
 ```sh
-python -m capture validate work/frozen later.csv --source captures/withheld --seal SEAL --out work/scores.json
-python -m capture.validation --pack /path/to/pack.zip
+python -m capture validate work/sealed work/target.csv --source work/validation --seal SEAL --out work/scores.json
 ```
 
 Freeze checks the measured profiles against the model, then makes two 24-bit exports per hidden slot. The mono minimum-phase filter is at 44.1 kHz. The alternate phase template uses the nearest measured position from the same microphone, or two delay-aligned bracketing positions. The three labels correspond to 0, ½ and 1. A causal minimum-phase equalizer applies the same correction to both channels and allows 16,384 extra frames of decay. The output retains the anchor sample rate and channel count. Record one common rate and channel layout. Freeze needs a same-mic anchor at every missing position. Timing and phase follow the template and may differ from the actual withheld impulse.
 
 Validate verifies the seal, model and WAV hashes before opening held-out audio. It rejects exact copies of measured WAVs. It reports model, minimum-phase and template errors separately along with waveform deviation and the absolute correlation lag within a ±5 ms window. Re-encoding a duplicate defeats a byte comparison. Keep acquisition records.
 
-On the [private-pack replay](../benchmarks/phase_validation.json), nine-take template exports peaked at 1.940 dB over six 100-band omissions. Cropping a zero-phase correction at the template boundaries peaked at 4.295 dB. Median relative waveform deviation went from 0.887 for the anchor to 0.794 after correction. The two outside-grid paths used a different, two-endpoint interpolation task. Both missed 2 dB at 100 bands. The split model also missed at 200 and 400 bands. Those resolutions are research diagnostics only.
+### Replay a known trial
+
+For a repeatable example with the original pack, run the following from the root. `simulate` has already scored the hidden rows here. This checks software behavior on known inputs. Use the preceding workflow for an independent test.
+
+```sh
+PACK="/path/to/Soundwoofer.zip"
+python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --policy detail --bands 100 --out work/stereo-demo
+python -m capture freeze work/stereo-demo/model.json benchmarks/slots/Marshall.csv --source "$PACK" --out work/stereo-frozen
+```
+
+Replace `SEAL` below with the digest printed by `freeze`. The second command replays all 12 studio runs across both cabinets, both resolutions and all three fixed policies.
+
+```sh
+python -m capture validate work/stereo-frozen benchmarks/slots/Marshall.csv --source "$PACK" --seal SEAL --out work/stereo-validation.json
+python -m capture.validation --pack "$PACK"
+```
+
+Read `worst` in `work/stereo-validation.json`. These are three different comparisons against the same three withheld Marshall measurements.
+
+| Field | What was scored | Expected maximum at 100 bands |
+| --- | --- | ---: |
+| `model_db` | Predicted normalized curve | 1.916168 dB |
+| `minimum_db` | Actual mono synthesized WAV | 1.916046 dB |
+| `phase_db` | Decoded phase-template WAV | 1.915714 dB |
+
+Each has its own verdict in `passed`. The `phase_db` score is still a magnitude error. Inspect `errors[].phase.relative_wave` and `errors[].phase.abs_lag_samples` for waveform and timing differences.
+
+On the [private-pack replay](../benchmarks/phase_validation.json), the earlier nine-take **split** template exports peaked at 1.940 dB over six 100-band omissions. Cropping a zero-phase correction at the template boundaries peaked at 4.295 dB. Median relative waveform deviation went from 0.887 for the anchor to 0.794 after correction. The two outside-grid paths used a different, two-endpoint interpolation task. Both phase-template exports missed the 2 dB threshold at 100 bands. The Warwick measured 2.420 dB and the Gallien Krueger 3.589 dB. The split model also missed at 200 and 400 bands. Those resolutions are research diagnostics only.
 
 For a real listening study, use the [ABX protocol](LISTENING.md) with a frozen WAV and its measured counterpart. Preselect comparisons and preserve every completed log. Run `python -m capture abx logs/*.json --out work/listening.json` to validate votes and compute one-sided guessing probabilities with Bonferroni adjustments across the supplied logs. The command cannot establish that a log came from a human or that all planned comparisons are present. No independent full cabinet session or human listening result is included in this replay.
 
 ## Detail refinement
+
+```sh
+python -m capture demo --policy detail --bands 100 --out work/detail-demo
+python -m capture.detail
+```
 
 A further exploratory search kept the nine-take mask and varied the gains on two orthogonal detail layers. Use `--policy detail` with demo, plan or simulate. It applies (w, α) = (0.9, 0.6) at 25 bands, then (0.7, 0.2) on detail with unit gain up to 50 bands and 0.75 above. Measured values are preserved. The [search record](../benchmarks/detail.json) covers a grid of 240,100 possible settings per layout with gains in {0.25, 0.5, 0.75, 1, 1.25}. Nonnegative layer energy allows early pruning. The eight-take minimum in this grid was 2.145 dB. Exact integer squared margins are recorded for the selected nine-take predictions at both supported resolutions. The search itself is numerical.
 
@@ -133,11 +200,11 @@ A further exploratory search kept the nine-take mask and varied the gains on two
 | Split | 9 | 1.486 | 1.940 |
 | Detail | 9 | 1.542 | 1.916 |
 
-The detail variant improved the 100-band maximum slightly and worsened the 25-band result. All three are retrospective. At 200 and 400 bands even the detail model exceeded the 2 dB limit. A different resolution partitions the same passband into different power averages.
+The detail variant improved the 100-band maximum slightly and worsened the 25-band result. All three are retrospective. The [resolution sweep](../benchmarks/phase_validation.json) reports worst detail **model** errors of 2.350 dB at 200 bands and 2.452 dB at 400 bands across the two cabinets. These are diagnostics on the same nine-slot mask. A different resolution partitions the same passband into different power averages.
 
 ## Integrated replay
 
-After building the [native adapter dependencies](#native-re2-replay), run the first command for all public experimental checks. The second includes private remeasurement and 12 frozen studio runs. The third is optional and requires a local Lean 4.37.1 installation.
+After building the [native adapter dependencies](#native-re2-replay), run the first command for the six public reconstruction modules listed in the [runner table](REPRODUCE.md#which-replay-should-i-run). The second includes private remeasurement and 12 frozen studio runs. The third is optional and requires a local Lean 4.37.1 installation.
 
 ```sh
 python -m capture.study --re2 work/re2
@@ -145,7 +212,13 @@ python -m capture.study --re2 work/re2 --pack /path/to/pack.zip
 python -m capture.formal --re2 work/re2 --lean /path/to/lean
 ```
 
-You can combine all three with the two optional flags on `capture.study`. The [complete historical test instructions](REPRODUCE.md) also cover the pair enumeration, browser and archive checks.
+To run the public, private and formal steps in sequence use
+
+```sh
+python -m capture.study --re2 work/re2 --pack /path/to/pack.zip --lean /path/to/lean
+```
+
+The runner names omitted private and Lean checks when the corresponding flags are absent. The [complete historical test instructions](REPRODUCE.md) also cover the pair enumeration, browser and archive checks.
 
 The [formal run](../capture/formal.py) sends eight actual first-band normal systems through RE2. For each of two cabinets it uses the ten-take coefficient and the three distinct nine-take corrections on the 100-band grid. These are the additive parts before blending with microphone means. RE2 rebuilds the condition and integral Schur requests from the source. It solves and checks every distinct request with Lean enabled. Identical requests share a replay within this run. [Request hashes and image decisions](../benchmarks/formal_blocks.json) are recorded for comparison. The proof scope is the finite chain bounds, contraction and image tests. RE2 does not certify the acoustic estimator, reconstruction thresholds or a general Boardman convergence result.
 

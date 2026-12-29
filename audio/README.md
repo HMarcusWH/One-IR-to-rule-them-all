@@ -23,8 +23,15 @@ From the repository root, use Python 3.12. To restore one collection, use the ZI
 python tools/unpack.py --only positions-7
 ```
 
+To use the archived [pilot index](../pilot/index.html) with its linked WAVs, restore both collections from the repository root.
+
+```sh
+python tools/unpack.py --only pilot-wave
+python tools/unpack.py --only pilot-tone
+```
+
 To restore all six, run `python tools/unpack.py`. Each WAV is checked against its study manifest. A differing local file stops restoration. Existing identical files stay in place.
 
-Open [the pilot index](../pilot/index.html) locally after restoring both pilot archives. The [capture replay](../lab/Capture-Replay.html) and [virtual IR lab](../virt/Soundwoofer-IR-Lab.html) work without these ZIPs. For the later nine-recording experiment use [the demo command](../docs/PLANNER.md#try-the-public-demo).
+Open [the pilot index](../pilot/index.html) locally after restoring both pilot archives. The [capture replay](../lab/Capture-Replay.html) and [virtual IR lab](../virt/Soundwoofer-IR-Lab.html) work without these ZIPs. For the classic nine-take demo use [the studio walkthrough](../docs/PLANNER.md#try-the-public-demo). For nine takes at 100 bands see [split](../docs/EXPERIMENTS.md#nine-take-multiscale-fit) and [detail](../docs/EXPERIMENTS.md#detail-refinement).
 
 [Back to the project](../README.md)

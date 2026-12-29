@@ -6,7 +6,13 @@
 
 Loop an amp recording with the cab bypassed. Use two footswitches to choose between level-matched sounds while the band plays. The next pair changes with each vote. Compare a favorite, a new blend and the previous winner. Hear the actual pedal-length file before saving it.
 
-**Status** · Everything in the build table is proposed. The [research scripts](replay/README.md) run today. The existing [offline lab](../lab/README.md) offers virtual placement, manual blends and a separate blind listening test. It has no adaptive preference UI. No independent cabinet session or human preference result has been recorded.
+**Status** · Everything in the build table is proposed. The [research scripts](replay/README.md) run today. The existing [offline lab](../lab/README.md) offers virtual placement, manual blends and a separate blind listening test. It has no adaptive preference UI. No independent cabinet session or human preference result is included.
+
+## What already exists
+
+Use the [command reference](../docs/CLI.md) for available operations. Today's `ambiguity` policy selects **measurements** by model disagreement. The [audition prototype](replay/audition/README.md) simulates **listener choices** with a spectral distance. The [ABX page](../docs/LISTENING.md) tests discrimination. None of these currently learns a player's preferences from a live session.
+
+The existing [renderer](../docs/EXPERIMENTS.md#microphone-geometry) supports linear and quadratic interpolation. The existing [dictionary](../docs/EXPERIMENTS.md#tone-dictionary) accepts explicit blend weights. The roadmap adds measured placement uncertainty, automatic search and device-specific export. The [partial recovery replay](replay/planning/partial.py) checks historical layouts offline. It has no effect on a live stop.
 
 ## Pick a starting point
 
@@ -25,7 +31,7 @@ The IDs preserve the original IR11–IR21 plan. IR20 is split into smaller chang
 | --- | --- | --- | --- |
 | [IR20a · Audition](specs/audition.md) | Current library and lab | Loop, hidden A/B, undo, keyboard and MIDI | Eight decisions present nine distinct candidates in the binary control. Rewind reproduces history. |
 | [IR11 · Compatibility](specs/verification.md#ir11-compatibility) | Current and candidate RE2 builds | Isolated backend, identity checks and historical replay | Old and candidate fixtures pass on their named builds. A mixed installation is refused. |
-| [IR12 · Partial recovery](specs/capture.md#ir12-recovery-per-slot) | IR11 | Per-slot decoder, blind direction and missing-anchor status | Reproduce all 24,564 hidden-row outcomes. |
+| [IR12 · Partial recovery](specs/capture.md#ir12-recovery-per-slot) | IR11 | Per-slot decoder, blind direction and missing-anchor status | Match all 24,564 [offline outcomes](replay/planning/partial.json) through the new adapter. |
 | [IR13 · Price and loss](specs/capture.md#ir13-cost-and-loss) | IR12 | Search the full twelve-slot grid with loss scenarios and explicit costs | Reproduce 217 structurally resilient layouts and all small-menu optima. |
 | [IR14 · Noise](specs/capture.md#ir14-weighting-and-uncertainty) | IR12 | Weighted fitting and sensitivity of the actual detail model | Recover the equal-weight baseline and verify the layer gains. |
 | [IR15 · Retakes](specs/capture.md#ir15-retake-or-continue) | IR13, IR14 | Recommend repeat, replacement, guard or stop | Revoke stale stops in all nine loss cases. |
