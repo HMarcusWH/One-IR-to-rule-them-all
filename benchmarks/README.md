@@ -1,4 +1,19 @@
-# Capture comparisons
+# Adaptive replay
+
+[Protocol frozen before replay](https://github.com/HMarcusWH/One-IR-to-rule-them-all/commit/346cbd0d68cd084db7b11c5e373aba4e85ee84dc) · [Session guide](../docs/PLANNER.md) · [Source](../capture/replay.py)
+
+| 25 bands, 2 dB per omitted slot | Marshall | Peavey |
+|---|---:|---:|
+| Cold, no reference | 8 recordings, **2.420 dB, fail** | 8 recordings, 1.905 dB |
+| Transfer using the other full grid | 9 recordings, 1.648 dB | 9 recordings, 1.461 dB |
+| Fixed nine selected on the other grid | 1.975 dB | **2.106 dB, fail** |
+
+The table shows maximum RMS error over the positions each method left unmeasured. Sets differ between methods. Both transfer runs passed after eight target recordings and a ninth guard. Only hindsight reveals that the first seven Peavey and first eight Marshall readings were already sufficient along those particular paths. A complete reference plus one new cabinet cost 12 + 9 = 21 recordings. Both policies at 100 bands took all 12. There is no held-out score in those four runs.
+
+- [Stopping decisions](adaptive.csv) give the recording order and original IDs. [Trajectories](trajectory.csv) separate observed scores from evaluation-only errors. [Hidden positions](held_out.csv) include remeasured WAV errors. [Phase controls](phase.csv) show raw and delay-aligned blends on ten separate paths.
+- Run `python -m capture.replay` to reconstruct the adaptive tables from public features. Add `--pack /path/to/pack.zip` to verify the audio and phase table. The replay repeats decisions using only recorded responses. RE2 checks 2,250 exact normal-equation fits, 30 positive definite matrices and 30 maxima of supplied, rounded scores. Those checks do not certify the risk estimates or perceptual quality.
+
+## Fixed layout comparisons
 
 Run from the root with Python 3.12. This comparison uses only the saved grid features.
 

@@ -1,0 +1,13 @@
+mic,position,file,order
+Beta58,start,Beta58_000.wav,
+Beta58,middle,Beta58_050.wav,
+Beta58,end,Beta58_100.wav,
+E906,start,E906_000.wav,
+E906,middle,E906_050.wav,
+E906,end,E906_100.wav,
+SM7B,start,SM7B_000.wav,
+SM7B,middle,SM7B_050.wav,
+SM7B,end,SM7B_100.wav,
+X1A,start,X1A_000.wav,
+X1A,middle,X1A_050.wav,
+X1A,end,X1A_100.wav,

@@ -36,4 +36,6 @@ Each command writes 84 mono demonstration filters, fitted curves and a scores.cs
 3. Compare predicted, original and nearest measured responses at matched playback levels using the same dry guitar and bass takes. Randomize the labels and include repeat measurements. Log listener judgments independently of the numerical score.
 4. Save the outcome even if a plan fails. If the layout changes after seeing these data, mark this cabinet as development data and use a different cabinet for the next evaluation.
 
-A future adaptive planner could suggest the next position to measure, then stop once an independently validated criterion is met. This handover implements the two fixed plans. It does not claim that automatic stopping has been validated.
+## Test adaptive stopping independently
+
+Use the [adaptive planner](PLANNER.md) with the same twelve slots and a separate, complete reference. Save the provisional stop and predictions before unlocking additional measurements. The cold policy stopped too early on one of the two historical cabinets. Keep the final validation captures separate from the planner.

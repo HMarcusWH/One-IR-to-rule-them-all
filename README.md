@@ -6,6 +6,14 @@ How few real recordings can give a player continuous control over mic placement 
 
 [Read the four-page report](virt/Soundwoofer-Virtual-IRs.pdf) · [Plan a new capture](docs/NEXT-SESSION.md) · [Check the mathematics](virt/audit/METHOD.md) · [Reproduce the work](docs/REPRODUCE.md)
 
+## How many recordings on the next cabinet?
+
+**Nine of twelve in both transfer tests** at a 2 dB limit over 25 frequency bands. The [adaptive planner](docs/PLANNER.md) used the other cabinet as a complete reference. That costs **21 measurements for the first two cabinets**. The worst hidden errors were 1.65 dB on Marshall and 1.46 dB on Peavey. With no reference, stopping at eight failed on Marshall. At 100 bands the planner requested all twelve in every run.
+
+[See all decisions](benchmarks/adaptive.csv) · [Inspect each hidden recording](benchmarks/held_out.csv) · [Replay the study](benchmarks/README.md) · [Import another library](docs/PLANNER.md#bring-another-ir-library)
+
+Only 24 of the 368 files formed these two matching grids. The planner saw target WAVs one at a time in a retrospective replay. Test a new cabinet before relying on this stopping rule.
+
 ## Try the instrument
 
 Open [Soundwoofer-IR-Lab.html](virt/Soundwoofer-IR-Lab.html) **locally after downloading**. No server, npm install or audio upload is required.
@@ -20,7 +28,7 @@ The slider follows a mathematical model. Unmeasured positions have no physical g
 
 | Question | Result | Scope |
 |---|---|---|
-| How many slots must we measure per cabinet? | **7 of 12** at 25 bands, **11 of 12** at 100 bands | Smallest shared layouts meeting 2 dB RMS on two four-mic grids under an additive model |
+| How small was the best layout after seeing both grids? | **7 of 12** at 25 bands, **11 of 12** at 100 bands | Smallest shared layouts meeting 2 dB RMS on two four-mic grids under an additive model |
 | How many original tone profiles cover any blend? | **80** at 2 dB, **35** at 3 dB | Mean-centered 25-band dB profiles. Recipes were learned from all 368 measurements |
 | How many original waveforms cover any mix? | **354** at 20% relative error, **366** at 10%, **368** for exact recovery | Fixed timing, nonnegative gains totaling one, a fixed substitution per omitted file |
 

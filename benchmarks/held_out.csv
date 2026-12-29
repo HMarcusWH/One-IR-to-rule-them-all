@@ -1,0 +1,15 @@
+bands,policy,target,reference,index,pack_id,mic,position,estimated_db,error_db,synthesis_db,exported_wav_db
+25,cold,Marshall,,2,332,Beta58,end,1.440191,1.140866,0.000939,1.140738
+25,cold,Marshall,,4,337,E906,middle,1.345229,1.544181,0.000685,1.544148
+25,cold,Marshall,,8,339,SM7B,end,1.390359,2.419839,0.000799,2.419891
+25,cold,Marshall,,9,341,X1A,start,1.345229,1.614067,0.000407,1.614060
+25,cold,Peavey,,2,345,Beta58,end,1.475383,1.331864,0.000601,1.331807
+25,cold,Peavey,,4,350,E906,middle,1.567012,0.720147,0.000762,0.719996
+25,cold,Peavey,,8,352,SM7B,end,1.573187,1.905382,0.000684,1.905271
+25,cold,Peavey,,9,354,X1A,start,1.567012,1.394337,0.000635,1.394621
+25,transfer,Marshall,Peavey,1,334,Beta58,middle,1.664790,1.454733,0.000413,1.454722
+25,transfer,Marshall,Peavey,5,336,E906,end,1.664755,1.648256,0.000836,1.648168
+25,transfer,Marshall,Peavey,9,341,X1A,start,1.589957,1.396841,0.000393,1.396826
+25,transfer,Peavey,Marshall,1,347,Beta58,middle,1.428241,1.350920,0.000621,1.350943
+25,transfer,Peavey,Marshall,5,349,E906,end,1.732166,1.196734,0.000453,1.196774
+25,transfer,Peavey,Marshall,6,351,SM7B,start,1.681607,1.460989,0.000846,1.460913
