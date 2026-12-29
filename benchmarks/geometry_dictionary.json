@@ -1,0 +1,479 @@
+{
+  "re2": "a699fe0810e45447ef43ecaf43ae1c18bb50af14",
+  "jets": [
+    {
+      "order": 2,
+      "evaluations": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1/2"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "common": 2
+    },
+    {
+      "order": 3,
+      "evaluations": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1/2",
+          "1/4"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "common": 0
+    }
+  ],
+  "geometry": {
+    "Marshall": {
+      "details": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "joint": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tracks": [
+        {
+          "midpoint_error_db": 2.397719,
+          "slope_rms": 4.357847,
+          "curvature_rms": 19.181753
+        },
+        {
+          "midpoint_error_db": 2.096766,
+          "slope_rms": 3.756286,
+          "curvature_rms": 16.77413
+        },
+        {
+          "midpoint_error_db": 2.929513,
+          "slope_rms": 5.587825,
+          "curvature_rms": 23.436102
+        },
+        {
+          "midpoint_error_db": 2.820676,
+          "slope_rms": 5.517703,
+          "curvature_rms": 22.565409
+        }
+      ]
+    },
+    "Peavey": {
+      "details": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "joint": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tracks": [
+        {
+          "midpoint_error_db": 2.650244,
+          "slope_rms": 5.62045,
+          "curvature_rms": 21.201954
+        },
+        {
+          "midpoint_error_db": 1.84443,
+          "slope_rms": 6.253368,
+          "curvature_rms": 14.755441
+        },
+        {
+          "midpoint_error_db": 2.261198,
+          "slope_rms": 6.375168,
+          "curvature_rms": 18.089586
+        },
+        {
+          "midpoint_error_db": 2.265998,
+          "slope_rms": 6.304366,
+          "curvature_rms": 18.127984
+        }
+      ]
+    }
+  },
+  "library": {
+    "dictionary": {
+      "rows": 368,
+      "bands": 25,
+      "method": "basis",
+      "rank": 13,
+      "step": 0,
+      "exceptions": 4,
+      "worst_db": 1.997373,
+      "median_db": 1.026848,
+      "raw_bytes": 36800,
+      "payload_bytes": 6600,
+      "raw_npz_bytes": 28169,
+      "dictionary_npz_bytes": 6588
+    },
+    "auto": {
+      "rows": 368,
+      "bands": 25,
+      "method": "scalar",
+      "rank": 0,
+      "step": 55000,
+      "exceptions": 0,
+      "worst_db": 1.979243,
+      "median_db": 1.595107,
+      "raw_bytes": 36800,
+      "payload_bytes": 9204,
+      "raw_npz_bytes": 28169,
+      "dictionary_npz_bytes": 3409
+    },
+    "scalar_npz_bytes": 8099,
+    "scalar_worst_db": 0.15633,
+    "other_families": {
+      "groups": 31,
+      "over_two": 53,
+      "worst_db": 4.440806,
+      "median_db": 1.316967,
+      "runs": [
+        {
+          "group": "Ampeg Classic",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 4.440806,
+          "over_two": 12
+        },
+        {
+          "group": "Ashdown ABM BP150",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 2.030274,
+          "over_two": 1
+        },
+        {
+          "group": "Ashdown MAG 410 T Deep",
+          "rank": 12,
+          "n": 12,
+          "worst_db": 2.176316,
+          "over_two": 2
+        },
+        {
+          "group": "Bandit 112",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 1.874777,
+          "over_two": 0
+        },
+        {
+          "group": "Behringer BG412F",
+          "rank": 13,
+          "n": 2,
+          "worst_db": 1.986041,
+          "over_two": 0
+        },
+        {
+          "group": "Behringer Ultrastack BG412F",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 1.996907,
+          "over_two": 0
+        },
+        {
+          "group": "Bugera V55 Infinium",
+          "rank": 12,
+          "n": 15,
+          "worst_db": 2.324375,
+          "over_two": 1
+        },
+        {
+          "group": "Crate GFX 212",
+          "rank": 12,
+          "n": 12,
+          "worst_db": 2.150317,
+          "over_two": 2
+        },
+        {
+          "group": "Custom 412",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 1.713806,
+          "over_two": 0
+        },
+        {
+          "group": "Custom Cab",
+          "rank": 13,
+          "n": 3,
+          "worst_db": 1.721129,
+          "over_two": 0
+        },
+        {
+          "group": "EBS Gorm ET350",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 1.623381,
+          "over_two": 0
+        },
+        {
+          "group": "FBT 250",
+          "rank": 14,
+          "n": 12,
+          "worst_db": 1.563939,
+          "over_two": 0
+        },
+        {
+          "group": "Fender Twin Reverb",
+          "rank": 13,
+          "n": 3,
+          "worst_db": 1.842068,
+          "over_two": 0
+        },
+        {
+          "group": "Gallien Krueger GK 250ML",
+          "rank": 13,
+          "n": 16,
+          "worst_db": 2.399698,
+          "over_two": 1
+        },
+        {
+          "group": "Koch",
+          "rank": 13,
+          "n": 6,
+          "worst_db": 1.891453,
+          "over_two": 0
+        },
+        {
+          "group": "Kustom Shanute Kansas",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 2.855103,
+          "over_two": 3
+        },
+        {
+          "group": "Line 6 Spider III",
+          "rank": 12,
+          "n": 12,
+          "worst_db": 2.722308,
+          "over_two": 5
+        },
+        {
+          "group": "Marshall 1960VB",
+          "rank": 12,
+          "n": 26,
+          "worst_db": 2.211606,
+          "over_two": 1
+        },
+        {
+          "group": "Marshall JCM800 Lead Series",
+          "rank": 13,
+          "n": 4,
+          "worst_db": 1.777459,
+          "over_two": 0
+        },
+        {
+          "group": "Marshall JVM 205C",
+          "rank": 12,
+          "n": 12,
+          "worst_db": 2.081568,
+          "over_two": 1
+        },
+        {
+          "group": "Marshall MF280B",
+          "rank": 12,
+          "n": 37,
+          "worst_db": 2.781479,
+          "over_two": 2
+        },
+        {
+          "group": "Mesa Powerhouse",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 2.952729,
+          "over_two": 9
+        },
+        {
+          "group": "Mesa Traditional",
+          "rank": 13,
+          "n": 3,
+          "worst_db": 1.576738,
+          "over_two": 0
+        },
+        {
+          "group": "Nemesis NC250",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 3.060718,
+          "over_two": 4
+        },
+        {
+          "group": "Peavey 115BXBW",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 1.793431,
+          "over_two": 0
+        },
+        {
+          "group": "Peavey EX412 (Slant)",
+          "rank": 12,
+          "n": 13,
+          "worst_db": 1.374679,
+          "over_two": 0
+        },
+        {
+          "group": "Torque 112",
+          "rank": 12,
+          "n": 12,
+          "worst_db": 2.277773,
+          "over_two": 1
+        },
+        {
+          "group": "Trace Elliot 1248H",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 1.963028,
+          "over_two": 0
+        },
+        {
+          "group": "Vox T25",
+          "rank": 13,
+          "n": 12,
+          "worst_db": 2.548547,
+          "over_two": 5
+        },
+        {
+          "group": "Warwick BC20",
+          "rank": 14,
+          "n": 12,
+          "worst_db": 2.139,
+          "over_two": 1
+        },
+        {
+          "group": "Yorkville Stage 120B Combo",
+          "rank": 14,
+          "n": 12,
+          "worst_db": 2.166287,
+          "over_two": 2
+        }
+      ]
+    }
+  }
+}
