@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: "24"
       - run: python -m pip install -r capture/requirements.txt
+      - name: Validate relative documentation links and sections
+        run: python tools/check_docs.py
       - name: Test capture, file import and phase alignment
         run: python -m unittest discover -s tests -v
       - name: Recompute fixed and adaptive benchmarks, verify RE2 fits

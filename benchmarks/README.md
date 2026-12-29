@@ -1,5 +1,7 @@
 # Adaptive replay
 
+[Step through all eight runs offline](../lab/Capture-Replay.html) or run `python -m capture demo --out work/demo` after installing [the dependencies](../capture/requirements.txt). The demo exports the three omitted Marshall filters from public measurements. [Score them against the original WAVs](../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) if you have the pack.
+
 [Protocol frozen before replay](https://github.com/HMarcusWH/One-IR-to-rule-them-all/commit/346cbd0d68cd084db7b11c5e373aba4e85ee84dc) · [Session guide](../docs/PLANNER.md) · [Source](../capture/replay.py)
 
 | 25 bands, 2 dB per omitted slot | Marshall | Peavey |
@@ -37,6 +39,6 @@ python benchmarks/compare_capture_plans.py --csv comparison.csv
 | Same-mic interpolation | 11 | 3.622 dB | 12 |
 | Additive | 7 | 1.709 dB | 11 |
 
-All minima use a 2 dB RMS limit for every omitted position. Twelve means no omissions met the goal. The fixed seven columns instead use exactly the original seven slots for all methods. The transfer columns choose the layout on one cabinet, then fit and score it on the other. The shared optima have access to the evaluation data during layout selection and provide retrospective comparisons only.
+All minima use a 2 dB RMS limit for every omitted position. Twelve means no omissions met the goal. The `fixed7_` columns score all methods on the same seven measured slots and the same ten withheld targets across both cabinets. The transfer columns choose the layout on one cabinet, then fit and score it on the other. The shared optima have access to the evaluation data during layout selection and provide retrospective comparisons only.
 
 Slot indices start at zero in mic-major order. Within Beta 58, E906, SM7B and X1A the order is start, middle, end. See the [recording sheet](../docs/NEXT-SESSION.md).

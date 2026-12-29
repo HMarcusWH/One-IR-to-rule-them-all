@@ -17,7 +17,7 @@ Seven inputs are in **bold**. The eleven-input plan uses every slot except Beta5
 
 Record additional points such as SM7B_025.wav and SM7B_075.wav, preferably for all four mics. The scorer accepts intermediate points every five percentage points. Keep repeated captures in separate folders to quantify measurement variation independently. Preserve raw originals outside Git.
 
-## Run both tests
+## Run the two fixed plans
 
 Place WAVs in an untracked folder named `captures` in the repository root. Supply 24-bit PCM at 44.1 kHz with one or two channels and no more than 65,536 frames per file. Use new paths for the output folders.
 
@@ -39,3 +39,7 @@ Each command writes 84 mono demonstration filters, fitted curves and a scores.cs
 ## Test adaptive stopping independently
 
 Use the [adaptive planner](PLANNER.md) with the same twelve slots and a separate, complete reference. Save the provisional stop and predictions before unlocking additional measurements. The cold policy stopped too early on one of the two historical cabinets. Keep the final validation captures separate from the planner.
+
+Validate the saved decision using [the frozen-model scorer](PLANNER.md#score-a-frozen-model). It matches the held-out recordings by mic and position and leaves the original fit unchanged.
+
+[Back to the project](../README.md) · [Prospective comparison](ROADMAP.md)

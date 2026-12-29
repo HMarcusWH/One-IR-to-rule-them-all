@@ -4,6 +4,16 @@
 
 [Capture study](../research/PAPER.md) · [Printable brief](../research/Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md) · [Next trial](ROADMAP.md)
 
+## Code and evidence map
+
+| Starting point | Where the work happens | How to check it |
+|---|---|---|
+| [Studio session](PLANNER.md) | [Commands](../capture/__main__.py), [session and scoring](../capture/session.py), [WAV import](../capture/audio.py) | [Source-pack check](../tools/check_live.py) |
+| [Capture policy](../benchmarks/PROTOCOL.md) | [Online decisions](../capture/planner.py), [masked replay](../capture/replay.py), [reference-only control](../capture/control.py) | [Stopping table](../benchmarks/adaptive.csv), [all decisions](../benchmarks/trajectory.csv) |
+| [Interactive replay](../lab/Capture-Replay.html) | [Builder](../lab/replay.py), [template](../lab/replay.template.html), [browser DSP](../lab/dsp.js) | [Browser download tests](../tools/test_replay_browser.py) |
+| [Continuous export](PLANNER.md#render-any-point-along-a-measured-track) | [Model reader and interpolation](../capture/virtual.py), [FIR synthesis](../virt/generate.py), [delay alignment](../capture/phase.py) | [Render checks](../virt/render_checks.csv), [timing controls](../benchmarks/phase.csv) |
+| [Listening protocol](LISTENING.md) | [Offline ABX](../lab/abx.html) | [Scoring tests](../tests/abx.mjs), [Chrome test](../tools/test_abx_browser.py) |
+
 ## What to preserve
 
 The two folders [pilot](../pilot) and [virt](../virt) contain the research snapshots. The 1,808 WAVs are grouped into [six archives](../audio) for distribution. Run `python tools/unpack.py` from the root to restore the complete original folders. Their original manifests are pinned in [tools/check.py](../tools/check.py). Treat statements in their historical readmes about the location of files as descriptions of the original runs. Each snapshot carries a copy of the same small RE2 runtime so it can be used independently.

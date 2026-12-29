@@ -63,16 +63,27 @@ def check(case, archive, tmp):
 
     cfg = tmp/"live.csv"
     order = []
+    log = [row for row in read(TABLES/"trajectory.csv")
+           if all(row[k] == case[k] for k in ("bands", "policy", "target"))]
+    assert len(log) == int(case["recordings"])+1
     # The studio process gets a directory with only requested recordings and no ZIP path.
     for j in range(len(rows)+1):
         assert len(list(wav.iterdir())) == j
         write(cfg, rows)
         step = cli("plan", cfg, "--source", wav, *opts, "--out", tmp/f"step{j}")
         assert step["recordings"] == j
+        expected = log[j]
+        assert int(expected["n"]) == j and expected["status"] == step["status"]
+        for field, column in [("risk_estimate_db","risk_db"), ("guard_error_db","guard_error_db")]:
+            value = step[field]
+            assert expected[column] == ("" if value is None else f"{value:.6f}")
         if step["next_slot"] is None:
+            assert not expected["next_index"]
             break
         mic, position = step["next_slot"]
         i, = [i for i,r in enumerate(rows) if r["mic"]==mic and r["position"]==position]
+        assert i == int(expected["next_index"])
+        assert step["next_file"] == rows[i]["file"] and step["next_order"] == j+1
         order.append(i)
         with (wav/rows[i]["file"]).open("xb") as dest:
             dest.write(archive.read(original[i]))

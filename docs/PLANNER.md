@@ -1,67 +1,130 @@
-# A capture session with the planner
+# From the first take to a scored prediction
 
-Use Python 3.12 from the repository root. Start a new folder for each run. Keep source audio, logs and private takes under the ignored `work/` folder or outside the checkout.
+[Public demo](#try-the-public-demo) · [Studio session](#record-a-new-cabinet) · [Score later recordings](#score-a-frozen-model) · [Import a pack](#bring-another-ir-library) · [Render a WAV](#render-any-point-along-a-measured-track)
+
+Use Python 3.12 from the repository root. Start a new output directory for each step. The commands leave existing results in place. Store local recordings, models, manifests and listening logs in the ignored `work/` directory or outside the checkout.
 
 ```sh
 python -m pip install -r capture/requirements.txt
-mkdir -p work/target
-cp benchmarks/slots/template.csv work/target.csv
-python -m capture plan work/target.csv
+python -m capture --help
 ```
 
-## In the studio
-
-1. Prepare one row per intended mic and position. The example uses four mics and three positions. Change those labels to match the real setup. A slot identifies one response, even if several mics share a sweep. Preserve the row order throughout a session.
-2. With a previous complete, comparable cabinet, use the reference flags below **on every invocation, including the first**. Its sheet needs the same microphone and position pairs. Keep that reference separate from the target. Without it, the first command above starts a cold session.
-3. Record the suggested `next_slot`. Put its WAV in `work/target` and enter 1 in the `order` column on the matching row of `work/target.csv`. Repeat with 2, 3 and so on. Only WAVs with recorded order numbers are opened. Keep unrecorded orders blank. Use each WAV once. A CSV can point to nested paths with forward slashes.
-4. Save the decision and render any missing tone profiles with `--out` and a fresh destination. The output names use **one-based CSV row numbers**, excluding the header. See `predictions.json` for the exact labels and scores. The renderer makes mono 24-bit / 44.1 kHz filters, regardless of the input format. It fits spectral shape and does not restore measured gain or timing.
+## Try the public demo
 
 ```sh
-# Transfer, with a complete case in work/reference and its own sheet
-python -m capture plan work/target.csv --source work/target \
-  --reference work/reference.csv --reference-source work/reference
-
-# Cold, for example after entering the eighth recording
-python -m capture plan work/target.csv --source work/target --out work/cold-step8
+python -m capture demo --out work/demo
 ```
 
-Use `--bands 100` for finer features. The default is 25. Set the tolerance with `--tolerance 2` in dB RMS. Hold both settings fixed. A score estimates risk for one missing position. It has no coverage guarantee. The `synthesis_error_db` field measures the difference between the requested curve and the exported filter. Only a separate physical measurement can establish reconstruction error.
+This replays a Marshall MF280B session from public tone curves with a complete Peavey reference. It requires no source ZIP or Node installation. The software requests each target curve in turn and scores the omitted positions after it stops.
 
-| Decision | Session action |
+| Output | How to use it |
 |---|---|
-| seed | Capture the requested slot to identify the additive model and estimate residuals. |
-| measure | Record the highest-scored missing slot. |
-| guard | Record this slot to challenge the tentative stopping decision. |
-| provisional_stop | Save predictions before touching the missing slots. In validation, still record and score every remaining position. |
-| complete | All slots are measured. No held-out error exists. |
+| `decision.json` | Read the ordered takes, stop status, risk estimate and evaluation where available. |
+| `model.json` | Freeze this grid before validation. Every slot records whether it was measured. |
+| `predictions.json` | Map each predicted slot to its WAV and requested curve. The filename suffix is the one-based data row of the original sheet. |
+| `predicted_002.wav`, `predicted_006.wav`, `predicted_010.wav` | Load the Beta 58 middle, E906 end and X1A start predictions in a convolver. |
 
-The seed search is exhaustive up to 5,000 candidate subsets. Larger graphs use a greedy geometry-based seed. The grid must connect all microphone and position labels. With one mic alone the categorical design cannot infer an unobserved position. The [frozen policy](../benchmarks/PROTOCOL.md) describes the model and the holdback rule. Do not use a target as its own calibration source.
+The expected outcome is `provisional_stop` at nine, with three hidden slots and a maximum error of 1.648 dB. The ninth measurement checks a prediction. A small `synthesis_error_db` only tells you how closely the WAV realizes the model. The real measurement determines whether the prediction itself was good.
+
+```sh
+python -m capture demo --cab Peavey --out work/peavey-demo
+python -m capture demo --cold --out work/no-reference
+python -m capture demo --bands 100 --out work/fine
+```
+
+The cold Marshall stop fails at 2.420 dB. The 100-band session requests all twelve, so its score is empty. The [interactive replay](../lab/Capture-Replay.html) lets you compare the results one measurement at a time.
+
+## Record a new cabinet
+
+### 1. Make a slot sheet
+
+Copy [template.csv](../benchmarks/slots/template.csv) to `work/target.csv`. Create an empty `work/target` directory. On macOS or Linux you can use the following commands.
+
+```sh
+mkdir -p work/target
+cp benchmarks/slots/template.csv work/target.csv
+```
+
+Keep one row per intended mic and position. Change labels and filenames to match the real setup. A slot identifies one response, even if several mics share a sweep. Keep row order fixed to preserve tie breaking and prediction filenames. Use a UTF-8 comma-separated CSV and forward slashes for nested paths.
+
+| Column | Meaning |
+|---|---|
+| `mic` | Stable microphone name shared across positions |
+| `position` | Comparable placement label shared across mics |
+| `file` | Relative path under the source folder or inside the ZIP |
+| `order` | Actual take number, starting at 1. Leave unrecorded orders blank. |
+
+### 2. Choose one policy
+
+**Transfer.** Start with a separate, complete reference cabinet using the same mic-position pairs. Keep its sheet and WAVs in `work/reference.csv` and `work/reference`. Repeat this exact command after each take.
+
+```sh
+python -m capture plan work/target.csv --source work/target --reference work/reference.csv --reference-source work/reference
+```
+
+**Cold.** If there is no reference, use the following command throughout the session. A cold stop proved unreliable on one pilot grid.
+
+```sh
+python -m capture plan work/target.csv --source work/target
+```
+
+Record `next_slot`, place its WAV at `next_file` under the target directory and set the matching row’s `order` to `next_order`. For example, the first cold request on the template is `Beta58_000.wav` with order 1. Only target files with a recorded order are opened. Numbers must be consecutive and each file should identify a distinct recording. Never use a copy of the target as its own calibration source.
+
+The default settings are `--bands 25 --tolerance 2`. Use `--bands 100` for finer features. Keep the settings and reference fixed. The score estimates risk in dB RMS for a missing position. It has no coverage guarantee.
+
+| Status | What to do |
+|---|---|
+| `seed` | Take the requested measurement to identify the model and estimate residuals. |
+| `measure` | Record the highest-scored missing slot. |
+| `guard` | Record this slot to challenge the tentative stopping decision. |
+| `provisional_stop` | Save the predictions before recording any remaining positions. |
+| `complete` | All slots are measured. No held-out error exists. |
+
+### 3. Freeze the session
+
+Rerun the same command with `--out` and a fresh path. Keep the exact settings used above. For example, for the transfer case use
+
+```sh
+python -m capture plan work/target.csv --source work/target --reference work/reference.csv --reference-source work/reference --out work/frozen
+```
+
+During seeding, only the decision is available. Once the model is identifiable, the export includes a model and predictions. A model saved while more recordings were still requested is an intermediate fit. Keep it separate from the final stop.
+
+The seed search is exhaustive up to 5,000 candidate subsets. Larger graphs use a greedy geometry-based seed. The grid must connect all microphone and position labels. With one mic alone the categorical design cannot infer an unobserved position. Read the [frozen protocol](../benchmarks/PROTOCOL.md) for the selection rule.
+
+## Score a frozen model
+
+After saving the stop, record the missing positions for validation into a separate directory, here `work/validation`. Preserve the filenames from the sheet. No training WAVs or reference cabinet are needed.
+
+```sh
+python -m capture score work/frozen/model.json work/target.csv --source work/validation --out work/validation.json
+```
+
+The scorer matches by microphone and position. It accepts a full grid sheet or just the missing rows and ignores the order column. Every omitted position must have a validation WAV. The command only reads those WAVs. It never fits the grid again. The report includes the frozen model’s SHA-256, per-position errors, worst profile error and worst error after independently rendering and decoding the predictions. It leaves the original session unchanged.
+
+The outcome uses the worst **model** error at the saved tolerance. Older models without that field default to 2 dB. Treat a different `--tolerance` as a separate analysis. A complete grid has no missing slots and cannot be scored this way. For truly intermediate locations use [the fixed-session scorer](NEXT-SESSION.md) or an independent measurement protocol.
 
 ## Replay the two Soundwoofer cabinets
 
-Replace the ZIP path. The file names in the supplied sheets are exact names inside this archive. Simulation ignores the order column. It requests individual target recordings until a final decision, then reads the remaining target WAVs to score the predictions.
+Replace the ZIP path. The filenames in the supplied sheets are exact names inside this archive. Simulation ignores the order column. It requests individual target recordings until a final decision, then reads the remaining target WAVs to score the predictions.
 
 ```sh
 PACK="/path/to/Soundwoofer.zip"
-python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" \
-  --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --out work/marshall
-python -m capture simulate benchmarks/slots/Peavey.csv --source "$PACK" \
-  --reference benchmarks/slots/Marshall.csv --reference-source "$PACK" --out work/peavey
+python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --out work/marshall
+python -m capture simulate benchmarks/slots/Peavey.csv --source "$PACK" --reference benchmarks/slots/Marshall.csv --reference-source "$PACK" --out work/peavey
+python -m capture score work/demo/model.json benchmarks/slots/Marshall.csv --source "$PACK"
 python -m capture.replay --pack "$PACK"
 ```
 
-The last command checks all 368 source hashes, both measured grids, both policies and resolutions, all four CSVs and the RE2 certificates. Without `--pack` the saved features suffice for every adaptive row. Node.js 24 is required for verification only. Use `--out work/new-replay` to write fresh CSVs.
+The third command checks the public demo against actual WAVs. The last requires Node.js 24 and checks all 368 source hashes, both measured grids, both policies and resolutions, all four replay CSVs and the RE2 certificates. Omit `--pack` to check the adaptive tables from public features. Use `--out work/new-replay` to write fresh CSVs.
 
 ## Render any point along a measured track
 
-When the planner has a fitted grid, `--out` saves `model.json`. Its profiles mark which slots were measured. The model excludes the withheld responses even in simulation. Move the model to another computer with this repository and NumPy to render new positions without opening the pack.
-
 ```sh
-python -m capture render work/marshall/model.json --mic E906 \
-  --position 0.375 --out work/mic375.wav
+python -m capture render work/demo/model.json --mic E906 --position 0.375 --out work/mic375.wav
 ```
 
-By default, start, middle and end are mapped to 0, 0.5 and 1. Supply another path explicitly with `--path inner centre rim --coordinates 0 30 80 --position 42` when you have documented those positions in millimetres. Use at least two slots for the same mic. The tool linearly interpolates the neighboring dB profiles and rejects extrapolation. Intermediate values are virtual tones. A grid error does not establish accuracy between its positions.
+The model alone suffices for rendering with NumPy. By default, start, middle and end map to 0, 0.5 and 1. For a path documented in millimetres, supply labels and coordinates explicitly, for example `--path inner centre rim --coordinates 0 30 80 --position 42`. Use at least two slots for the same mic. The tool linearly interpolates neighboring dB profiles and rejects extrapolation. A grid error does not establish accuracy between its positions. The renderer makes mono 24-bit / 44.1 kHz filters and discards measured gain, phase and stereo detail.
 
 ## Bring another IR library
 
@@ -80,3 +143,5 @@ python -m capture phase start.wav end.wav work/half.wav --weight 0.5
 ```
 
 Supply matched sample rates and channel counts. The default correlation window is ±5 ms. A common fractional delay preserves each input’s interchannel timing while shifting both endpoints toward the requested arrival. The output is cropped to the longer input and quantized to 24-bit. Use `--max-lag-ms 0` for the raw control or `--gain 0.8` for headroom. Multiple correlation peaks, reflections and opposite polarity can mislead this estimator. This is a separate two-endpoint experiment and requires both endpoints on the same mic.
+
+[Back to the project](../README.md) · [Run the blind test](LISTENING.md) · [Prepare an independent trial](ROADMAP.md)

@@ -45,10 +45,10 @@ th[scope=row]{font:650 14px system-ui;text-align:left;text-transform:none;color:
 th:first-child{width:19%}
 td{padding:0}
 td button{font-size:14px;border:1px solid transparent;width:100%;height:54px;padding:2px 0}
-.recorded{background:#e8eeed}
+.recorded{background:#31535d;color:#fff}.recorded.extra{background:var(--gold);color:var(--ink)}
 .omitted{background:var(--pale);color:var(--teal)}
 .miss{background:#ffeadf;color:var(--rust)}
-td .active,td .active:hover{box-shadow:0 0 0 2px var(--ink);border-color:white}
+td .active,td .active:hover{box-shadow:0 0 0 2px var(--ink);border-color:white}td button:focus-visible{outline-offset:1px;outline-color:#a04a08}
 #legend,#detail,#caption,#exportStatus,.hint,footer{font-size:13px}
 #outcome{font-size:16px;margin:16px 0 3px;font-weight:700}
 .ok{color:var(--teal)}.bad{color:var(--rust)}
@@ -61,7 +61,8 @@ footer{padding:2px 2px 20px;color:var(--muted)}
 footer p+p{margin-top:8px}
 [hidden]{display:none!important}
 @media(max-width:940px){.columns{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label:nth-child(2){grid-row:2;grid-column:span 2}}
-@media(max-width:540px){main{margin:20px auto}.panel,.transport{padding:14px}.controls{grid-template-columns:1fr;gap:9px}.controls label:nth-child(2){grid-column:auto}.scrub{gap:9px}.scrub button{font-size:13px;padding:8px}.cap{font-size:10px}th{font-size:10px}th[scope=row],td button{font-size:12px}.row{gap:5px}#stage{font-size:15px}#counter{font-size:18px}td button{height:45px}#caption{min-height:0}table{width:calc(100% + 10px)}}
+@media(max-width:540px){header{padding:12px 4%}header .cap{display:none}main{margin:15px auto}.intro{font-size:14px;margin:6px 0 14px}.panel,.transport{padding:14px}.controls{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}.controls label{font-size:13px}select{font-size:14px;padding:10px 6px}#cost{font-size:13px;margin:7px 0 11px}.transport p{font-size:13px}.columns{margin-top:12px;gap:12px}.scrub{margin-top:7px}.scrub{gap:9px}.scrub button{font-size:13px;padding:8px}.cap{font-size:10px}th{font-size:10px}th[scope=row],td button{font-size:12px}.row{gap:5px}#stage{font-size:15px}#counter{font-size:18px}td button{height:45px}#caption{min-height:0}table{width:calc(100% + 10px)}}
+@media(max-width:365px){.controls{grid-template-columns:1fr}.controls label:nth-child(2){grid-column:auto}td button{font-size:11px}}
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@ footer p+p{margin-top:8px}
 <span class="cap">Soundwoofer · Early Access Pack</span></header>
 <main>
 <h1>Which positions could we skip?</h1>
-<p class="intro">Step through a recorded session. Select a position to inspect its tone and export a predicted IR.</p>
+<p class="intro">Step through each take, inspect a position and export a predicted IR.</p>
 <noscript>Enable JavaScript in your browser to use this offline replay.</noscript>
 <div class="controls">
 <label>Target cabinet<select id="cab"><option value="0">Marshall MF280B</option><option value="1">Peavey EX412 (Slant)</option></select></label>
@@ -100,6 +101,7 @@ footer p+p{margin-top:8px}
 </div>
 <footer>
 <p><strong>How to read this replay.</strong> Each case uses four microphones and three positions. Numbers show the order of target measurements. Once the first seven are in, the model can estimate the missing curves. A guard is an extra measurement to check a prediction before stopping. The risk score is an estimate. A missing slot’s error became available only after the session.</p>
+<p><strong>What changed the order?</strong> Planning with the reference alone gave the same sequence in every transfer run. At 25 bands, both eight-take prefixes passed in hindsight. The live rule still requested a ninth check.</p>
 <p><strong>Scope.</strong> This offline file contains published band profiles and retrospective predictions from two guitar cabinets. The 2 dB limit tests level-normalized tone. A synthetic mono WAV cannot restore the measured phase, gain or stereo response. Independent cabinets and listening tests are still needed.</p>
 </footer></main>
 <script>
@@ -229,11 +231,11 @@ function draw(){
     'Full '+study.cabs[1-Number($('cab').value)]+' reference (12) + '+run.order.length+' target recordings at the stop = '+(12+run.order.length)+' in total.';
   cells.forEach((c,i)=>{
     const take=recorded.indexOf(i)+1, e=frame.errors[i];
-    c.className=take?'recorded':(reveal&&e>study.limit?'miss':'omitted');
+    c.className=take?(take>7?'recorded extra':'recorded'):(reveal&&e>study.limit?'miss':'omitted');
     c.textContent=take?'#'+String(take).padStart(2,'0'):e===undefined?'Open':reveal?db(e):'Predicted';
     c.setAttribute('aria-label',slotName(i)+', '+c.textContent);
   });
-  $('legend').textContent='# shows recording order.'+(missing.length&&reveal?' Errors are RMS across frequency bands.':'');
+  $('legend').textContent='# shows recording order. Gold marks takes after the initial seven.';
   $('outcome').className='';
   if(frame.worst===null||!reveal){
     $('outcome').textContent=frame.status==='complete'?'No omissions':frame.status==='seed'?'First fit at seven recordings':'Evaluation hidden';
@@ -243,7 +245,7 @@ function draw(){
     $('outcome').textContent=(end?(pass?'Pass':'False stop'):'In hindsight')+' · Worst error '+db(frame.worst);
     $('outcome').className=pass?'ok':'bad';
     const count=missing.filter(i=>frame.errors[i]<=study.limit).length;
-    $('context').textContent=count+' of '+missing.length+' omitted positions met the 2 dB limit.'+
+    $('context').textContent=count+' of '+missing.length+' omitted positions met the 2 dB RMS limit.'+
       (!end?' The planner requested another recording.':!pass?' The guard missed a larger error.':'');
   }
   const metric=reveal?frame.errors:frame.risk;
