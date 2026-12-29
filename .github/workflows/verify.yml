@@ -1,0 +1,50 @@
+name: Verify the IR research
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: python -m pip install -r capture/requirements.txt
+      - name: Test capture, file import and phase alignment
+        run: python -m unittest discover -s tests -v
+      - name: Recompute fixed and adaptive benchmarks, verify RE2 fits
+        run: |
+          python benchmarks/compare_capture_plans.py --csv "$RUNNER_TEMP/comparison.csv"
+          cmp "$RUNNER_TEMP/comparison.csv" benchmarks/capture_plan_comparison.csv
+          python -m capture.replay
+      - name: Check manifests, exact bounds, numerical layouts and browser DSP
+        run: python tools/check.py --numeric --ui
+
+  pairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Reverify every pair and exclusion certificate with RE2
+        run: python tools/check_pairs.py --workers 3
