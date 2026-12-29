@@ -62,3 +62,36 @@ The [Schur implementation](../capture/scales.py) eliminates the diagonal microph
 For each candidate slot, the active policy compares additive, same-mic, quarter transfer and split predictions. It bins the distance from the additive curve in half-dB increments. Measured slots have zero disagreement. A query minimizes the largest bin population, preferring higher estimated risk and then lower slot index. If the menu cannot separate the models, use the highest risk. The stop checks the maximum risk over **all** slots and a prospective guard. The models are refit from the observed prefix. A query recommends what to measure next, even when a provisional stop means it need not be taken.
 
 With `--re2`, the exact finite-menu solver replays shift registers encoding those integer bins and independently checks the choice. This certifies the menu objective only. The standalone planner uses the same deterministic rule. [Replay](../capture/frontier.py) includes the alternatives on each policy's actual mask. At 25 bands reference-assisted active runs still used nine measurements. The cold Marshall run falsely stopped at eight (2.461 dB). All four active runs at 100 bands needed twelve. Keep the failed results when evaluating this policy.
+
+## Microphone geometry
+
+```sh
+python -m capture render work/nine/model.json --mic E906 --position 0.375 --interpolation quadratic --out work/jet.wav
+python -m capture.library_study --re2 work/re2
+```
+
+The optional quadratic renderer uses exactly three increasing coordinates. It solves in a Taylor basis at the requested position. This interpolates model points, some of which may be predictions. The default stays piecewise linear. Real intermediate positions have yet to be captured. Curvature can amplify noise.
+
+The [geometry experiment](../capture/geometry.py) constructs exact RE2 jet panels at 0, ½ and 1. After any one site loss the common recoverable dimension is two for an affine path and zero for a quadratic. This is the intersection across all losses. A particular surviving pair still gives two evaluations. The [joint flags](../benchmarks/geometry_dictionary.json) compare constant, slope and curvature directions on four tracks against slot axes graded by fine-detail RMS below 1, from 1 to below 2, and at least 2 dB. The fine detail is the residual from projecting 100 dB values onto 25 equal groups. This diagnostic uses complete grids after scoring. It provides no missing-position prediction by itself.
+
+## Tone dictionary
+
+```sh
+python -m capture import /path/to/pack.zip work/bank
+python -m capture dictionary work/bank/profiles.npz --bands 100 --tolerance 2 --out work/tones.npz
+python -m capture blend work/tones.npz --indices 0 1 --weights 0.3 0.7 --out work/blend.wav
+python -m capture.library_study --re2 work/re2 --pack /path/to/pack.zip
+```
+
+Keep inventory.csv beside the dictionary. Indices are zero-based in the import order. The dictionary stores level-normalized tone curves only. The error limit compares decoded curves to the quantized input at the requested resolution. It does not bound individual bands, synthesis, timing, stereo or waveform error. Convex blends of corresponding profiles retain the RMS bound by the triangle inequality.
+
+With `--method basis` the encoder learns shared principal components, quantizes coefficients to signed bytes and stores exceptional curves losslessly. It chooses the smallest uncompressed array payload over ranks unless a rank is supplied. Auto also compares raw profiles and scalar codebooks, measures every decoded row and chooses the smallest tested NPZ meeting the tolerance.
+
+| 368 profiles, 2 dB | Lossless NPZ | Basis NPZ | Auto NPZ | Auto worst RMS |
+|---|---:|---:|---:|---:|
+| 25 bands | 28,169 B | 6,588 B | 3,409 B | 1.979 dB |
+| 100 bands | 111,485 B | 20,284 B | 9,904 B | 1.817 dB |
+
+Both auto runs chose a 5.5 dB scalar step. A finer byte-scale control had lower errors at more bytes. The table excludes filenames for all methods. Sizes refer to these toolchain runs. No physical capture savings follow from profile compression.
+
+The public 25-band and [pack-only 100-band](../benchmarks/dictionary100.json) runs also hold out each of 31 cabinet name families, merging known session prefixes. Train the basis and choose rank on the other families, project each held-out curve using its own coefficients and disable exceptions. At 25 bands 53 of 368 exceeded 2 dB. At 100 bands 91 did. This tests basis transfer to known measurements. It is separate from reconstructing a missing measurement.

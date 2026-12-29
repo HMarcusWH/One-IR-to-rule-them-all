@@ -48,7 +48,7 @@ def synthesize(y):
     return delta, data
 
 
-def path_curve(model, mic, path, position, coordinates=None):
+def path_curve(model, mic, path, position, coordinates=None, interpolation="linear"):
     if model["schema"]!="one-ir/grid-v1" or model["bands"] not in (25,100):
         raise ValueError("Unsupported grid format")
     labels = [r for r in model["slots"] if r["mic"]==mic]
@@ -63,6 +63,11 @@ def path_curve(model, mic, path, position, coordinates=None):
     y = np.array([rows[p] for p in path],float)
     if y.shape!=(len(path),model["bands"]) or not np.isfinite(y).all():
         raise ValueError("Malformed tone profiles")
+    if interpolation == "quadratic":
+        from .geometry import polynomial
+        return polynomial(y, t, position)[0]
+    if interpolation != "linear":
+        raise ValueError("Unsupported interpolation method")
     j = min(len(t)-1, np.searchsorted(t,position,side="right"))
     fraction = (position-t[j-1])/(t[j]-t[j-1])
     return (1-fraction)*y[j-1] + fraction*y[j]
@@ -70,7 +75,8 @@ def path_curve(model, mic, path, position, coordinates=None):
 
 def export(args):
     model = load_model(args.model.read_bytes())
-    y = path_curve(model, args.mic, args.path, args.position, args.coordinates)
+    y = path_curve(model, args.mic, args.path, args.position, args.coordinates,
+                   getattr(args, "interpolation", "linear"))
     delta, data = synthesize(y)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("xb") as f:

@@ -66,6 +66,20 @@ def parser():
     route.add_argument("--coordinates", type=float, nargs="+", help="Path coordinates (default evenly spaced on 0..1)")
     route.add_argument("--position", type=float, required=True, help="Point inside the coordinate range")
 
+    route.add_argument("--interpolation", choices=["linear", "quadratic"], default="linear")
+    bank = command("dictionary", "Compress profiles.npz from capture import")
+    bank.add_argument("profiles", type=Path)
+    resolution(bank)
+    bank.add_argument("--method", choices=["auto", "basis"], default="auto")
+    bank.add_argument("--rank", type=int)
+    bank.add_argument("--tolerance", type=float, default=2.)
+    bank.add_argument("--out", type=Path, required=True)
+    blend = command("blend", "Mix normalized profiles from a tone dictionary into one WAV")
+    blend.add_argument("dictionary", type=Path)
+    blend.add_argument("--indices", nargs="+", type=int, required=True)
+    blend.add_argument("--weights", nargs="+", type=float, required=True)
+    blend.add_argument("--out", type=Path, required=True)
+
     phase = command("phase", "Align two WAVs by a common fractional delay before blending")
     for arg in ("left", "right", "out"):
         phase.add_argument(arg, type=Path)
@@ -81,6 +95,9 @@ def run(args):
     if args.action == "import":
         from .audio import index_pack
         print(index_pack(args.source, args.out), "WAVs indexed")
+    elif args.action in ("dictionary", "blend"):
+        from .dictionary import run as dictionary_run
+        dictionary_run(args)
     elif args.action == "render":
         from .virtual import export
         export(args)
