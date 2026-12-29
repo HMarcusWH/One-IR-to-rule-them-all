@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Preserve the original research archives and their SHA-256 manifests byte for byte.
+pilot/** -text
+virt/** -text
+*.pdf binary
+*.wav binary
+*.npz binary
+*.json -diff
+virt/Soundwoofer-IR-Lab.html -diff
+pilot/index.html -diff
