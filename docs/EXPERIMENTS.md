@@ -95,3 +95,26 @@ With `--method basis` the encoder learns shared principal components, quantizes 
 Both auto runs chose a 5.5 dB scalar step. A finer byte-scale control had lower errors at more bytes. The table excludes filenames for all methods. Sizes refer to these toolchain runs. No physical capture savings follow from profile compression.
 
 The public 25-band and [pack-only 100-band](../benchmarks/dictionary100.json) runs also hold out each of 31 cabinet name families, merging known session prefixes. Train the basis and choose rank on the other families, project each held-out curve using its own coefficients and disable exceptions. At 25 bands 53 of 368 exceeded 2 dB. At 100 bands 91 did. This tests basis transfer to known measurements. It is separate from reconstructing a missing measurement.
+
+## Frozen stereo trials
+
+Use the [studio workflow](PLANNER.md) with `--policy split --bands 100`. Stop when the planner returns a provisional model. Put the measured WAVs in a separate directory. Keep the two sheets in the original mic, position, file format. In this example the first sheet contains nine rows and the second contains only the three held-out rows.
+
+```sh
+python -m capture freeze work/nine/model.json measured.csv --source captures/measured --out work/frozen
+```
+
+Record the printed seal, the Git commit, the reference, the recording day and the policy outside the trial folder **before** collecting the missing positions. Replace SEAL below with that original value. The seal detects changes against the recorded digest. It does not authenticate when or by whom a session was recorded.
+
+```sh
+python -m capture validate work/frozen later.csv --source captures/withheld --seal SEAL --out work/scores.json
+python -m capture.validation --pack /path/to/pack.zip
+```
+
+Freeze checks the measured profiles against the model, then makes two 24-bit exports per hidden slot. The mono minimum-phase filter is at 44.1 kHz. The alternate phase template uses the nearest measured position from the same microphone, or two delay-aligned bracketing positions. The three labels correspond to 0, ½ and 1. A causal minimum-phase equalizer applies the same correction to both channels and allows 16,384 extra frames of decay. The output retains the anchor sample rate and channel count. Record one common rate and channel layout. Freeze needs a same-mic anchor at every missing position. Timing and phase follow the template and may differ from the actual withheld impulse.
+
+Validate verifies the seal, model and WAV hashes before opening held-out audio. It rejects exact copies of measured WAVs. It reports model, minimum-phase and template errors separately along with waveform deviation and the absolute correlation lag within a ±5 ms window. Re-encoding a duplicate defeats a byte comparison. Keep acquisition records.
+
+On the [private-pack replay](../benchmarks/phase_validation.json), nine-take template exports peaked at 1.940 dB over six 100-band omissions. Cropping a zero-phase correction at the template boundaries peaked at 4.295 dB. Median relative waveform deviation went from 0.887 for the anchor to 0.794 after correction. The two outside-grid paths used a different, two-endpoint interpolation task. Both missed 2 dB at 100 bands. The split model also missed at 200 and 400 bands. Those resolutions are research diagnostics only.
+
+For a real listening study, use the [ABX protocol](LISTENING.md) with a frozen WAV and its measured counterpart. Preselect comparisons and preserve every completed log. Run `python -m capture abx logs/*.json --out work/listening.json` to validate votes and compute one-sided guessing probabilities with Bonferroni adjustments across the supplied logs. The command cannot establish that a log came from a human or that all planned comparisons are present. No independent full cabinet session or human listening result is included in this replay.

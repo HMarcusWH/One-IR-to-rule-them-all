@@ -48,12 +48,14 @@ def encode(rate, x):
 
 
 def profile(rate, x, bands):
-    if bands not in (25, 100):
-        raise ValueError("Expected 25 or 100 bands")
+    if bands not in (25, 50, 100, 200, 400):
+        raise ValueError("Expected 25, 50, 100, 200 or 400 bands")
     edges = 1000 * 2.**((-15.5 + np.arange(bands+1) * (25/bands))/3)
     if rate / 2 <= edges[-1]:
         raise ValueError("Input sample rate cannot cover the full analysis passband")
     n = 1 << (max(65536, len(x), rate) - 1).bit_length()
+    while rate/n > np.diff(edges).min():
+        n *= 2
     f = np.fft.rfftfreq(n, 1/rate)
     ix = np.searchsorted(f, edges)
     power = (abs(np.fft.rfft(x, n=n, axis=0))**2).mean(axis=1)
