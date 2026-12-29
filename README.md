@@ -1,4 +1,4 @@
-![Sansa asks “What can the Encabulator do with impulse responses?” Daenerys replies “Whatever the fuck it wants.”](docs/encabulator-ir.svg)
+![Sansa asks “What can the Encabulator do with impulse responses, anyway?” Daenerys replies “Whatever the fuck it wants.”](docs/encabulator-ir.svg)
 
 # One-IR-to-rule-them-all
 
