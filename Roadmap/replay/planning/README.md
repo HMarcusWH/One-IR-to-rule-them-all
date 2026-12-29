@@ -4,7 +4,7 @@
 
 29 December 2026 · Independent planning experiments for the next One-IR build
 
-Use [One-IR 8b84547c](https://github.com/HMarcusWH/One-IR-to-rule-them-all/tree/8b84547c9c1315d671bd2ba9b641d1bdb063661b) and [RE2 PR 76 at 4758712d](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4758712d73e201eaf2a4c0873d0b93f7176dea28). The later One-IR README and illustration edits through 28d72e7e leave the tested code and data unchanged. The RE2 source tree used here was 0404853b8b0e02861b9d58c61dd2f0275646a845. The development package identifies itself as 0.10.0.dev0. A newer checkout can produce different proof identities. The scripts use the Python handlers from the checkout and the matching release-mode native binary. These are targeted compatibility and design probes.
+The original run used [One-IR 8b84547c](https://github.com/HMarcusWH/One-IR-to-rule-them-all/tree/8b84547c9c1315d671bd2ba9b641d1bdb063661b) and [RE2 PR 76 at 4758712d](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4758712d73e201eaf2a4c0873d0b93f7176dea28). The later One-IR README and illustration edits through 28d72e7e leave the tested code and data unchanged. The RE2 source tree used here was 0404853b8b0e02861b9d58c61dd2f0275646a845. The development package identifies itself as 0.10.0.dev0. A newer checkout can produce different proof identities. The scripts use the Python handlers from the checkout and the matching release-mode native binary. These are targeted compatibility and design probes.
 
 This directory contains no measured WAVs or compiled binaries. Run the scripts from trusted checkouts. Raw scores use both known Soundwoofer development grids. The target receives only the surviving rows for fitting and the other cabinet as the full reference. Threshold comparisons use a maximum of individual RMS errors, with overall level removed. Every mask is a sum of powers of two. Bit zero denotes the first listed slot. In target.json, masks are local to the eight entries in options. In results.json, masks are global. A missing feasibility result is JSON null.
 
@@ -46,9 +46,10 @@ PY
 
 The public [partial recovery replay](partial.py) uses a numerical proposal followed by exact integer checks. Its comparison digest comes from a separate X08 run at [a699fe08](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/a699fe0810e45447ef43ecaf43ae1c18bb50af14). To reproduce the table, visit masks 1 through 4094, then omitted rows in ascending order. Write one ASCII line per case as `mask row blind` or `mask row squared_gain decoder`, with single spaces and an LF terminator. Use zero-based row IDs, reduced fractions including denominator 1, and comma-separated decoder coefficients in observation order. Hash the entire stream. This experiment uses the core X08 operations, which are distinct from the eight-option design search on the preview.
 
-With the authorized original Soundwoofer ZIP, set PACK to its absolute path. This optional step checks the archive and all 368 source hashes, reconstructs the two public grids, then runs the in-memory phase-template renderer. The reference stays intact. Only the chosen target recording is discarded. The script reuses the repository's rendering functions directly. It does not simulate the CLI's stop rule or perform a new sealed session.
+Use the [bundled Soundwoofer ZIP](../../../data/soundwoofer/README.md) from this checkout. This optional step checks the archive and all 368 source hashes, reconstructs the two public grids, then runs the in-memory phase-template renderer. The reference stays intact. Only the chosen target recording is discarded. The script reuses the repository's rendering functions directly. It does not simulate the CLI's stop rule or perform a new sealed session.
 
 ```bash
+PACK="$IR/data/soundwoofer/early-access.zip"
 python -B screen.py --pack "$PACK" > "$OUT/results.json"
 cmp results.json "$OUT/results.json"
 ```

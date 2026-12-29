@@ -1,4 +1,4 @@
-"""Private archive replay. Physically separate recorded files and withheld files."""
+"""Soundwoofer archive replay. Physically separate recorded files and withheld files."""
 import argparse
 import csv
 import json
@@ -9,6 +9,7 @@ import tempfile
 
 import numpy as np
 
+from .soundwoofer import BUNDLED_PACK, add_pack_argument
 from .audio import Pack, decode, profile
 from .audit import compare
 from .engine import ROOT
@@ -119,7 +120,7 @@ def run_trial(pack, wavs, k, bands, policy):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path, required=True)
+    add_pack_argument(parser, default=BUNDLED_PACK)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     wavs = wav_bank(args.pack)

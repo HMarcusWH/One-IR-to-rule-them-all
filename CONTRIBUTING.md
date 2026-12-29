@@ -18,7 +18,7 @@ The most useful contribution is a recording session on an independent guitar or 
 | Evaluation | Number withheld, maximum and individual errors, rendered WAV errors, failures and model digest |
 | Listening | Preselected comparisons, controls, number of participants, all outcomes and limitations |
 
-Keep the measured WAVs, unredacted logs and local outputs in `work/` or outside the checkout. Review the [data terms](DATA_LICENSE.md). A derived model can contain the tone profiles of the source recordings.
+Leave the [bundled source ZIP](data/soundwoofer/README.md) unchanged. Keep your own measured WAVs, unredacted logs and local outputs in `work/` or outside the checkout. Review the [data terms](DATA_LICENSE.md). A derived model can contain the tone profiles of the source recordings.
 
 ## Propose a feature
 

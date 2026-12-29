@@ -6,16 +6,19 @@ import subprocess
 import sys
 import time
 
+from .soundwoofer import add_pack_argument
 from .engine import ROOT
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--re2", type=Path, required=True)
-    parser.add_argument("--pack", type=Path, help="Also remeasure the private Soundwoofer archive")
+    parser.add_argument("--re2", type=Path, help="Include native RE2 checks")
+    add_pack_argument(parser)
     parser.add_argument("--lean", type=Path, help="Check first-band handoffs with Lean 4.37.1")
     args = parser.parse_args()
-    re2 = ["--re2", args.re2.resolve(strict=True)]
+    if args.lean and not args.re2:
+        parser.error("--lean requires --re2")
+    re2 = ["--re2", args.re2.resolve(strict=True)] if args.re2 else []
     pack = ["--pack", args.pack.resolve(strict=True)] if args.pack else []
     steps = [("replay",pack), ("control",[]), ("audit",re2+pack),
              ("frontier",re2+pack), ("detail",pack), ("library_study",re2+pack)]
@@ -29,7 +32,9 @@ def main():
         subprocess.run([sys.executable,"-m","capture."+name,*options],env=env,cwd=ROOT,check=True)
         print(f"Checked {name} in {time.perf_counter()-start:.2f} s",flush=True)
     if not pack:
-        print("Private remeasurement, 100-band library and stereo validation omitted.")
+        print("Source remeasurement, 100-band library and stereo validation omitted.")
+    if not re2:
+        print("Native RE2 omitted. Supply --re2 to include it.")
     if not args.lean:
         print("Lean review omitted. Supply --lean to include it.")
 

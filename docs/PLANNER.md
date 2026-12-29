@@ -122,14 +122,14 @@ The outcome uses the worst **model** error at the saved tolerance. The mono scor
 
 ## Replay the two Soundwoofer cabinets
 
-Use the original Soundwoofer ZIP for this section. Replace the ZIP path. The third command assumes the [public demo](#try-the-public-demo) has already created `work/demo/model.json`. The filenames in the supplied sheets are exact names inside this archive. Simulation ignores the order column. It requests individual target recordings until a final decision, then reads the remaining target WAVs to score the predictions.
+Use the [bundled Soundwoofer ZIP](../data/soundwoofer/README.md) directly. The third command assumes the [public demo](#try-the-public-demo) has already created `work/demo/model.json`. The filenames in the supplied sheets are exact names inside this archive. Simulation ignores the order column. It requests individual target recordings until a final decision, then reads the remaining target WAVs to score the predictions.
 
 ```sh
-PACK="/path/to/Soundwoofer.zip"
+PACK="data/soundwoofer/early-access.zip"
 python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --out work/marshall
 python -m capture simulate benchmarks/slots/Peavey.csv --source "$PACK" --reference benchmarks/slots/Marshall.csv --reference-source "$PACK" --out work/peavey
 python -m capture score work/demo/model.json benchmarks/slots/Marshall.csv --source "$PACK"
-python -m capture.replay --pack "$PACK"
+python -m capture.replay --pack
 ```
 
 The third command checks the public demo against actual WAVs. The last requires Node.js 24 and checks all 368 source hashes, both measured grids, both policies and resolutions, all four replay CSVs and the RE2 certificates. Omit `--pack` to check the adaptive tables from public features. Use `--out work/new-replay` to write fresh CSVs.

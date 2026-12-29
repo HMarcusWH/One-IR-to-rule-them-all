@@ -2,7 +2,6 @@
 import argparse
 import csv
 from fractions import Fraction
-from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
@@ -11,7 +10,8 @@ import subprocess
 import numpy as np
 from virt.design import cab, idx, mic, T
 from virt.generate import synth, shape, decode24
-from .audio import Pack, decode, profile
+from .soundwoofer import add_pack_argument, measurements
+from .audio import decode, profile
 from .phase import interpolate
 from .planner import Planner, acquire, rms
 
@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks"
 SLOTS = [(m, p) for m in mic for p in ("start", "middle", "end")]
 LIMIT = 2.0
-PACK = "8c674f057d0b25db90bb71682a90366ef5947c851d36472810c2c65980e4486a"
 
 
 def read_csv(path):
@@ -51,6 +50,16 @@ def phase_test(wavs):
     return rows
 
 
+def wav_bank(path):
+    wavs = {}
+    for entry, data in measurements(path):
+        rate, x = decode(data)
+        if rate != 44100 or x.shape != (int(entry["frames"]), int(entry["channels"])):
+            raise ValueError(f"Unexpected WAV format for {entry['filename']}")
+        wavs[int(entry["id"])] = x
+    return wavs
+
+
 def dataset(pack):
     grids = {25: T[idx-1]/10000, 100: np.array(json.loads(
         (ROOT/"virt/audit/grid100.json").read_text()))/10000}
@@ -61,18 +70,7 @@ def dataset(pack):
         assert [Path(r["file"]).name for r in rows] == [meta[j-1]["filename"] for j in idx[k]]
     if not pack:
         return grids, None
-    if sha256(pack.read_bytes()).hexdigest() != PACK:
-        raise ValueError("This benchmark requires the original Soundwoofer ZIP")
-    wavs = {}
-    with Pack(pack) as source:
-        assert len(source.names) == len(meta) == 368
-        names = {Path(p).name: p for p in source.names}
-        for entry in meta:
-            data = source.read(names[entry["filename"]])
-            assert sha256(data).hexdigest() == entry["wav_sha256"]
-            rate, x = decode(data)
-            assert rate == 44100 and x.shape[1] == int(entry["channels"])
-            wavs[int(entry["id"])] = np.broadcast_to(x, (len(x), 2))
+    wavs = {j: np.broadcast_to(x, (len(x), 2)) for j, x in wav_bank(pack).items()}
     n = max(map(len, wavs.values()))
     wavs = {j: np.pad(x, ((0,n-len(x)), (0,0))) for j, x in wavs.items()}
     curves = np.array([profile(44100, wavs[j], 25) for j in range(1,369)])
@@ -174,7 +172,7 @@ def formatted(x):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path, help="Verify source audio and run the ten phase cases too")
+    add_pack_argument(parser)
     parser.add_argument("--out", type=Path, help="Write to a NEW directory instead of checking tracked CSVs")
     args = parser.parse_args()
     if not __debug__:

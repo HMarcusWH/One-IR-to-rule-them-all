@@ -13,7 +13,7 @@ The Marshall and Peavey recordings were known during development. Treat all choi
 | Try a policy, render, build a dictionary or seal a trial | Python 3.12 and `python -m pip install -r capture/requirements.txt`. Demos use public profiles. Real sessions require your own WAVs. |
 | Check saved fits and numerical searches | See the [runner table](REPRODUCE.md#which-replay-should-i-run). Add Node.js 24 for the bundled JavaScript verifier. |
 | Run a command with `--re2` | Use the [pinned native build](#native-re2-replay). A separate checkout is unnecessary for ordinary capture. |
-| Run a study with `--pack` | Use the original Soundwoofer ZIP, including its original paths. Import, planning and scoring can use other libraries. |
+| Run a study with `--pack` | The flag selects the [bundled Soundwoofer ZIP](../data/soundwoofer/README.md). Add a path to use an identical copy. Import, planning and scoring can use other libraries. |
 | Check formal handoffs | Add the Lean 4.37.1 executable. See [integrated replay](#integrated-replay). |
 
 Run from the root, using fresh output paths. `--bands` selects analysis resolution. It does not set the WAV sample rate.
@@ -109,10 +109,10 @@ The [geometry experiment](../capture/geometry.py) constructs exact RE2 jet panel
 For any WAV library, run the first three commands with at least two files. The fourth command specifically verifies the original Soundwoofer pack with native RE2. A [three-file public example](CLI.md#quick-run-with-public-data) is available without either.
 
 ```sh
-python -m capture import /path/to/pack.zip work/bank
+python -m capture import data/soundwoofer/early-access.zip work/bank
 python -m capture dictionary work/bank/profiles.npz --bands 100 --tolerance 2 --out work/tones.npz
 python -m capture blend work/tones.npz --indices 0 1 --weights 0.3 0.7 --out work/blend.wav
-python -m capture.library_study --re2 work/re2 --pack /path/to/pack.zip
+python -m capture.library_study --re2 work/re2 --pack
 ```
 
 Keep the original `inventory.csv` with the dictionary. Use zero-based indices from that import, in sorted relative-path order. Historical pack IDs in [virt/inventory.csv](../virt/inventory.csv) start at 1 and use a separate ordering. Use the [digest lookup example](HANDOVER.md#match-the-right-recording) to relate the two. The dictionary stores level-normalized tone curves only. The error limit compares decoded curves to the quantized input at the requested resolution. It does not bound individual bands, synthesis, timing, stereo or waveform error. Convex blends of corresponding profiles retain the RMS bound by the triangle inequality.
@@ -130,7 +130,7 @@ Both auto runs chose a 5.5 dB scalar step. A finer byte-scale control had lower 
 
 For comparison, importing the same ZIP in sorted order produced 3,413 B and 9,904 B in auto mode at 25 and 100 bands in the reference environment. The worst errors were unchanged.
 
-The public 25-band and [pack-only 100-band](../benchmarks/dictionary100.json) runs also hold out each of 31 cabinet name families, merging known session prefixes. Train the basis and choose rank on the other families, project each held-out curve using its own coefficients and disable exceptions. At 25 bands 53 of 368 exceeded 2 dB. At 100 bands 91 did. This tests basis transfer to known measurements. It is separate from reconstructing a missing measurement.
+The 25-band and [100-band](../benchmarks/dictionary100.json) runs also hold out each of 31 cabinet name families, merging known session prefixes. Train the basis and choose rank on the other families, project each held-out curve using its own coefficients and disable exceptions. At 25 bands 53 of 368 exceeded 2 dB. At 100 bands 91 did. This tests basis transfer to known measurements. It is separate from reconstructing a missing measurement.
 
 ## Frozen stereo trials
 
@@ -159,7 +159,7 @@ Validate verifies the seal, model and WAV hashes before opening held-out audio. 
 For a repeatable example with the original pack, run the following from the root. `simulate` has already scored the hidden rows here. This checks software behavior on known inputs. Use the preceding workflow for an independent test.
 
 ```sh
-PACK="/path/to/Soundwoofer.zip"
+PACK="data/soundwoofer/early-access.zip"
 python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --policy detail --bands 100 --out work/stereo-demo
 python -m capture freeze work/stereo-demo/model.json benchmarks/slots/Marshall.csv --source "$PACK" --out work/stereo-frozen
 ```
@@ -181,7 +181,7 @@ Read `worst` in `work/stereo-validation.json`. These are three different compari
 
 Each has its own verdict in `passed`. The `phase_db` score is still a magnitude error. Inspect `errors[].phase.relative_wave` and `errors[].phase.abs_lag_samples` for waveform and timing differences.
 
-On the [private-pack replay](../benchmarks/phase_validation.json), the earlier nine-take **split** template exports peaked at 1.940 dB over six 100-band omissions. Cropping a zero-phase correction at the template boundaries peaked at 4.295 dB. Median relative waveform deviation went from 0.887 for the anchor to 0.794 after correction. The two outside-grid paths used a different, two-endpoint interpolation task. Both phase-template exports missed the 2 dB threshold at 100 bands. The Warwick measured 2.420 dB and the Gallien Krueger 3.589 dB. The split model also missed at 200 and 400 bands. Those resolutions are research diagnostics only.
+On the [Soundwoofer replay](../benchmarks/phase_validation.json), the earlier nine-take **split** template exports peaked at 1.940 dB over six 100-band omissions. Cropping a zero-phase correction at the template boundaries peaked at 4.295 dB. Median relative waveform deviation went from 0.887 for the anchor to 0.794 after correction. The two outside-grid paths used a different, two-endpoint interpolation task. Both phase-template exports missed the 2 dB threshold at 100 bands. The Warwick measured 2.420 dB and the Gallien Krueger 3.589 dB. The split model also missed at 200 and 400 bands. Those resolutions are research diagnostics only.
 
 For a real listening study, use the [ABX protocol](LISTENING.md) with a frozen WAV and its measured counterpart. Preselect comparisons and preserve every completed log. Run `python -m capture abx logs/*.json --out work/listening.json` to validate votes and compute one-sided guessing probabilities with Bonferroni adjustments across the supplied logs. The command cannot establish that a log came from a human or that all planned comparisons are present. No independent full cabinet session or human listening result is included in this replay.
 
@@ -204,21 +204,21 @@ The detail variant improved the 100-band maximum slightly and worsened the 25-ba
 
 ## Integrated replay
 
-After building the [native adapter dependencies](#native-re2-replay), run the first command for the six public reconstruction modules listed in the [runner table](REPRODUCE.md#which-replay-should-i-run). The second includes private remeasurement and 12 frozen studio runs. The third is optional and requires a local Lean 4.37.1 installation.
+Run the capture experiments from the repository root with Node.js 24 and the [capture requirements](../capture/requirements.txt). The first command uses the saved profiles. The second remeasures the bundled ZIP, verifies the 100-band dictionary and adds 12 frozen trials.
 
 ```sh
-python -m capture.study --re2 work/re2
-python -m capture.study --re2 work/re2 --pack /path/to/pack.zip
-python -m capture.formal --re2 work/re2 --lean /path/to/lean
+python -m capture.study
+python -m capture.study --pack
 ```
 
-To run the public, private and formal steps in sequence use
+After building the [native adapter dependencies](#native-re2-replay), add `--re2` to verify the normal blocks, queries, geometry and jets. The second command also requires Lean 4.37.1.
 
 ```sh
-python -m capture.study --re2 work/re2 --pack /path/to/pack.zip --lean /path/to/lean
+python -m capture.study --pack --re2 work/re2
+python -m capture.study --pack --re2 work/re2 --lean /path/to/lean
 ```
 
-The runner names omitted private and Lean checks when the corresponding flags are absent. The [complete historical test instructions](REPRODUCE.md) also cover the pair enumeration, browser and archive checks.
+The runner names omitted checks. The [full reproduction command](REPRODUCE.md#run-from-a-clean-checkout) also covers the original pilot, virtual library, studio simulation, roadmap experiments and certificate rebuild.
 
 The [formal run](../capture/formal.py) sends eight actual first-band normal systems through RE2. For each of two cabinets it uses the ten-take coefficient and the three distinct nine-take corrections on the 100-band grid. These are the additive parts before blending with microphone means. RE2 rebuilds the condition and integral Schur requests from the source. It solves and checks every distinct request with Lean enabled. Identical requests share a replay within this run. [Request hashes and image decisions](../benchmarks/formal_blocks.json) are recorded for comparison. The proof scope is the finite chain bounds, contraction and image tests. RE2 does not certify the acoustic estimator, reconstruction thresholds or a general Boardman convergence result.
 

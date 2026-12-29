@@ -15,6 +15,7 @@ A cabinet impulse response (IR) is a short audio file that captures how a speake
 | Capture my own cabinet | [Studio guide](docs/PLANNER.md) and [blank recording sheet](benchmarks/slots/template.csv) |
 | Work with my own IR folder or ZIP | [Index, compress and blend a library](docs/CLI.md#quick-run-with-public-data) |
 | Compare predictions with real takes | [Score a saved model](docs/PLANNER.md#score-a-frozen-model) or [verify sealed WAVs](docs/EXPERIMENTS.md#frozen-stereo-trials) |
+| Reproduce the results | [368 measured Soundwoofer IRs](data/soundwoofer/README.md) and [one-command replay](#reproduce-and-inspect) |
 | Understand the evidence | [Four-page brief](research/Soundwoofer-Capture-Study.pdf), [paper](research/PAPER.md) and [current experiments](docs/EXPERIMENTS.md) |
 | Work on the software | [Code map](docs/README.md#repository-map), [test guide](tests/README.md) and [build specifications](Roadmap/README.md#build-order) |
 
@@ -62,7 +63,17 @@ A separate study compressed a known library of 368 responses. The tested 25-band
 
 ## Reproduce and inspect
 
-The demos and file tools run with Python alone after installation. The public research checks use a bundled JavaScript verifier. The [native experiments](docs/EXPERIMENTS.md#native-re2-replay) load a pinned build of [Riemann Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) (RE2). Its optional Lean checks concern finite mathematical claims. The sound is evaluated separately.
+The [Soundwoofer Early Access Pack](data/soundwoofer/README.md) ships with the checkout. Leave the ZIP intact. From the repository root, use Python 3.12 and Node.js 24.
+
+```sh
+python tools/reproduce.py --verify-only
+python -m pip install -r capture/requirements.txt
+python tools/reproduce.py
+```
+
+The first command checks the ZIP and every WAV with Python alone. The full run remeasures both grids, replays the studio decisions, regenerates 1,808 derived WAVs, checks all 24,715,248 source pairs and reruns the [roadmap simulations](Roadmap/replay/README.md). For a shorter run use `python tools/reproduce.py --only capture`.
+
+The [reproduction guide](docs/REPRODUCE.md#run-from-a-clean-checkout) explains how to add real browser tests, the pinned [Riemann Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) (RE2) build and Lean checks. Lean checks finite mathematical claims. The sound is evaluated separately.
 
 [Reproduction guide](docs/REPRODUCE.md) · [RE2 checks](docs/HANDOVER.md#what-the-encabulator-checked) · [Automated verification](.github/workflows/verify.yml) · [Prior work](PRIOR_ART.md) · [Citation](CITATION.cff)
 
@@ -72,4 +83,4 @@ The [Roadmap](Roadmap/README.md) proposes two starting points. Let a player choo
 
 ## License and data
 
-Original project code is licensed under [Apache-2.0](LICENSE). The measured Soundwoofer pack is excluded. [Separate terms](DATA_LICENSE.md) cover the measurements, derived audio, reports and models. This is independent research using the Soundwoofer Early Access Pack.
+Original project code is licensed under [Apache-2.0](LICENSE). [Separate terms](DATA_LICENSE.md) cover the measurements, derived audio, reports and models. This is independent research using the Soundwoofer Early Access Pack.

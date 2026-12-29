@@ -107,8 +107,8 @@ The [native adapter](../capture/engine.py) separately pins RE2 at [a699fe08](htt
 
 ## Inputs and rights
 
-The source pack contains 368 distinct WAVs. The [inventory](../virt/inventory.csv) records the source IDs and hashes. The measured archive stays outside this repository. For exact replay, the original ZIP SHA-256 must equal `8c674f057d0b25db90bb71682a90366ef5947c851d36472810c2c65980e4486a`.
+The source pack contains 368 distinct WAVs. The [inventory](../virt/inventory.csv) records the source IDs and hashes. The [original ZIP](../data/soundwoofer/README.md) is stored separately from both study snapshots under `data/soundwoofer/`. For exact replay, the original ZIP SHA-256 must equal `8c674f057d0b25db90bb71682a90366ef5947c851d36472810c2c65980e4486a`.
 
 The original pilot results ZIP had SHA-256 `7a57c377dc22afcda3fa30db8ed3602ce04361e5fe035ebfa3ed7c9badf60d26`. The virtual study ZIP had SHA-256 `aaf2a4c5cb58cd1232fa9f7acba173543e15c980bf5925b153a6921dee708f0a`. The unpacked contents are checked against the original file manifests.
 
-Project code is available under [Apache-2.0](../LICENSE). [Data terms](../DATA_LICENSE.md) cover the separate status of Soundwoofer-derived material. The two historical readmes have updated distribution notes and the manifests reflect those edits. The input and result bytes are unchanged.
+Project code is available under [Apache-2.0](../LICENSE). [Data terms](../DATA_LICENSE.md) cover the separate status of the original Soundwoofer recordings and derived material. The two historical readmes have updated distribution notes and the manifests reflect those edits. The input and result bytes are unchanged.

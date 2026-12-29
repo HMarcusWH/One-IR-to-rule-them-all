@@ -2,7 +2,7 @@
 
 [Project](../README.md) · [Offline tools](../lab/README.md) · [Listening protocol](../docs/LISTENING.md)
 
-The six archives contain **1,808 derived WAVs**. They preserve the original study paths and exclude the measured Soundwoofer source archive. See the [data terms](../DATA_LICENSE.md) before reusing or distributing them.
+The six archives contain **1,808 derived WAVs**. They preserve the original study paths. The [368 measured Soundwoofer IRs](../data/soundwoofer/README.md) are stored separately. See the [data terms](../DATA_LICENSE.md) before reusing or distributing them.
 
 | Archive | WAVs | Contents |
 |---|---:|---|

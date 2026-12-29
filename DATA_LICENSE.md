@@ -4,7 +4,7 @@ The [Apache 2.0 license](LICENSE) covers the original source code of this projec
 
 ## What the repository contains
 
-The input was a user-supplied [Soundwoofer](https://soundwoofer.com/) Early Access Pack. The [inventory](virt/inventory.csv) identifies 368 measurements and their hashes. The measured ZIP and original standalone WAVs are excluded. The six [audio archives](audio) contain derived material, including direct two-source mixes. The HTML lab embeds fitted profiles. Other derived material includes the band tables, Gram matrices, recipes, plots, models, candidate sets and result tables.
+The [Soundwoofer Early Access Pack](data/soundwoofer/README.md) is included as the [unaltered ZIP](data/soundwoofer/early-access.zip) supplied for these experiments. The [inventory](virt/inventory.csv) identifies the 368 original measurements and their SHA-256 hashes. The archive is separate from the Apache-licensed code. The six [audio archives](audio) contain derived material, including direct two-source mixes. The HTML lab embeds fitted profiles. Other derived material includes the band tables, Gram matrices, recipes, plots, models, candidate sets and result tables.
 
 ## Reuse
 
