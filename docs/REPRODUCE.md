@@ -61,3 +61,22 @@ python virt/generate.py --cab Marshall --mic SM7B --position 0.35 --out mic.wav
 ```
 
 The offline app also exposes the finer 100-band mic model. To use your own captures follow [the new-session protocol](NEXT-SESSION.md).
+
+## 6. Verify the adaptive study and browser
+
+```sh
+python -m pip install -r capture/requirements.txt
+python -m unittest discover -s tests -v
+python benchmarks/compare_capture_plans.py --csv comparison.csv
+cmp comparison.csv benchmarks/capture_plan_comparison.csv
+python -m capture.replay
+python -m capture.control
+python tools/check_pairs.py --workers 3
+node tests/abx.mjs
+```
+
+Choose a fresh name for the comparison CSV each time. The unmodified source ZIP is optional. With it, run `python -m capture.replay --pack "/path/to/PACK.zip"` to check every hash, recompute the input curves and reproduce the ten timing comparisons. The [live guide](PLANNER.md) describes the source-dependent commands.
+
+The pair verifier repeats all 24,715,248 quadratic optimizations from the integer Gram table in temporary files and compares every result with the archived witnesses. It requires no archive, solver package or write access to the studies. The ablation in `capture.control` is exploratory and separate from the frozen sequential plan.
+
+[GitHub Actions](../.github/workflows/verify.yml) runs these checks and exercises both ABX modes in Chrome. For the latter locally install Playwright 1.56.0, use Google Chrome on PATH or install Chromium with `python -m playwright install chromium`, then run `python tools/test_abx_browser.py`. The test uses synthetic pulses and reads the hidden answers to test the scoring logic. It provides no perceptual evidence.

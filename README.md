@@ -10,9 +10,22 @@ How few real recordings can give a player continuous control over mic placement 
 
 **Nine of twelve in both transfer tests** at a 2 dB limit over 25 frequency bands. The [adaptive planner](docs/PLANNER.md) used the other cabinet as a complete reference. That costs **21 measurements for the first two cabinets**. The worst hidden errors were 1.65 dB on Marshall and 1.46 dB on Peavey. With no reference, stopping at eight failed on Marshall. At 100 bands the planner requested all twelve in every run.
 
+**Eight is worth testing next.** In a [follow-up control](benchmarks/reference_control.csv), the reference alone produced the same sequence of requests. The first eight recordings sufficed on both grids in hindsight. These results do not establish that adapting to new measurements saved recordings.
+
 [See all decisions](benchmarks/adaptive.csv) · [Inspect each hidden recording](benchmarks/held_out.csv) · [Replay the study](benchmarks/README.md) · [Import another library](docs/PLANNER.md#bring-another-ir-library)
 
 Only 24 of the 368 files formed these two matching grids. The planner saw target WAVs one at a time in a retrospective replay. Test a new cabinet before relying on this stopping rule.
+
+## Run it yourself
+
+```sh
+python -m pip install -r capture/requirements.txt
+python -m capture plan benchmarks/slots/template.csv
+python -m capture.replay
+python -m capture.control
+```
+
+The last two commands require Node.js 24 and run on public features. The [studio guide](docs/PLANNER.md) covers ZIP import, live decisions, continuous WAV export and delay-aware blending. Download [abx.html](lab/abx.html) for a [blind comparison](docs/LISTENING.md) of any two IRs using your own dry take.
 
 ## Try the instrument
 

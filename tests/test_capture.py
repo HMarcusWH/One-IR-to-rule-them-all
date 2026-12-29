@@ -13,6 +13,7 @@ from scipy.io import wavfile
 
 from capture.audio import Pack, decode, encode, index_pack, profile
 from capture.phase import interpolate
+from capture.virtual import path_curve
 from capture.planner import Planner, acquire, design
 
 SLOTS = [(m,p) for m in "abcd" for p in "012"]
@@ -46,6 +47,27 @@ class Planning(unittest.TestCase):
         self.assertEqual(result.status, "provisional_stop")
         self.assertLess(result.guard_error, 1e-10)
         np.testing.assert_allclose(result.profiles, self.y, atol=1e-12)
+
+    def test_target_can_change_decision(self):
+        flat = {j:np.zeros(25) for j in self.p.seed}
+        self.assertEqual(self.p.decide(flat).status,"guard")
+        for j in self.p.seed:
+            perturbed = dict(flat)
+            perturbed[j] = np.arange(-12.,13.)
+            if self.p.decide(perturbed).status=="measure":
+                break
+        else:
+            self.fail("A large residual should change the guard to a measurement")
+
+    def test_bounded_interpolation(self):
+        model = dict(schema="one-ir/grid-v1", bands=25, slots=[
+            dict(mic="a",position=p,curve_db=[val]*25) for p,val in zip("abc",[0,2,10])])
+        for pos,level in [(0,0),(2,2),(4,6),(6,10)]:
+            q = path_curve(model,"a","abc",pos,[0,2,6])
+            np.testing.assert_array_equal(q,np.full(25,level))
+        for path,t in [("abc",[0,1,1]),("abc",[2,3,4]),("abc",[1,2]),("aza",[0,1,2])]:
+            with self.assertRaises(ValueError):
+                path_curve(model,"a",path,0,t)
 
     def test_bad_guard_prevents_stop(self):
         obs = {j:self.y[j] for j in self.p.seed}
@@ -155,6 +177,15 @@ class Audio(unittest.TestCase):
             output = json.loads(subprocess.check_output([*args,"--out",folder/"test"]))
             self.assertEqual(output["status"],"provisional_stop")
             self.assertEqual(len(list((folder/"test").glob("*.wav"))),4)
+            model = folder/"test/model.json"
+            info = json.loads(model.read_text())
+            self.assertEqual(sum(r["measured"] for r in info["slots"]),8)
+            output_wav = folder/"virtual.wav"
+            subprocess.check_output([sys.executable,"-m","capture","render",model,
+                                     "--mic","a","--path","0","1","2","--position","0.35",
+                                     "--out",output_wav])
+            rate, x = decode(output_wav.read_bytes())
+            self.assertEqual((rate, x.shape), (44100,(8192,1)))
             bad = subprocess.run([*args,"--reference",plan,"--reference-source",td],
                                  capture_output=True,text=True)
             self.assertNotEqual(bad.returncode,0)

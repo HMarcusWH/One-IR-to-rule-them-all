@@ -52,6 +52,17 @@ python -m capture.replay --pack "$PACK"
 
 The last command checks all 368 source hashes, both measured grids, both policies and resolutions, all four CSVs and the RE2 certificates. Without `--pack` the saved features suffice for every adaptive row. Node.js 24 is required for verification only. Use `--out work/new-replay` to write fresh CSVs.
 
+## Render any point along a measured track
+
+When the planner has a fitted grid, `--out` saves `model.json`. Its profiles mark which slots were measured. The model excludes the withheld responses even in simulation. Move the model to another computer with this repository and NumPy to render new positions without opening the pack.
+
+```sh
+python -m capture render work/marshall/model.json --mic E906 \
+  --position 0.375 --out work/mic375.wav
+```
+
+By default, start, middle and end are mapped to 0, 0.5 and 1. Supply another path explicitly with `--path inner centre rim --coordinates 0 30 80 --position 42` when you have documented those positions in millimetres. Use at least two slots for the same mic. The tool linearly interpolates the neighboring dB profiles and rejects extrapolation. Intermediate values are virtual tones. A grid error does not establish accuracy between its positions.
+
 ## Bring another IR library
 
 ```sh

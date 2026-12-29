@@ -30,6 +30,7 @@ jobs:
           python benchmarks/compare_capture_plans.py --csv "$RUNNER_TEMP/comparison.csv"
           cmp "$RUNNER_TEMP/comparison.csv" benchmarks/capture_plan_comparison.csv
           python -m capture.replay
+          python -m capture.control
       - name: Check manifests, exact bounds, numerical layouts and browser DSP
         run: python tools/check.py --numeric --ui
 

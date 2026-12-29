@@ -83,6 +83,8 @@ def plan(args):
         (args.out/"decision.json").write_text(json.dumps(result, indent=2)+"\n")
         if decision.profiles is not None:
             from virt.generate import synth
+            from .virtual import save_model
+            save_model(args.out/"model.json",slots,measured,decision,args.bands)
             predictions = []
             for i, slot in enumerate(slots):
                 if i in measured:
@@ -114,6 +116,13 @@ def main():
         p.add_argument("--tolerance", type=float, default=2)
         p.add_argument("--out", type=Path, help="New folder for decisions and predicted mono WAVs")
         p.set_defaults(simulate=action=="simulate")
+    route = sub.add_parser("render", help="Render a continuous position from a saved model")
+    route.add_argument("model", type=Path)
+    route.add_argument("--out", type=Path, required=True)
+    route.add_argument("--mic", required=True)
+    route.add_argument("--path", nargs="+", default=["start","middle","end"])
+    route.add_argument("--coordinates", type=float, nargs="+")
+    route.add_argument("--position", type=float, required=True)
     phase = sub.add_parser("phase", help="Align two WAVs by a common fractional delay before blending")
     for arg in ("left", "right", "out"):
         phase.add_argument(arg, type=Path)
@@ -123,6 +132,9 @@ def main():
     args = parser.parse_args()
     if args.action == "import":
         print(index_pack(args.source, args.out), "WAVs indexed")
+    elif args.action == "render":
+        from .virtual import export
+        export(args)
     elif args.action == "phase":
         render(args.left, args.right, args.out, args.weight, args.max_lag_ms, args.gain)
     else:
