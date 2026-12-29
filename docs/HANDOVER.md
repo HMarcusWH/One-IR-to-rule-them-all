@@ -2,7 +2,7 @@
 
 **29 December 2026 · Marcus Hermansson · Soundwoofer Early Access Pack**
 
-[Capture study](../research/PAPER.md) · [Printable brief](../research/Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md) · [Next trial](ROADMAP.md)
+[All guides](README.md) · [Capture package](../capture/README.md) · [Capture study](../research/PAPER.md) · [Printable brief](../research/Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md) · [Next trial](ROADMAP.md)
 
 ## Code and evidence map
 
@@ -37,7 +37,7 @@ The two folders [pilot](../pilot) and [virt](../virt) contain the research snaps
 
 ## What the Encabulator checked
 
-The pinned upstream revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4dddfd116173ccdc715a0820f0dfdc2fdd284492). The [adapter](../virt/audit/re2.mjs) checks six Git blob IDs before loading them. In the virtual library study, RE2 verified 2,858 linear programs, two positive definite matrices and 50 quadratic fits, with deliberately invalid witnesses rejected.
+The historical JavaScript revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4dddfd116173ccdc715a0820f0dfdc2fdd284492). The [adapter](../virt/audit/re2.mjs) checks six Git blob IDs before loading them. In the virtual library study, RE2 verified 2,858 linear programs, two positive definite matrices and 50 quadratic fits, with deliberately invalid witnesses rejected.
 
 | Included module | Role |
 |---|---|
@@ -49,7 +49,9 @@ The pinned upstream revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https
 
 The later [sequential replay](../capture/replay.py) reuses the same pinned runtime for 2,250 exact fits, 30 positive definite matrices and 30 checks of score maxima. The stopping heuristic can still be wrong.
 
-Python supplies PCM decoding, FFT features, candidate search, counting, proofs around the supplied witnesses, grid enumeration and the reference renderer. Browser DSP is implemented separately in JavaScript. No acoustic simulator, neural network or Lean proof is involved. Numerical checks do not determine audibility.
+Python supplies PCM decoding, FFT features, candidate search, counting, proofs around the supplied witnesses, grid enumeration and the reference renderer. Browser DSP is implemented separately in JavaScript. These historical checks use no acoustic simulator, neural network or Lean proof. Numerical checks do not determine audibility.
+
+The [native adapter](../capture/engine.py) separately pins RE2 at [a699fe08](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/a699fe0810e45447ef43ecaf43ae1c18bb50af14). Its optional [Lean replay](EXPERIMENTS.md#integrated-replay) covers finite conditions, contraction and image tests on eight first-band systems. Accuracy on a new cabinet still requires measurement. The [roadmap preview](../Roadmap/research/re2.md) uses a separate experimental revision.
 
 ## Inputs and rights
 

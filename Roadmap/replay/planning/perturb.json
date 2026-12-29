@@ -1,0 +1,68 @@
+[
+  {
+    "slot": 0,
+    "bands": 25,
+    "squared_joint_gains": [
+      "110903/55000"
+    ],
+    "peak_gain": 1.4200064,
+    "worst_clean_db": 1.54481713,
+    "sufficient_radius_db": 0.32054987
+  },
+  {
+    "slot": 0,
+    "bands": 100,
+    "squared_joint_gains": [
+      "110903/55000",
+      "55643/55000",
+      "500787/880000"
+    ],
+    "peak_gain": 1.4200064,
+    "worst_clean_db": 1.91560256,
+    "sufficient_radius_db": 0.05943455
+  },
+  {
+    "slot": 4,
+    "bands": 25,
+    "squared_joint_gains": [
+      "9851/5500"
+    ],
+    "peak_gain": 1.33831645,
+    "worst_clean_db": 0.9398933,
+    "sufficient_radius_db": 0.79211961
+  },
+  {
+    "slot": 4,
+    "bands": 100,
+    "squared_joint_gains": [
+      "9851/5500",
+      "4991/5500",
+      "44919/88000"
+    ],
+    "peak_gain": 1.33831645,
+    "worst_clean_db": 1.72597715,
+    "sufficient_radius_db": 0.20475191
+  },
+  {
+    "slot": 6,
+    "bands": 25,
+    "squared_joint_gains": [
+      "110903/55000"
+    ],
+    "peak_gain": 1.4200064,
+    "worst_clean_db": 1.31540794,
+    "sufficient_radius_db": 0.48210491
+  },
+  {
+    "slot": 6,
+    "bands": 100,
+    "squared_joint_gains": [
+      "110903/55000",
+      "55643/55000",
+      "500787/880000"
+    ],
+    "peak_gain": 1.4200064,
+    "worst_clean_db": 1.91616828,
+    "sufficient_radius_db": 0.05903615
+  }
+]

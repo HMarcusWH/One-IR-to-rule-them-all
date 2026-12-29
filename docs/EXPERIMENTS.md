@@ -1,5 +1,9 @@
 # Reconstruction experiments
 
+[All guides](README.md) · [Run the studio demo](PLANNER.md) · [Result files](../benchmarks/README.md) · [Proposed extensions](../Roadmap/README.md)
+
+Jump to [transfer](#ten-take-transfer), [nine takes](#nine-take-multiscale-fit), [query selection](#adaptive-query-control), [geometry](#microphone-geometry), [dictionary](#tone-dictionary), [phase exports](#frozen-stereo-trials), [detail](#detail-refinement) or [integrated replay](#integrated-replay).
+
 The Marshall and Peavey recordings were known during development. Treat all choices here as exploratory. The classic planner and its original frozen replay are still the default.
 
 ## Ten-take transfer

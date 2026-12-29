@@ -1,0 +1,1819 @@
+{
+  "grid": [
+    [
+      "Beta58",
+      "start"
+    ],
+    [
+      "Beta58",
+      "middle"
+    ],
+    [
+      "Beta58",
+      "end"
+    ],
+    [
+      "E906",
+      "start"
+    ],
+    [
+      "E906",
+      "middle"
+    ],
+    [
+      "E906",
+      "end"
+    ],
+    [
+      "SM7B",
+      "start"
+    ],
+    [
+      "SM7B",
+      "middle"
+    ],
+    [
+      "SM7B",
+      "end"
+    ],
+    [
+      "X1A",
+      "start"
+    ],
+    [
+      "X1A",
+      "middle"
+    ],
+    [
+      "X1A",
+      "end"
+    ]
+  ],
+  "cabinets": [
+    "Marshall",
+    "Peavey"
+  ],
+  "layouts": [
+    {
+      "takes": 0,
+      "total": 1,
+      "connected": 0,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    },
+    {
+      "takes": 1,
+      "total": 12,
+      "connected": 0,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    },
+    {
+      "takes": 2,
+      "total": 66,
+      "connected": 0,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    },
+    {
+      "takes": 3,
+      "total": 220,
+      "connected": 0,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    },
+    {
+      "takes": 4,
+      "total": 495,
+      "connected": 0,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    },
+    {
+      "takes": 5,
+      "total": 792,
+      "connected": 0,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    },
+    {
+      "takes": 6,
+      "total": 924,
+      "connected": 432,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": {
+        "mask": 1141,
+        "worst_db": 3.134328
+      }
+    },
+    {
+      "takes": 7,
+      "total": 792,
+      "connected": 612,
+      "connected_after_any_one_loss": 0,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": {
+        "mask": 3411,
+        "worst_db": 2.604923
+      }
+    },
+    {
+      "takes": 8,
+      "total": 495,
+      "connected": 456,
+      "connected_after_any_one_loss": 54,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": {
+        "mask": 3443,
+        "worst_db": 2.426619
+      }
+    },
+    {
+      "takes": 9,
+      "total": 220,
+      "connected": 216,
+      "connected_after_any_one_loss": 96,
+      "passing_no_loss": {
+        "detail": [
+          4014
+        ],
+        "split": [
+          4014
+        ],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": {
+        "mask": 4014,
+        "worst_db": 1.916168
+      }
+    },
+    {
+      "takes": 10,
+      "total": 66,
+      "connected": 66,
+      "connected_after_any_one_loss": 54,
+      "passing_no_loss": {
+        "detail": [
+          4015,
+          4030,
+          4078
+        ],
+        "split": [
+          4015,
+          4023,
+          4030,
+          4078
+        ],
+        "quarter": [
+          4078
+        ]
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": {
+        "mask": 4015,
+        "worst_db": 1.768577
+      }
+    },
+    {
+      "takes": 11,
+      "total": 12,
+      "connected": 12,
+      "connected_after_any_one_loss": 12,
+      "passing_no_loss": {
+        "detail": [
+          4031,
+          4079,
+          4094
+        ],
+        "split": [
+          4031,
+          4079,
+          4094
+        ],
+        "quarter": [
+          4079,
+          4094
+        ]
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": {
+        "mask": 4079,
+        "worst_db": 1.689715
+      }
+    },
+    {
+      "takes": 12,
+      "total": 1,
+      "connected": 1,
+      "connected_after_any_one_loss": 1,
+      "passing_no_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "passing_zero_or_one_loss": {
+        "detail": [],
+        "split": [],
+        "quarter": []
+      },
+      "hindsight_per_slot_robust": [],
+      "hindsight_per_slot_best_no_loss": null
+    }
+  ],
+  "fixed": [
+    {
+      "model": "detail",
+      "mask": 4014,
+      "clean_db": 1.916168,
+      "cases": [
+        {
+          "lost": 1,
+          "connected": true,
+          "worst_db": 3.094113,
+          "worst_slot": 1,
+          "passing_single_additions": [
+            1
+          ]
+        },
+        {
+          "lost": 2,
+          "connected": true,
+          "worst_db": 3.110506,
+          "worst_slot": 2,
+          "passing_single_additions": [
+            2
+          ]
+        },
+        {
+          "lost": 3,
+          "connected": true,
+          "worst_db": 3.355448,
+          "worst_slot": 3,
+          "passing_single_additions": [
+            3
+          ]
+        },
+        {
+          "lost": 5,
+          "connected": true,
+          "worst_db": 3.308049,
+          "worst_slot": 5,
+          "passing_single_additions": [
+            5
+          ]
+        },
+        {
+          "lost": 7,
+          "connected": true,
+          "worst_db": 3.452488,
+          "worst_slot": 7,
+          "passing_single_additions": [
+            7
+          ]
+        },
+        {
+          "lost": 8,
+          "connected": true,
+          "worst_db": 3.46752,
+          "worst_slot": 8,
+          "passing_single_additions": [
+            8
+          ]
+        },
+        {
+          "lost": 9,
+          "connected": true,
+          "worst_db": 3.470103,
+          "worst_slot": 9,
+          "passing_single_additions": [
+            9
+          ]
+        },
+        {
+          "lost": 10,
+          "connected": true,
+          "worst_db": 3.072039,
+          "worst_slot": 10,
+          "passing_single_additions": [
+            10
+          ]
+        },
+        {
+          "lost": 11,
+          "connected": true,
+          "worst_db": 3.045987,
+          "worst_slot": 11,
+          "passing_single_additions": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "model": "split",
+      "mask": 4014,
+      "clean_db": 1.939751,
+      "cases": [
+        {
+          "lost": 1,
+          "connected": true,
+          "worst_db": 3.009469,
+          "worst_slot": 1,
+          "passing_single_additions": [
+            1
+          ]
+        },
+        {
+          "lost": 2,
+          "connected": true,
+          "worst_db": 3.009469,
+          "worst_slot": 2,
+          "passing_single_additions": [
+            2
+          ]
+        },
+        {
+          "lost": 3,
+          "connected": true,
+          "worst_db": 3.250994,
+          "worst_slot": 3,
+          "passing_single_additions": [
+            3
+          ]
+        },
+        {
+          "lost": 5,
+          "connected": true,
+          "worst_db": 3.250994,
+          "worst_slot": 5,
+          "passing_single_additions": [
+            5
+          ]
+        },
+        {
+          "lost": 7,
+          "connected": true,
+          "worst_db": 3.429394,
+          "worst_slot": 7,
+          "passing_single_additions": [
+            7
+          ]
+        },
+        {
+          "lost": 8,
+          "connected": true,
+          "worst_db": 3.429394,
+          "worst_slot": 8,
+          "passing_single_additions": [
+            8
+          ]
+        },
+        {
+          "lost": 9,
+          "connected": true,
+          "worst_db": 3.463642,
+          "worst_slot": 9,
+          "passing_single_additions": [
+            9
+          ]
+        },
+        {
+          "lost": 10,
+          "connected": true,
+          "worst_db": 2.969164,
+          "worst_slot": 10,
+          "passing_single_additions": [
+            10
+          ]
+        },
+        {
+          "lost": 11,
+          "connected": true,
+          "worst_db": 3.002372,
+          "worst_slot": 11,
+          "passing_single_additions": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "model": "quarter",
+      "mask": 4078,
+      "clean_db": 1.87339,
+      "cases": [
+        {
+          "lost": 1,
+          "connected": true,
+          "worst_db": 3.102046,
+          "worst_slot": 1,
+          "passing_single_additions": [
+            1
+          ]
+        },
+        {
+          "lost": 2,
+          "connected": true,
+          "worst_db": 3.102046,
+          "worst_slot": 2,
+          "passing_single_additions": [
+            2
+          ]
+        },
+        {
+          "lost": 3,
+          "connected": true,
+          "worst_db": 2.986058,
+          "worst_slot": 3,
+          "passing_single_additions": [
+            3
+          ]
+        },
+        {
+          "lost": 5,
+          "connected": true,
+          "worst_db": 2.986058,
+          "worst_slot": 5,
+          "passing_single_additions": [
+            5
+          ]
+        },
+        {
+          "lost": 6,
+          "connected": true,
+          "worst_db": 2.266565,
+          "worst_slot": 6,
+          "passing_single_additions": [
+            6
+          ]
+        },
+        {
+          "lost": 7,
+          "connected": true,
+          "worst_db": 2.744327,
+          "worst_slot": 7,
+          "passing_single_additions": [
+            7
+          ]
+        },
+        {
+          "lost": 8,
+          "connected": true,
+          "worst_db": 3.007932,
+          "worst_slot": 8,
+          "passing_single_additions": [
+            8
+          ]
+        },
+        {
+          "lost": 9,
+          "connected": true,
+          "worst_db": 2.768906,
+          "worst_slot": 9,
+          "passing_single_additions": [
+            9
+          ]
+        },
+        {
+          "lost": 10,
+          "connected": true,
+          "worst_db": 2.965511,
+          "worst_slot": 10,
+          "passing_single_additions": [
+            10
+          ]
+        },
+        {
+          "lost": 11,
+          "connected": true,
+          "worst_db": 2.827445,
+          "worst_slot": 11,
+          "passing_single_additions": [
+            11
+          ]
+        }
+      ]
+    }
+  ],
+  "full_grid_drop_by_slot": {
+    "detail": [
+      1.921351,
+      2.493744,
+      2.27368,
+      2.086365,
+      1.689715,
+      2.317868,
+      1.739585,
+      2.460381,
+      2.952797,
+      2.542908,
+      2.534562,
+      2.885838
+    ],
+    "split": [
+      1.953628,
+      2.473759,
+      2.199413,
+      2.065707,
+      1.693461,
+      2.25002,
+      1.795953,
+      2.454027,
+      2.929479,
+      2.581609,
+      2.453797,
+      2.843362
+    ],
+    "quarter": [
+      1.84875,
+      2.504729,
+      2.292849,
+      2.077212,
+      1.880039,
+      2.135551,
+      2.108799,
+      2.541848,
+      3.082258,
+      2.618809,
+      2.543735,
+      2.750133
+    ]
+  },
+  "phase_detail": [
+    {
+      "lost": null,
+      "max_model_db": 1.916168,
+      "max_phase_db": 1.915714,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.412727,
+          "phase_db": 1.41054
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 0.939893,
+          "phase_db": 0.938718
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.315408,
+          "phase_db": 1.31448
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.544817,
+          "phase_db": 1.54246
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 0.844274,
+          "phase_db": 0.843127
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.168313,
+          "phase_db": 1.165437
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.685158,
+          "phase_db": 1.684286
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.725977,
+          "phase_db": 1.72625
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.916168,
+          "phase_db": 1.915714
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.915603,
+          "phase_db": 1.915577
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.396015,
+          "phase_db": 1.395396
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.813588,
+          "phase_db": 1.812941
+        }
+      ]
+    },
+    {
+      "lost": 1,
+      "max_model_db": 3.094113,
+      "max_phase_db": 3.0941,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.709227,
+          "phase_db": 1.707503
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 1,
+          "model_db": 2.24998,
+          "phase_db": 2.249969
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.405143,
+          "phase_db": 1.404174
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.355594,
+          "phase_db": 1.354666
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.766863,
+          "phase_db": 1.765962
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 1,
+          "model_db": 2.142257,
+          "phase_db": 2.142034
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.130252,
+          "phase_db": 1.129172
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.24192,
+          "phase_db": 1.239178
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.178442,
+          "phase_db": 2.178201
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 1,
+          "model_db": 2.677746,
+          "phase_db": 2.677476
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.151937,
+          "phase_db": 2.151962
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.945772,
+          "phase_db": 1.945371
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.139342,
+          "phase_db": 2.139444
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 1,
+          "model_db": 3.094113,
+          "phase_db": 3.0941
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.567503,
+          "phase_db": 1.567187
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.85381,
+          "phase_db": 1.85315
+        }
+      ]
+    },
+    {
+      "lost": 2,
+      "max_model_db": 3.110506,
+      "max_phase_db": 3.110006,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.912296,
+          "phase_db": 1.910998
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 2,
+          "model_db": 2.24998,
+          "phase_db": 2.249638
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.405143,
+          "phase_db": 1.404174
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.355594,
+          "phase_db": 1.354666
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 2.010027,
+          "phase_db": 2.007514
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 2,
+          "model_db": 2.142257,
+          "phase_db": 2.141205
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.130252,
+          "phase_db": 1.129172
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.24192,
+          "phase_db": 1.239178
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.067761,
+          "phase_db": 2.067687
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 2,
+          "model_db": 2.655682,
+          "phase_db": 2.655612
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.151937,
+          "phase_db": 2.151962
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.945772,
+          "phase_db": 1.945371
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.760103,
+          "phase_db": 2.759974
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 2,
+          "model_db": 3.110506,
+          "phase_db": 3.110006
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.567503,
+          "phase_db": 1.567187
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.85381,
+          "phase_db": 1.85315
+        }
+      ]
+    },
+    {
+      "lost": 3,
+      "max_model_db": 3.355448,
+      "max_phase_db": 3.355147,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.805632,
+          "phase_db": 1.803725
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 3,
+          "model_db": 2.465122,
+          "phase_db": 2.465151
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.507639,
+          "phase_db": 1.507369
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.254252,
+          "phase_db": 1.253331
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.770423,
+          "phase_db": 1.768287
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 3,
+          "model_db": 2.181813,
+          "phase_db": 2.181066
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.285547,
+          "phase_db": 1.283472
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.278267,
+          "phase_db": 1.275728
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.322795,
+          "phase_db": 2.32265
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 3,
+          "model_db": 3.157778,
+          "phase_db": 3.157473
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.180168,
+          "phase_db": 2.180212
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.129365,
+          "phase_db": 2.129513
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.571666,
+          "phase_db": 2.571155
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 3,
+          "model_db": 3.355448,
+          "phase_db": 3.355147
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.098589,
+          "phase_db": 2.098165
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.995269,
+          "phase_db": 1.994651
+        }
+      ]
+    },
+    {
+      "lost": 5,
+      "max_model_db": 3.308049,
+      "max_phase_db": 3.30792,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.805632,
+          "phase_db": 1.803725
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.541549,
+          "phase_db": 1.540843
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 5,
+          "model_db": 2.465122,
+          "phase_db": 2.464946
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.254252,
+          "phase_db": 1.253331
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.770423,
+          "phase_db": 1.768287
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.455658,
+          "phase_db": 1.454358
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 5,
+          "model_db": 2.181813,
+          "phase_db": 2.181316
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.278267,
+          "phase_db": 1.275728
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.322795,
+          "phase_db": 2.32265
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.505278,
+          "phase_db": 2.504665
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 5,
+          "model_db": 3.260751,
+          "phase_db": 3.260258
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.129365,
+          "phase_db": 2.129513
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.571666,
+          "phase_db": 2.571155
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.092257,
+          "phase_db": 2.091905
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 5,
+          "model_db": 3.308049,
+          "phase_db": 3.30792
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.995269,
+          "phase_db": 1.994651
+        }
+      ]
+    },
+    {
+      "lost": 7,
+      "max_model_db": 3.452488,
+      "max_phase_db": 3.4525,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.500945,
+          "phase_db": 1.498795
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 0.956652,
+          "phase_db": 0.955328
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 2.211611,
+          "phase_db": 2.210877
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 7,
+          "model_db": 3.055768,
+          "phase_db": 3.055355
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.661443,
+          "phase_db": 1.659277
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.162634,
+          "phase_db": 1.162252
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.797322,
+          "phase_db": 1.79699
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 7,
+          "model_db": 3.01554,
+          "phase_db": 3.015786
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.756373,
+          "phase_db": 1.755892
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.64996,
+          "phase_db": 1.650224
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.702292,
+          "phase_db": 2.701857
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 7,
+          "model_db": 3.452488,
+          "phase_db": 3.4525
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.973716,
+          "phase_db": 1.973633
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.588601,
+          "phase_db": 1.58764
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.39393,
+          "phase_db": 2.394461
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 7,
+          "model_db": 3.111063,
+          "phase_db": 3.110771
+        }
+      ]
+    },
+    {
+      "lost": 8,
+      "max_model_db": 3.46752,
+      "max_phase_db": 3.466998,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.500945,
+          "phase_db": 1.498795
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 0.956652,
+          "phase_db": 0.955328
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.699296,
+          "phase_db": 1.697721
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 8,
+          "model_db": 3.055768,
+          "phase_db": 3.055889
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.661443,
+          "phase_db": 1.659277
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.162634,
+          "phase_db": 1.162252
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 2.025915,
+          "phase_db": 2.025077
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 8,
+          "model_db": 3.01554,
+          "phase_db": 3.015605
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.756373,
+          "phase_db": 1.755892
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.64996,
+          "phase_db": 1.650224
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.338215,
+          "phase_db": 2.337211
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 8,
+          "model_db": 3.46752,
+          "phase_db": 3.466998
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.973716,
+          "phase_db": 1.973633
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.588601,
+          "phase_db": 1.58764
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.352723,
+          "phase_db": 2.352785
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 8,
+          "model_db": 3.196655,
+          "phase_db": 3.196295
+        }
+      ]
+    },
+    {
+      "lost": 9,
+      "max_model_db": 3.470103,
+      "max_phase_db": 3.469457,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.843068,
+          "phase_db": 1.841668
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.443719,
+          "phase_db": 1.443206
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 2.277039,
+          "phase_db": 2.276475
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 9,
+          "model_db": 2.487253,
+          "phase_db": 2.486851
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.817715,
+          "phase_db": 1.815701
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.171808,
+          "phase_db": 1.170586
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.724634,
+          "phase_db": 1.723865
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 9,
+          "model_db": 1.788272,
+          "phase_db": 1.789484
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.087956,
+          "phase_db": 2.086985
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 2.128234,
+          "phase_db": 2.128444
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.763534,
+          "phase_db": 2.762906
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 9,
+          "model_db": 3.470103,
+          "phase_db": 3.469457
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.955687,
+          "phase_db": 1.956029
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.955934,
+          "phase_db": 1.955316
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.587871,
+          "phase_db": 2.587357
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 9,
+          "model_db": 2.998872,
+          "phase_db": 2.998665
+        }
+      ]
+    },
+    {
+      "lost": 10,
+      "max_model_db": 3.072039,
+      "max_phase_db": 3.071928,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.240743,
+          "phase_db": 1.239231
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.288284,
+          "phase_db": 1.288222
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.742939,
+          "phase_db": 1.742382
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 10,
+          "model_db": 2.456178,
+          "phase_db": 2.455953
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.174324,
+          "phase_db": 1.171449
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 1.234662,
+          "phase_db": 1.234262
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.196317,
+          "phase_db": 1.195456
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 10,
+          "model_db": 2.673579,
+          "phase_db": 2.672978
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.706325,
+          "phase_db": 1.705555
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.902652,
+          "phase_db": 1.902849
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 2.217986,
+          "phase_db": 2.217534
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 10,
+          "model_db": 2.771484,
+          "phase_db": 2.771443
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.823556,
+          "phase_db": 1.823519
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.845155,
+          "phase_db": 1.844327
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.971723,
+          "phase_db": 1.970848
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 10,
+          "model_db": 3.072039,
+          "phase_db": 3.071928
+        }
+      ]
+    },
+    {
+      "lost": 11,
+      "max_model_db": 3.045987,
+      "max_phase_db": 3.04572,
+      "scores": [
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.626543,
+          "phase_db": 1.624159
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 0.894667,
+          "phase_db": 0.89344
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.404308,
+          "phase_db": 1.403174
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 25,
+          "slot": 11,
+          "model_db": 2.174755,
+          "phase_db": 2.175083
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 0,
+          "model_db": 1.853609,
+          "phase_db": 1.851508
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 4,
+          "model_db": 0.79932,
+          "phase_db": 0.798167
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 6,
+          "model_db": 1.427299,
+          "phase_db": 1.42515
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 25,
+          "slot": 11,
+          "model_db": 2.132988,
+          "phase_db": 2.133285
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 1.748659,
+          "phase_db": 1.747917
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.701926,
+          "phase_db": 1.702165
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.966249,
+          "phase_db": 1.965445
+        },
+        {
+          "cabinet": "Marshall",
+          "bands": 100,
+          "slot": 11,
+          "model_db": 2.791378,
+          "phase_db": 2.79107
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 0,
+          "model_db": 2.011843,
+          "phase_db": 2.011835
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 4,
+          "model_db": 1.366172,
+          "phase_db": 1.365649
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 6,
+          "model_db": 1.98654,
+          "phase_db": 1.986073
+        },
+        {
+          "cabinet": "Peavey",
+          "bands": 100,
+          "slot": 11,
+          "model_db": 3.045987,
+          "phase_db": 3.04572
+        }
+      ]
+    }
+  ]
+}

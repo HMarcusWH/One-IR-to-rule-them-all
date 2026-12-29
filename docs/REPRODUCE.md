@@ -1,5 +1,7 @@
 # Reproduce the research
 
+[All guides](README.md) · [Quick checks](../tests/README.md) · [Integrated native study](EXPERIMENTS.md#integrated-replay) · [Roadmap replays](../Roadmap/replay/README.md)
+
 Run commands from the repository root with Python 3.12 and Node.js 24 on PATH. The reference environment used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and Node.js 24.24.0 on Linux. Use Python with assertions enabled. Keep the measured source ZIP outside Git.
 
 For a first run without the private pack, follow [the public demo](PLANNER.md#try-the-public-demo). The checks below are independent. The [verification workflow](../.github/workflows/verify.yml) runs the public checks from a fresh checkout.

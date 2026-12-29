@@ -1,4 +1,21 @@
-# Adaptive replay
+# Benchmark index
+
+[Project](../README.md) · [Reading the numbers](../docs/README.md#reading-the-numbers) · [Reproduction guide](../docs/REPRODUCE.md) · [Experimental methods](../docs/EXPERIMENTS.md)
+
+Find the protocol first, then compare the same withheld positions, frequency resolution and error measure. Both cabinets were known during development. A complete grid has no withheld score.
+
+| Question | Results | Method |
+| --- | --- | --- |
+| What did the original planner request? | [Stops](adaptive.csv), [trajectory](trajectory.csv), [omissions](held_out.csv), [phase](phase.csv) | [Adaptive replay](#adaptive-replay) and [frozen protocol](PROTOCOL.md) |
+| Could we use a fixed schedule? | [Reference-only control](reference_control.csv) and [layout comparison](capture_plan_comparison.csv) | [Fixed layout comparisons](#fixed-layout-comparisons) |
+| What does transfer buy? | [Bounds](transfer_bounds.json) and [frontier](frontier.json) | [Transfer](../docs/EXPERIMENTS.md#ten-take-transfer) and [multiscale fit](../docs/EXPERIMENTS.md#nine-take-multiscale-fit) |
+| What happened after writing actual WAVs? | [Phase validation](phase_validation.json) and [detail model](detail.json) | [Frozen stereo trials](../docs/EXPERIMENTS.md#frozen-stereo-trials) and [detail search](../docs/EXPERIMENTS.md#detail-refinement) |
+| How do geometry and compression transfer? | [Geometry and dictionary](geometry_dictionary.json) and [100-band dictionary](dictionary100.json) | [Geometry](../docs/EXPERIMENTS.md#microphone-geometry) and [dictionary](../docs/EXPERIMENTS.md#tone-dictionary) |
+| What did RE2 check? | [Normal blocks](normal_blocks.json) and [formal blocks](formal_blocks.json) | [Native adapter](../docs/EXPERIMENTS.md#native-re2-replay) and [formal replay](../docs/EXPERIMENTS.md#integrated-replay) |
+
+[Slot sheets](slots/) supply the grid inputs. The [roadmap studies](../Roadmap/replay/README.md) add separate loss cases, sensitivity and simulated choices. The [library snapshots](../docs/HANDOVER.md#what-to-preserve) retain the original waveform and tone results.
+
+## Adaptive replay
 
 [Step through all eight runs offline](../lab/Capture-Replay.html) or run `python -m capture demo --out work/demo` after installing [the dependencies](../capture/requirements.txt). The demo exports the three omitted Marshall filters from public measurements. [Score them against the original WAVs](../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) if you have the pack.
 

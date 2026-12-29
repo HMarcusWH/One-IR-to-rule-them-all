@@ -1,0 +1,373 @@
+{
+  "operations": 50,
+  "options": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10
+  ],
+  "identities": {
+    "version": 2,
+    "wire": "encabulator/shtuka-v1",
+    "package": "0.10.0.dev0",
+    "schema_sha256": "fcbd87f0afff308880f6cafc6d74dc40222860aa25ff50315d6023ed4702370e",
+    "catalogue_sha256": "f8a023b5dfec135ef270d0716cb73bf52861386953782b40f6e73afab2027aa1",
+    "checker_sha256": "a877f4c7ac115c464a1f885bc7f42ac3aa48725471f0520b5e2902cebf27ca28"
+  },
+  "refusals": {
+    "9": "column count",
+    "12": "column count"
+  },
+  "probes": [
+    {
+      "targets": [
+        0
+      ],
+      "loss": 0,
+      "radius": "1",
+      "cap_squared": "3",
+      "cost": 3,
+      "corrupted_decoder": "invalid decoder",
+      "winners": [
+        {
+          "mask": 13,
+          "slots": [
+            1,
+            3,
+            4
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 2.284005,
+            "quarter": 2.185352
+          }
+        },
+        {
+          "mask": 50,
+          "slots": [
+            2,
+            6,
+            8
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.55142,
+            "quarter": 3.459039
+          }
+        },
+        {
+          "mask": 193,
+          "slots": [
+            1,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.646256,
+            "quarter": 3.644081
+          }
+        }
+      ]
+    },
+    {
+      "targets": [
+        0
+      ],
+      "loss": 1,
+      "radius": "1",
+      "cap_squared": "3",
+      "cost": 6,
+      "corrupted_decoder": "invalid decoder",
+      "winners": [
+        {
+          "mask": 63,
+          "slots": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.55142,
+            "quarter": 3.459039
+          }
+        },
+        {
+          "mask": 243,
+          "slots": [
+            1,
+            2,
+            6,
+            8,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.646256,
+            "quarter": 3.644081
+          }
+        }
+      ]
+    },
+    {
+      "targets": [
+        0,
+        5,
+        7,
+        11
+      ],
+      "loss": 0,
+      "radius": "1",
+      "cap_squared": "3",
+      "cost": 6,
+      "corrupted_decoder": "invalid decoder",
+      "winners": [
+        {
+          "mask": 119,
+          "slots": [
+            1,
+            2,
+            3,
+            6,
+            8,
+            9
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.787186
+          }
+        },
+        {
+          "mask": 123,
+          "slots": [
+            1,
+            2,
+            4,
+            6,
+            8,
+            9
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.787186
+          }
+        },
+        {
+          "mask": 125,
+          "slots": [
+            1,
+            3,
+            4,
+            6,
+            8,
+            9
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.784264,
+            "quarter": 3.679692
+          }
+        },
+        {
+          "mask": 126,
+          "slots": [
+            2,
+            3,
+            4,
+            6,
+            8,
+            9
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.784264,
+            "quarter": 3.679692
+          }
+        },
+        {
+          "mask": 159,
+          "slots": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.742406,
+            "quarter": 3.882318
+          }
+        },
+        {
+          "mask": 175,
+          "slots": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.882318
+          }
+        },
+        {
+          "mask": 183,
+          "slots": [
+            1,
+            2,
+            3,
+            6,
+            8,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.882318
+          }
+        },
+        {
+          "mask": 187,
+          "slots": [
+            1,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.882318
+          }
+        },
+        {
+          "mask": 219,
+          "slots": [
+            1,
+            2,
+            4,
+            6,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.742406,
+            "quarter": 3.882318
+          }
+        },
+        {
+          "mask": 235,
+          "slots": [
+            1,
+            2,
+            4,
+            8,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.882318
+          }
+        },
+        {
+          "mask": 245,
+          "slots": [
+            1,
+            3,
+            6,
+            8,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.784264,
+            "quarter": 3.679692
+          }
+        },
+        {
+          "mask": 246,
+          "slots": [
+            2,
+            3,
+            6,
+            8,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.784264,
+            "quarter": 3.679692
+          }
+        }
+      ]
+    },
+    {
+      "targets": [
+        0,
+        5,
+        7,
+        11
+      ],
+      "loss": 1,
+      "radius": "1",
+      "cap_squared": "3",
+      "cost": 8,
+      "corrupted_decoder": "invalid decoder",
+      "winners": [
+        {
+          "mask": 255,
+          "slots": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            10
+          ],
+          "worst_squared_gain": "3",
+          "worst_db": {
+            "additive": 3.853612,
+            "quarter": 3.787186
+          }
+        }
+      ]
+    },
+    {
+      "targets": [
+        0
+      ],
+      "loss": 1,
+      "radius": "1",
+      "cap_squared": "299/100",
+      "cost": null,
+      "corrupted_decoder": "invalid decoder",
+      "winners": []
+    }
+  ]
+}

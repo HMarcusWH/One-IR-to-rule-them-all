@@ -1,5 +1,9 @@
 # Soundwoofer research
 
+[All guides](../docs/README.md) · [Benchmark data](../benchmarks/README.md) · [New experiments](../docs/EXPERIMENTS.md)
+
+This directory contains the original paper and the code used to find witnesses for the library study. The [roadmap research](../Roadmap/README.md#keep-the-experiments-distinct) covers player requests, loss tests and the RE2 preview.
+
 [Sequential capture paper](PAPER.md) · [Printable summary](Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md)
 
 The [brief generator](brief.py) uses the published CSVs and ReportLab 4.4.10. Set `DM_SANS` to a directory containing the static font files `DMSans_400Regular.ttf` and `DMSans_700Bold.ttf`. From the repository root, `python research/brief.py` rebuilds the PDF. The paper describes the protocol, control experiment, scope of RE2 verification and unresolved questions.

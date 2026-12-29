@@ -1,5 +1,7 @@
 # Reproducing or extending the study
 
+[Project](README.md) · [Repository map](docs/README.md#repository-map) · [Build order](Roadmap/README.md#build-order) · [Test guide](tests/README.md)
+
 The most useful contribution is a recording session on an independent guitar or bass cabinet. A failed prediction is valuable evidence. Share a result table, method and exact revision so a reviewer can interpret the numbers.
 
 ## Report a session
@@ -17,6 +19,12 @@ The most useful contribution is a recording session on an independent guitar or 
 | Listening | Preselected comparisons, controls, number of participants, all outcomes and limitations |
 
 Keep the measured WAVs, unredacted logs and local outputs in `work/` or outside the checkout. Review the [data terms](DATA_LICENSE.md). A derived model can contain the tone profiles of the source recordings.
+
+## Propose a feature
+
+Start from the [build specifications](Roadmap/README.md). Name the milestone and its prerequisites, show a small passing example and a failure, and link to a replayable result. Keep prototypes in the roadmap distinct from supported commands in the [studio guide](docs/PLANNER.md). When a feature ships, update both its status and the relevant user guide.
+
+For documentation changes run `python tools/check_docs.py`. Preserve existing links, the paths of the two [research snapshots](docs/HANDOVER.md#what-to-preserve) and the original WAV archives. Use a new result set for a new method.
 
 ## Change the code
 
