@@ -25,7 +25,7 @@ def exercise(page, tmp, mode):
     if mode == "irs":
         page.set_input_files("#dry", pulse(tmp/"dry.wav",22050,500))
     page.click("#begin")
-    page.wait_for_function("!document.getElementById('trial').hidden || !document.getElementById('message').textContent.includes('Decoding')")
+    page.locator("#begin:enabled").wait_for(state="attached")
     assert page.is_visible("#trial"), page.inner_text("#message")
     assert page.is_hidden("#setup") and page.is_hidden("#result")
     assert page.evaluate("Math.abs(clips[0].duration-clips[1].duration)<1e-8")
