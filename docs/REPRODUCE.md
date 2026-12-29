@@ -77,6 +77,16 @@ node tests/abx.mjs
 
 Choose a fresh name for the comparison CSV each time. The unmodified source ZIP is optional. With it, run `python -m capture.replay --pack "/path/to/PACK.zip"` to check every hash, recompute the input curves and reproduce the ten timing comparisons. The [live guide](PLANNER.md) describes the source-dependent commands.
 
+### Check that unrecorded WAVs can be absent
+
+```sh
+python tools/check_live.py "/path/to/PACK.zip"
+```
+
+This optional studio replay uses the original ZIP in a separate driver. It gives the live command a temporary directory, initially empty, and a separate reference when needed. Each request adds only the WAV just requested. The temporary filenames carry no pack IDs. After the first stop the driver runs a complete ZIP simulation and compares the decision, stored model and rendered WAVs. All 90 decisions across the eight sessions matched, including the cold failure. The [driver](../tools/check_live.py) does not publish recordings.
+
+### Check the exact witnesses and listening app
+
 The pair verifier repeats all 24,715,248 quadratic optimizations from the integer Gram table in temporary files and compares every result with the archived witnesses. It requires no archive, solver package or write access to the studies. The ablation in `capture.control` is exploratory and separate from the frozen sequential plan.
 
 [GitHub Actions](../.github/workflows/verify.yml) runs these checks and exercises both ABX modes in Chrome. For the latter locally install Playwright 1.56.0, use Google Chrome on PATH or install Chromium with `python -m playwright install chromium`, then run `python tools/test_abx_browser.py`. The test uses synthetic pulses and reads the hidden answers to test the scoring logic. It provides no perceptual evidence.

@@ -13,6 +13,8 @@ The table shows maximum RMS error over the positions each method left unmeasured
 - [Stopping decisions](adaptive.csv) give the recording order and original IDs. [Trajectories](trajectory.csv) separate observed scores from evaluation-only errors. [Hidden positions](held_out.csv) include remeasured WAV errors. [Phase controls](phase.csv) show raw and delay-aligned blends on ten separate paths.
 - Run `python -m capture.replay` to reconstruct the adaptive tables from public features. Add `--pack /path/to/pack.zip` to verify the audio and phase table. The replay repeats decisions using only recorded responses. RE2 checks 2,250 exact normal-equation fits, 30 positive definite matrices and 30 maxima of supplied, rounded scores. Those checks do not certify the risk estimates or perceptual quality.
 
+The [live CLI check](../tools/check_live.py) also repeated all 90 decisions with the unrequested WAVs absent from the capture folder. The resulting models and all 14 predicted WAVs matched the full-archive simulations byte for byte.
+
 ## Did adapting to the new recordings help?
 
 We added a [reference-only control](reference_control.csv) after the sequential replay. Run `python -m capture.control`. It supplies only the complete reference cabinet when [planning the whole order](../capture/control.py). It then fits the target using exactly the scheduled recordings. All four orders and stop counts matched the live transfer runs. The scores did respond to measurements, but these data show no extra savings from adapting during capture.
