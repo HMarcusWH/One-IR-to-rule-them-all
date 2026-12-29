@@ -1,4 +1,4 @@
-"""Check stored study summaries. Does not require the private IR pack."""
+"""Check stored study summaries. Uses saved summaries without reading the original audio."""
 from hashlib import sha256
 import json
 from pathlib import Path

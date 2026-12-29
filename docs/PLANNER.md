@@ -122,17 +122,26 @@ The outcome uses the worst **model** error at the saved tolerance. The mono scor
 
 ## Replay the two Soundwoofer cabinets
 
-Use the original Soundwoofer ZIP for this section. Replace the ZIP path. The third command assumes the [public demo](#try-the-public-demo) has already created `work/demo/model.json`. The filenames in the supplied sheets are exact names inside this archive. Simulation ignores the order column. It requests individual target recordings until a final decision, then reads the remaining target WAVs to score the predictions.
+Start with the [bundled Soundwoofer ZIP](../data/soundwoofer/README.md) and the [capture dependencies](../capture/requirements.txt). The slot sheets use exact paths inside the ZIP. Each simulation gives the planner one requested target recording at a time, then scores the remaining WAVs after the stop. Each reference grid supplies twelve recordings.
+
+If you already created `work/marshall` in the pack walkthrough, set `PACK` and skip the first simulation.
 
 ```sh
-PACK="/path/to/Soundwoofer.zip"
+PACK="data/soundwoofer/early-access.zip"
 python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --out work/marshall
 python -m capture simulate benchmarks/slots/Peavey.csv --source "$PACK" --reference benchmarks/slots/Marshall.csv --reference-source "$PACK" --out work/peavey
-python -m capture score work/demo/model.json benchmarks/slots/Marshall.csv --source "$PACK"
-python -m capture.replay --pack "$PACK"
+python -m capture score work/marshall/model.json benchmarks/slots/Marshall.csv --source "$PACK"
 ```
 
-The third command checks the public demo against actual WAVs. The last requires Node.js 24 and checks all 368 source hashes, both measured grids, both policies and resolutions, all four replay CSVs and the RE2 certificates. Omit `--pack` to check the adaptive tables from public features. Use `--out work/new-replay` to write fresh CSVs.
+Check `evaluation.worst_db` in each `decision.json`. Both runs should stop after nine target recordings at 25 bands. The maximum held-out errors are **1.648 dB** for Marshall and **1.461 dB** for Peavey. The final command scores the saved Marshall model and regenerates its mono predictions for comparison with the three withheld WAVs.
+
+To verify all eight classic runs, install Node.js 24 and run
+
+```sh
+python -m capture.replay --pack
+```
+
+This checks all 368 source hashes, both grids, both classic policies and resolutions, all four replay CSVs and the RE2 certificates. Omit `--pack` to check the adaptive tables from saved profiles. Use `--out work/new-replay` to write fresh CSVs.
 
 ## Render any point along a measured track
 

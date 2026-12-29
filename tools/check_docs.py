@@ -16,7 +16,7 @@ def slugs(path):
 def markdown_files():
     # Stay out of local work/, virtual environments and external checkouts.
     docs = list(ROOT.glob("*.md"))
-    for folder in ("Roadmap", "audio", "benchmarks", "capture", "docs", "lab",
+    for folder in ("Roadmap", "audio", "benchmarks", "capture", "data", "docs", "lab",
                    "pilot", "research", "tests", "tools", "virt"):
         docs.extend((ROOT / folder).rglob("*.md"))
     return sorted(docs)

@@ -23,7 +23,7 @@ For a demo or saved session use a new output directory. Other commands take a fi
 
 - **Classic planner** · [Planner](planner.py) and [reference-only control](control.py). Keep [the original protocol](../benchmarks/PROTOCOL.md) reproducible.
 - **Experimental estimators** · [Ten-take transfer](transfer.py), [exact bounds](bounds.py), [split and detail layers](scales.py), [detail search](detail.py), [active queries](ambiguity.py) and [geometry](geometry.py).
-- **Benchmark runners** · [Runner table and dependencies](../docs/REPRODUCE.md#which-replay-should-i-run). [Public replay](replay.py), [layout audit](audit.py), [frontier](frontier.py), [library study](library_study.py) and [private trial validation](validation.py). [study.py](study.py) runs the integrated checks.
+- **Benchmark runners** · [Runner table and dependencies](../docs/REPRODUCE.md#which-replay-should-i-run). [Soundwoofer input checks](soundwoofer.py), [classic replay](replay.py), [layout audit](audit.py), [frontier](frontier.py), [library study](library_study.py) and [known-grid trial validation](validation.py). [study.py](study.py) runs the integrated checks.
 - **RE2** · [engine.py](engine.py) checks the pinned adapter. [formal.py](formal.py) tests finite first-band systems. See [the scope of the checks](../docs/EXPERIMENTS.md#integrated-replay).
 
 For new work see the [proposed data contracts](../Roadmap/specs/interfaces.md). They are design notes. The CLI help describes what is installed today.

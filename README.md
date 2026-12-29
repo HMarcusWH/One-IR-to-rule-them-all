@@ -13,8 +13,9 @@ A cabinet impulse response (IR) is a short audio file that captures how a speake
 | --- | --- |
 | Hear it on my rig | [Try the offline tools](#try-it-in-a-browser) or [pick a ready-made WAV](audio/README.md) |
 | Capture my own cabinet | [Studio guide](docs/PLANNER.md) and [blank recording sheet](benchmarks/slots/template.csv) |
-| Work with my own IR folder or ZIP | [Index, compress and blend a library](docs/CLI.md#quick-run-with-public-data) |
+| Work with my own IR folder or ZIP | [Import your WAVs](docs/PLANNER.md#bring-another-ir-library) and [compress or blend profiles](docs/EXPERIMENTS.md#tone-dictionary) |
 | Compare predictions with real takes | [Score a saved model](docs/PLANNER.md#score-a-frozen-model) or [verify sealed WAVs](docs/EXPERIMENTS.md#frozen-stereo-trials) |
+| Reproduce the results | [368 measured Soundwoofer IRs](data/soundwoofer/README.md) and [one-command replay](#reproduce-and-inspect) |
 | Understand the evidence | [Four-page brief](research/Soundwoofer-Capture-Study.pdf), [paper](research/PAPER.md) and [current experiments](docs/EXPERIMENTS.md) |
 | Work on the software | [Code map](docs/README.md#repository-map), [test guide](tests/README.md) and [build specifications](Roadmap/README.md#build-order) |
 
@@ -30,7 +31,7 @@ A cabinet impulse response (IR) is a short audio file that captures how a speake
 
 The first two pages generate mono 24-bit / 44.1 kHz filters. Load a WAV into a convolver to hear it with your instrument. The blind test plays audio and exports a trial log. For stereo exports using a recorded phase template, see [frozen trials](docs/EXPERIMENTS.md#frozen-stereo-trials).
 
-## Original pilot
+## How many takes did the classic planner need?
 
 **Nine of twelve target recordings** were enough on both Soundwoofer development grids at 25 bands. Each run also used a complete 12-recording reference, so the first pair cost **21 of 24 recordings**. Only 24 of the 368 source files formed matching four-mic grids.
 
@@ -46,7 +47,7 @@ A separate [nine-take detail model](docs/EXPERIMENTS.md#detail-refinement) peake
 
 ## Run a session
 
-Use Python 3.12 from the repository root and a fresh output directory. The demo uses public data.
+Use Python 3.12 from the repository root and a fresh output directory. The demo uses saved profiles. To repeat the experiment with the recordings, follow the [Marshall and Peavey walkthrough](docs/PLANNER.md#replay-the-two-soundwoofer-cabinets).
 
 ```sh
 python -m pip install -r capture/requirements.txt
@@ -62,9 +63,19 @@ A separate study compressed a known library of 368 responses. The tested 25-band
 
 ## Reproduce and inspect
 
-The demos and file tools run with Python alone after installation. The public research checks use a bundled JavaScript verifier. The [native experiments](docs/EXPERIMENTS.md#native-re2-replay) load a pinned build of [Riemann Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) (RE2). Its optional Lean checks concern finite mathematical claims. The sound is evaluated separately.
+The [Soundwoofer Early Access Pack](data/soundwoofer/README.md) is included in the repository. Leave `data/soundwoofer/early-access.zip` intact. Run these commands from the repository root with Python 3.12 and Node.js 24.
 
-[Reproduction guide](docs/REPRODUCE.md) · [RE2 checks](docs/HANDOVER.md#what-the-encabulator-checked) · [Automated verification](.github/workflows/verify.yml) · [Prior work](PRIOR_ART.md) · [Citation](CITATION.cff)
+```sh
+python tools/reproduce.py --verify-only
+python -m pip install -r capture/requirements.txt
+python tools/reproduce.py
+```
+
+The first command checks the ZIP and every WAV with Python alone. The full replay takes several minutes. It remeasures both grids, repeats 90 studio decisions, regenerates 1,808 derived WAVs, verifies 24,715,248 pair fits across 368 targets and reruns the [roadmap simulations](Roadmap/replay/README.md). For just the capture experiments, use `python tools/reproduce.py --only capture`.
+
+The [reproduction guide](docs/REPRODUCE.md#run-from-a-clean-checkout) explains how to add real browser tests, the pinned [Riemann Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) (RE2) build and Lean checks. Lean checks finite mathematical claims. The sound is evaluated separately.
+
+[RE2 checks](docs/HANDOVER.md#what-the-encabulator-checked) · [Automated verification](.github/workflows/verify.yml) · [Prior work](PRIOR_ART.md) · [Citation](CITATION.cff)
 
 ## What comes next
 
@@ -72,4 +83,4 @@ The [Roadmap](Roadmap/README.md) proposes two starting points. Let a player choo
 
 ## License and data
 
-Original project code is licensed under [Apache-2.0](LICENSE). The measured Soundwoofer pack is excluded. [Separate terms](DATA_LICENSE.md) cover the measurements, derived audio, reports and models. This is independent research using the Soundwoofer Early Access Pack.
+Original project code is licensed under [Apache-2.0](LICENSE). [Separate terms](DATA_LICENSE.md) cover the measurements, derived audio, reports and models. This is independent research using the Soundwoofer Early Access Pack.

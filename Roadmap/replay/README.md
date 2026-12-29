@@ -2,7 +2,7 @@
 
 [Roadmap](../README.md) · [Player research](../research/musicians.md) · [Capture results](../research/measurements.md) · [Supported study](../../docs/EXPERIMENTS.md#integrated-replay)
 
-These are research scripts and saved results. They run separately from the supported capture commands. No private recordings, participant logs or executable builds are included here.
+These are research scripts and saved results. They run separately from the supported capture commands. The [original recordings](../../data/soundwoofer/README.md) are bundled with One-IR. These simulations use synthetic votes. No participant logs or executable builds are included here.
 
 ## Check the published numbers
 
@@ -14,7 +14,9 @@ python -B Roadmap/replay/audition/check.py
 python -B Roadmap/replay/planning/check.py
 ```
 
-Both checks use the saved results. They verify the file digests, counts and reported comparisons. To recompute the layout, recovery and sensitivity tables from public inputs, run the [roadmap tests](../../tests/test_roadmap.py).
+To rerun the measured audition, vote errors, shortening and phase-template experiments, run `python tools/reproduce.py --only roadmap` from the repository root. This checks all three regenerated reports against the published results.
+
+Both `check.py` commands use the saved results. They verify the file digests, counts and reported comparisons. To recompute the layout, recovery and sensitivity tables from public inputs, run the [roadmap tests](../../tests/test_roadmap.py).
 
 ```sh
 python -m unittest discover -s tests -p test_roadmap.py -v
@@ -34,7 +36,7 @@ For recomputation in a POSIX shell set the paths below from the repository root.
 ```sh
 IR="$PWD"
 KIT="$IR/Roadmap/replay/planning"
-PACK="/absolute/path/to/Soundwoofer.zip"
+PACK="$IR/data/soundwoofer/early-access.zip"
 RE2="/absolute/path/to/re2-preview"
 ```
 

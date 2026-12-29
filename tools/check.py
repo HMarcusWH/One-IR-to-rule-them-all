@@ -11,11 +11,13 @@ import tempfile
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from capture.soundwoofer import add_pack_argument, verify_pack
+
 MANIFESTS = {
     "pilot": ("0180be298246520a195d576fed712216bb4e3569ac9254ee92465c154d99e723", 765, 736),
     "virt": ("9b978c1c2a6959d6451cd3309830befc2f5402fae0b1148a08c5a60267403348", 1135, 1072),
 }
-PACK = "8c674f057d0b25db90bb71682a90366ef5947c851d36472810c2c65980e4486a"
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1",
            PYTHONUTF8="1", OMP_NUM_THREADS="1")
 
@@ -102,13 +104,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--numeric", action="store_true", help="Repeat the two layout searches with NumPy")
     parser.add_argument("--ui", action="store_true", help="Remeasure 92 simulated browser downloads with NumPy")
-    parser.add_argument("--pack", type=Path, help="Recompute measurements and all 1,072 virtual exports")
+    add_pack_argument(parser)
     args = parser.parse_args()
     require(__debug__ and not os.getenv("PYTHONOPTIMIZE"), "Use Python with assertions enabled")
     require(shutil.which("node"), "Install Node.js 24 and ensure node is on PATH")
     if args.pack:
         args.pack = args.pack.resolve()
-        require(args.pack.is_file() and digest(args.pack) == PACK, "The original archive SHA-256 must match")
+        verify_pack(args.pack)
     run(sys.executable, "tools/unpack.py")
     verify_files()
     run(sys.executable, "lab/build.py")

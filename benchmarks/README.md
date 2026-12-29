@@ -13,7 +13,7 @@ Find the protocol first, then compare the same withheld positions, frequency res
 | How do geometry and compression transfer? | [Geometry and dictionary](geometry_dictionary.json) and [100-band dictionary](dictionary100.json) | [Geometry](../docs/EXPERIMENTS.md#microphone-geometry) and [dictionary](../docs/EXPERIMENTS.md#tone-dictionary) |
 | What did RE2 check? | [Normal blocks](normal_blocks.json) and [formal blocks](formal_blocks.json) | [Native adapter](../docs/EXPERIMENTS.md#native-re2-replay) and [formal replay](../docs/EXPERIMENTS.md#integrated-replay) |
 
-[template.csv](slots/template.csv) is the blank live sheet. [Marshall.csv](slots/Marshall.csv) and [Peavey.csv](slots/Peavey.csv) refer to exact paths in the original ZIP. The public demos load saved profiles. The [roadmap studies](../Roadmap/replay/README.md) add separate loss cases, sensitivity and simulated choices. The [library snapshots](../docs/HANDOVER.md#what-to-preserve) retain the original waveform and tone results.
+[template.csv](slots/template.csv) is the blank live sheet. [Marshall.csv](slots/Marshall.csv) and [Peavey.csv](slots/Peavey.csv) refer to exact paths in the [bundled source ZIP](../data/soundwoofer/README.md). The public demos load saved profiles. The [roadmap studies](../Roadmap/replay/README.md) add separate loss cases, sensitivity and simulated choices. The [library snapshots](../docs/HANDOVER.md#what-to-preserve) retain the original waveform and tone results.
 
 ## Read the evidence
 
@@ -39,7 +39,7 @@ Use the [runner table](../docs/REPRODUCE.md#which-replay-should-i-run) for depen
 
 ## Adaptive replay
 
-[Step through all eight runs offline](../lab/Capture-Replay.html) or run `python -m capture demo --out work/demo` after installing [the dependencies](../capture/requirements.txt). The demo exports the three omitted Marshall filters from public measurements. [Score them against the original WAVs](../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) if you have the pack.
+[Step through all eight runs offline](../lab/Capture-Replay.html) or run `python -m capture demo --out work/demo` after installing [the dependencies](../capture/requirements.txt). The demo uses saved profiles to predict three Marshall filters. [Replay both cabinets and score the model](../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) with the bundled WAVs.
 
 [Protocol frozen before replay](https://github.com/HMarcusWH/One-IR-to-rule-them-all/commit/346cbd0d68cd084db7b11c5e373aba4e85ee84dc) · [Session guide](../docs/PLANNER.md) · [Source](../capture/replay.py)
 
@@ -52,7 +52,7 @@ Use the [runner table](../docs/REPRODUCE.md#which-replay-should-i-run) for depen
 The table shows maximum RMS error over the positions each method left unmeasured. Sets differ between methods. Both transfer runs passed after eight target recordings and a ninth guard. Only hindsight reveals that the first seven Peavey and first eight Marshall readings were already sufficient along those particular paths. A complete reference plus one new cabinet cost 12 + 9 = 21 recordings. Both policies at 100 bands took all 12. There is no held-out score in those four runs.
 
 - [Stopping decisions](adaptive.csv) give the recording order and original IDs. [Trajectories](trajectory.csv) separate observed scores from evaluation-only errors. [Hidden positions](held_out.csv) include remeasured WAV errors. [Phase controls](phase.csv) show raw and delay-aligned blends on ten separate paths.
-- Run `python -m capture.replay` to reconstruct the adaptive tables from public features. Add `--pack /path/to/pack.zip` to verify the audio and phase table. The replay repeats decisions using only recorded responses. RE2 checks 2,250 exact normal-equation fits, 30 positive definite matrices and 30 maxima of supplied, rounded scores. Those checks do not certify the risk estimates or perceptual quality.
+- Run `python -m capture.replay` to reconstruct the adaptive tables from public features. Add `--pack` to verify the bundled audio and phase table. The replay repeats decisions using only recorded responses. RE2 checks 2,250 exact normal-equation fits, 30 positive definite matrices and 30 maxima of supplied, rounded scores. Those checks do not certify the risk estimates or perceptual quality.
 
 The [live CLI check](../tools/check_live.py) also repeated all 90 decisions with the unrequested WAVs absent from the capture folder. The resulting models and all 14 predicted WAVs matched the full-archive simulations byte for byte.
 

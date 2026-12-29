@@ -18,7 +18,7 @@ The most useful contribution is a recording session on an independent guitar or 
 | Evaluation | Number withheld, maximum and individual errors, rendered WAV errors, failures and model digest |
 | Listening | Preselected comparisons, controls, number of participants, all outcomes and limitations |
 
-Keep the measured WAVs, unredacted logs and local outputs in `work/` or outside the checkout. Review the [data terms](DATA_LICENSE.md). A derived model can contain the tone profiles of the source recordings.
+Leave the [bundled source ZIP](data/soundwoofer/README.md) unchanged. Keep your own measured WAVs, unredacted logs and local outputs in `work/` or outside the checkout. Review the [data terms](DATA_LICENSE.md). A derived model can contain the tone profiles of the source recordings.
 
 ## Propose a feature
 
@@ -50,4 +50,4 @@ node tests/abx.mjs
 - For the interactive replay, edit [the template](lab/replay.template.html) and [builder](lab/replay.py). Run `python -m lab.replay --write` to update the self-contained HTML and the README diagram. Review the generated diff.
 - For historical studies, preserve the pinned source snapshots, WAV archives and manifests. The [reproduction guide](docs/REPRODUCE.md) covers exact witnesses, numeric regeneration and browser tests.
 
-The [verification workflow](.github/workflows/verify.yml) runs on public inputs. The [reproduction guide](docs/REPRODUCE.md#what-continuous-integration-covers) distinguishes public checks from optional source remeasurement, Lean review and witness regeneration.
+The [verification workflow](.github/workflows/verify.yml) remeasures the bundled recordings, rebuilds the pilot and research witnesses, and runs native RE2 and browser checks. See [CI coverage](docs/REPRODUCE.md#what-continuous-integration-covers) for the four jobs. [Lean review](docs/EXPERIMENTS.md#integrated-replay) runs separately.

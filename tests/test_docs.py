@@ -10,8 +10,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 from capture.__main__ import parser
+from capture.soundwoofer import BUNDLED_PACK, COUNT, PACK_SHA256
 from tools import check_docs
 from tools.check_docs import ROOT, markdown_files
+from tools.reproduce import STAGES
 
 
 def read(name):
@@ -60,6 +62,17 @@ class Documentation(unittest.TestCase):
                    if p.stem != "__main__" and guard.search(p.read_text(encoding="utf-8"))}
         entries = re.findall(r"^\| `python -m capture\.(\w+)", read("docs/REPRODUCE.md"), re.M)
         self.assertEqual(modules, set(entries))
+
+    def test_soundwoofer_reproduction_guide(self):
+        guide = read("docs/REPRODUCE.md")
+        table = guide.split("| Stage |", 1)[1].split("\n\n", 1)[0]
+        stages = re.findall(r"^\| `([a-z]+)` \|", table, re.M)
+        self.assertEqual(stages, list(STAGES))
+        source = read("data/soundwoofer/README.md")
+        self.assertIn(PACK_SHA256, source)
+        self.assertIn(f"{BUNDLED_PACK.stat().st_size:,} bytes", source)
+        self.assertRegex(source, rf"(?m)^\| Recordings \| {COUNT}\b")
+        self.assertIn(BUNDLED_PACK.relative_to(ROOT).as_posix(), source)
 
     def test_missing_and_unreachable_pages(self):
         with tempfile.TemporaryDirectory() as folder:

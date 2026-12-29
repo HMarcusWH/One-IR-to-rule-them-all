@@ -2,7 +2,7 @@
 
 [All replays](../README.md) · [Roadmap](../../README.md)
 
-This is a numerical feasibility test. No participants or listening results are represented. The only audio inputs are measured cabinet impulse responses from the original Soundwoofer Early Access Pack. They are excluded from this folder.
+This is a numerical feasibility test. No participants or listening results are represented. The only audio inputs are measured cabinet impulse responses from the original Soundwoofer Early Access Pack. The ZIP is [bundled with One-IR](../../../data/soundwoofer/README.md).
 
 ## Recheck the tables
 
@@ -10,9 +10,10 @@ Run `sha256sum -c SHA256SUMS` and `python -B check.py` from this folder with Num
 
 ## Reproduce from the source pack
 
-Use Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0, as in the One-IR capture dependencies. Use [One-IR 8b84547c](https://github.com/HMarcusWH/One-IR-to-rule-them-all/tree/8b84547c9c1315d671bd2ba9b641d1bdb063661b). Set IR to the repository root and PACK to the original ZIP, both as absolute paths. From this folder, run the following in a fresh environment.
+Use Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0, as in the One-IR capture dependencies. The original run used [One-IR 8b84547c](https://github.com/HMarcusWH/One-IR-to-rule-them-all/tree/8b84547c9c1315d671bd2ba9b641d1bdb063661b). For this checkout, set IR to the absolute repository root. From this folder, run the following in a fresh environment.
 
 ```bash
+PACK="$IR/data/soundwoofer/early-access.zip"
 python -m pip install -r "$IR/capture/requirements.txt"
 export PYTHONPATH="$IR" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 OUT="$(mktemp -d)"

@@ -1,37 +1,17 @@
 """Measure profile storage, grouped basis transfer and three-site geometry."""
 import argparse
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 
-from .audio import Pack, decode, profile
+from .soundwoofer import add_pack_argument
+from .audio import profile
 from .audit import compare
 from .dictionary import archive, basis, choose, pack, summary
 from .engine import Engine, PIN, ROOT
 from .geometry import jets, spatial_report
 from .planner import rms
-from .replay import PACK, T, cab, dataset, read_csv
-
-
-def wav_bank(path):
-    if sha256(path.read_bytes()).hexdigest() != PACK:
-        raise ValueError("Expected the original Soundwoofer ZIP")
-    rows = read_csv(ROOT/"virt/inventory.csv")
-    wavs = {}
-    with Pack(path) as source:
-        names = {Path(p).name: p for p in source.names}
-        if len(names) != len(source.names) or len(names) != len(rows):
-            raise ValueError("Source inventory differs")
-        for r in rows:
-            data = source.read(names[r["filename"]])
-            if sha256(data).hexdigest() != r["wav_sha256"]:
-                raise ValueError("Source hash mismatch")
-            rate, x = decode(data)
-            if rate != 44100:
-                raise ValueError("Expected 44.1 kHz")
-            wavs[int(r["id"])] = x
-    return wavs
+from .replay import T, cab, dataset, read_csv, wav_bank
 
 
 def families():
@@ -75,17 +55,20 @@ def study(y):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--re2", type=Path, required=True)
-    parser.add_argument("--pack", type=Path)
+    parser.add_argument("--re2", type=Path, help="Include native geometry and jet checks")
+    add_pack_argument(parser)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if not __debug__:
         parser.error("Use Python with assertions enabled")
-    engine = Engine(args.re2)
-    grids = dataset(None)[0]
-    geometry = {name: spatial_report(engine, grid) for name, grid in zip(cab, grids[100], strict=True)}
-    data = dict(re2=PIN, jets=jets(engine), geometry=geometry, library=study(T/10000))
-    compare(data, "geometry_dictionary.json", args.out)
+    if args.re2:
+        engine = Engine(args.re2)
+        grids = dataset(None)[0]
+        geometry = {name: spatial_report(engine, grid) for name, grid in zip(cab, grids[100], strict=True)}
+        data = dict(re2=PIN, jets=jets(engine), geometry=geometry, library=study(T/10000))
+        compare(data, "geometry_dictionary.json", args.out)
+    else:
+        compare(study(T/10000), "geometry_dictionary.json", args.out, section="library")
     if args.pack:
         wavs = wav_bank(args.pack)
         for n in (25,100):

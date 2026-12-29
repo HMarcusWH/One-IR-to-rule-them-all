@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .soundwoofer import add_pack_argument
 from .bounds import X, enumerate_layouts, inverse
 from .engine import Engine, PIN, ROOT, verify_fits
 from .planner import acquire
@@ -56,14 +57,17 @@ def audit(grids, engine=None, ledger=None):
     return result
 
 
-def compare(document, name, output):
+def compare(document, name, output, *, section=None):
     text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False)+"\n"
     if output:
         output.mkdir(exist_ok=True, parents=True)
-        with (output/name).open("x", encoding="utf-8") as file:
+        with (output/(f"{section}.json" if section else name)).open("x", encoding="utf-8") as file:
             file.write(text)
     else:
         expected = json.loads((ROOT/"benchmarks"/name).read_text(encoding="utf-8"))
+        if section:
+            expected = expected[section]
+            name += f" ({section})"
         if json.loads(text) != expected:
             raise ValueError(f"Replay differs from {name}")
         print("Matched", name)
@@ -71,7 +75,7 @@ def compare(document, name, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path)
+    add_pack_argument(parser)
     parser.add_argument("--re2", type=Path, help="Pinned source with a built native MCP binary")
     parser.add_argument("--ledger", type=Path, help="Write all constraints as JSONL")
     parser.add_argument("--out", type=Path, help="Write new reports instead of comparing")

@@ -65,6 +65,7 @@ The [initial pilot](../pilot/data/minimum_sets.csv) needed 348 originals at 20% 
 | --- | --- |
 | [capture/](../capture/README.md) | Python CLI, audio, estimators, session handling, scoring and native RE2 adapter |
 | [lab/](../lab/README.md) | Offline pages, templates and browser signal processing |
+| [data/soundwoofer/](../data/soundwoofer/README.md) | The exact measured ZIP, its digest and a runnable example |
 | [audio/](../audio/README.md) | Six archives of 1,808 derived WAVs |
 | [benchmarks/](../benchmarks/README.md) | Protocol, input sheets, CSV decisions, JSON results and certificates |
 | [research/](../research/README.md) | Paper, brief, numerical search and certificate regeneration |
@@ -87,4 +88,4 @@ The following changes are merged. The classic planner is still the default. The 
 
 ## Which dependencies do I need?
 
-The [browser pages](../lab/README.md) open directly. For the CLI use Python 3.12 and [capture requirements](../capture/requirements.txt). [Historical numerical replay](REPRODUCE.md#2-check-the-search-over-positions-and-the-generator) and [report regeneration](../research/README.md#rebuild-the-reports) have separate dependency lists. For saved JavaScript proofs also install Node.js 24. Only the [native experiments](EXPERIMENTS.md#native-re2-replay) require a separate RE2 build. Formal replay additionally uses Lean. The [roadmap preview](../Roadmap/replay/README.md) has its own pinned setup. Keep the original ZIP and new recordings outside Git.
+The [browser pages](../lab/README.md) open directly. For the CLI use Python 3.12 and [capture requirements](../capture/requirements.txt). [Historical numerical replay](REPRODUCE.md#2-check-the-search-over-positions-and-the-generator) and [report regeneration](../research/README.md#rebuild-the-reports) have separate dependency lists. For saved JavaScript proofs also install Node.js 24. Only the [native experiments](EXPERIMENTS.md#native-re2-replay) require a separate RE2 build. Formal replay additionally uses Lean. The [roadmap preview](../Roadmap/replay/README.md) has its own pinned setup. Run [the source replay](REPRODUCE.md#run-from-a-clean-checkout) against the bundled ZIP. Keep your own recordings outside Git.

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .soundwoofer import add_pack_argument
 from .audit import compare
 from .bounds import inverse
 from .frontier import check_nine
@@ -64,7 +65,7 @@ def search(grid, size):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path)
-    parser.add_argument("--pack",type=Path)
+    add_pack_argument(parser)
     args = parser.parse_args()
     if not __debug__:
         parser.error("Use Python with assertions enabled")

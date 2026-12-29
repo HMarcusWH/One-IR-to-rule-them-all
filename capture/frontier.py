@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .soundwoofer import add_pack_argument
 from .ambiguity import Ambiguity
 from .audit import compare
 from .bounds import X, inverse
@@ -123,7 +124,7 @@ def replay(grids, engine=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--re2", type=Path)
-    parser.add_argument("--pack", type=Path)
+    add_pack_argument(parser)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if not __debug__:

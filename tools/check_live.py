@@ -1,7 +1,6 @@
-"""Replay all studio decisions from partial directories. Requires the original private ZIP."""
+"""Replay all studio decisions from partial directories. Defaults to the bundled Soundwoofer ZIP."""
 import argparse
 import csv
-from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -10,8 +9,10 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from capture.soundwoofer import BUNDLED_PACK, verify_pack
+
 TABLES = ROOT/"benchmarks"
-PACK = "8c674f057d0b25db90bb71682a90366ef5947c851d36472810c2c65980e4486a"
 
 
 def read(path):
@@ -114,10 +115,11 @@ def check(case, archive, tmp):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=Path)
+    parser.add_argument("pack", type=Path, nargs="?", default=BUNDLED_PACK)
     args = parser.parse_args()
-    if not __debug__ or sha256(args.pack.read_bytes()).hexdigest() != PACK:
-        raise ValueError("Use the original Soundwoofer ZIP and enable Python assertions")
+    if not __debug__:
+        parser.error("Use Python with assertions enabled")
+    verify_pack(args.pack)
     cases = read(TABLES/"adaptive.csv")
     total = 0
     with zipfile.ZipFile(args.pack.resolve()) as archive:
