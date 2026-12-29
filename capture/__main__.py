@@ -80,6 +80,19 @@ def parser():
     blend.add_argument("--weights", nargs="+", type=float, required=True)
     blend.add_argument("--out", type=Path, required=True)
 
+    freeze = command("freeze", "Bind a stopped model and measured-phase exports before scoring")
+    freeze.add_argument("model", type=Path)
+    validate = command("validate", "Check a frozen trial against withheld WAVs without refitting")
+    validate.add_argument("folder", type=Path)
+    validate.add_argument("--seal", required=True)
+    for p in (freeze, validate):
+        p.add_argument("sheet", type=Path)
+        p.add_argument("--source", type=Path, required=True)
+        p.add_argument("--out", type=Path, required=p is freeze)
+    abx = command("abx", "Check completed private logs from the listening app")
+    abx.add_argument("logs", nargs="+", type=Path)
+    abx.add_argument("--out", type=Path)
+
     phase = command("phase", "Align two WAVs by a common fractional delay before blending")
     for arg in ("left", "right", "out"):
         phase.add_argument(arg, type=Path)
@@ -101,6 +114,9 @@ def run(args):
     elif args.action == "render":
         from .virtual import export
         export(args)
+    elif args.action in ("freeze", "validate", "abx"):
+        from .trials import run as trial
+        trial(args)
     elif args.action == "phase":
         from .phase import render
         render(args.left, args.right, args.out, args.weight, args.max_lag_ms, args.gain)

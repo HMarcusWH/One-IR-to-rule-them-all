@@ -1,13 +1,15 @@
 # One-IR-to-rule-them-all
 
 **How many real cabinet impulse responses do you need to record?**
-[Experimental transfer and exact layout search](docs/EXPERIMENTS.md)
-
 
 [![Verification](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml)
 [Apache-2.0 code](LICENSE) · [Data terms](DATA_LICENSE.md)
 
 [Four-page Soundwoofer brief](research/Soundwoofer-Capture-Study.pdf) · [Interactive replay](lab/Capture-Replay.html) · [Studio guide](docs/PLANNER.md) · [Paper](research/PAPER.md) · [Benchmarks](benchmarks/README.md)
+
+**New experiment** · [Nine-take multiscale capture, phase-aware export and RE2 checks](docs/EXPERIMENTS.md) passed a 2 dB threshold at 100 bands on the two known grids. The worst stereo export was 1.940 dB. We chose the layout and parameters using both cabinets. Independent recording and listening tests are pending.
+
+## Original pilot
 
 The planner stopped at **9 of 12 recordings** on both guitar cabinets in the Soundwoofer pilot. Each run used the other cabinet as a complete reference. That costs **21 recordings for a reference and one target**, saving three of 24. All six predicted positions passed the 2 dB test.
 
