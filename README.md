@@ -1,6 +1,8 @@
 # One-IR-to-rule-them-all
 
 **How many real cabinet impulse responses do you need to record?**
+[Experimental transfer and exact layout search](docs/EXPERIMENTS.md)
+
 
 [![Verification](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml)
 [Apache-2.0 code](LICENSE) · [Data terms](DATA_LICENSE.md)

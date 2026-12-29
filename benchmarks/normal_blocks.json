@@ -1,0 +1,217 @@
+{
+  "re2": "a699fe0810e45447ef43ecaf43ae1c18bb50af14",
+  "blocks": [
+    {
+      "target": "Marshall",
+      "bands": 25,
+      "band_index": 0,
+      "report": {
+        "block": 0,
+        "cancelled": 1,
+        "from_page": 1,
+        "integral_member": false,
+        "scope": "selected_rational_block",
+        "stable_dimension": 0,
+        "status": "compressed",
+        "original": {
+          "pages": [
+            0,
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        },
+        "reduced": {
+          "pages": [
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        }
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 25,
+      "band_index": 0,
+      "report": {
+        "block": 0,
+        "cancelled": 1,
+        "from_page": 1,
+        "integral_member": false,
+        "scope": "selected_rational_block",
+        "stable_dimension": 0,
+        "status": "compressed",
+        "original": {
+          "pages": [
+            0,
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        },
+        "reduced": {
+          "pages": [
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        }
+      }
+    },
+    {
+      "target": "Marshall",
+      "bands": 100,
+      "band_index": 0,
+      "report": {
+        "block": 0,
+        "cancelled": 1,
+        "from_page": 1,
+        "integral_member": false,
+        "scope": "selected_rational_block",
+        "stable_dimension": 0,
+        "status": "compressed",
+        "original": {
+          "pages": [
+            0,
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        },
+        "reduced": {
+          "pages": [
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        }
+      }
+    },
+    {
+      "target": "Peavey",
+      "bands": 100,
+      "band_index": 0,
+      "report": {
+        "block": 0,
+        "cancelled": 1,
+        "from_page": 1,
+        "integral_member": false,
+        "scope": "selected_rational_block",
+        "stable_dimension": 0,
+        "status": "compressed",
+        "original": {
+          "pages": [
+            0,
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        },
+        "reduced": {
+          "pages": [
+            1
+          ],
+          "bound": 1,
+          "translation": {
+            "RE_infty_zero": true,
+            "W_zero": true,
+            "boardman_applied": false,
+            "index_set": "Z",
+            "obligations": [
+              "theorem_8_2"
+            ],
+            "scope": "translated_tower",
+            "stable_dimension": 0,
+            "stable_from": 2,
+            "translated_strong": true
+          }
+        }
+      }
+    }
+  ]
+}
