@@ -1,5 +1,9 @@
 # Recording sheet for a new cabinet
 
+[All guides](README.md) · [Adaptive session](PLANNER.md) · [Sealed WAV trial](EXPERIMENTS.md#frozen-stereo-trials)
+
+Use this page for the original **fixed seven- and eleven-take** study. The archived [session tool](../virt/session.py) looks up specific filenames. The [capture CLI](CLI.md) reads a CSV and implements the classic, ten, split, detail and ambiguity policies. These two interfaces have different input rules.
+
 The pilot used the Marshall MF280B speaker B and the Peavey EX412 (Slant) speaker D. Run a prospective test on an independent cabinet before adopting the reduced plan. A recording here means one microphone and position, even when multiple microphones use the same sweep.
 
 ## Freeze the layout
@@ -27,7 +31,7 @@ python virt/session.py captures trial7 --plan 7
 python virt/session.py captures trial11 --plan 11
 ```
 
-Each command writes 84 mono demonstration filters, fitted curves and a scores.csv file. The 25-band plan renders 8,192 samples. The 100-band plan renders 16,384. The additional input files are read only after the fit. With too few reference recordings the tool can synthesize and leave some comparisons blank.
+Each command writes 84 mono demonstration filters, fitted curves and a scores.csv file. The 25-band plan renders 8,192 samples. The 100-band plan renders 16,384. The additional input files are read only after the fit. All selected input files are mandatory. With those present, any missing validation file produces an `unmeasured` row with empty comparison fields. The name `E906_050.wav` inside a trial directory denotes a synthesized filter. Keep it separate from the input file with the same name.
 
 ## Decide what the results support
 
@@ -38,7 +42,7 @@ Each command writes 84 mono demonstration filters, fitted curves and a scores.cs
 
 ## Test adaptive stopping independently
 
-Use the [adaptive planner](PLANNER.md) with the same twelve slots and a separate, complete reference. Save the provisional stop and predictions before unlocking additional measurements. The cold policy stopped too early on one of the two historical cabinets. Keep the final validation captures separate from the planner.
+The [CSV template](../benchmarks/slots/template.csv) already matches the twelve filenames above. Use the [adaptive planner](PLANNER.md) with the same twelve slots and a separate, complete reference. Save the provisional stop and predictions before unlocking additional measurements. The cold policy stopped too early on one of the two historical cabinets. Keep the final validation captures separate from the planner.
 
 Validate the saved decision using [the frozen-model scorer](PLANNER.md#score-a-frozen-model). It matches the held-out recordings by mic and position and leaves the original fit unchanged.
 

@@ -5,7 +5,7 @@
 **Record a guitar or bass cabinet, predict missing microphone positions and export filters you can play through.**
 
 [![Verification](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml)
-[Guides](docs/README.md) · [Results](benchmarks/README.md) · [Roadmap](Roadmap/README.md) · [Contribute](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · [Data terms](DATA_LICENSE.md)
+[Guides](docs/README.md) · [Command reference](docs/CLI.md) · [Results](benchmarks/README.md) · [Roadmap](Roadmap/README.md) · [Contribute](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · [Data terms](DATA_LICENSE.md)
 
 A cabinet impulse response (IR) is a short audio file that captures how a speaker and microphone color a signal. Load it in a convolution effect after an amp model to hear that sound. One-IR asks how many real recordings you need and what you lose when you estimate the rest.
 
@@ -13,6 +13,8 @@ A cabinet impulse response (IR) is a short audio file that captures how a speake
 | --- | --- |
 | Hear it on my rig | [Try the offline tools](#try-it-in-a-browser) or [pick a ready-made WAV](audio/README.md) |
 | Capture my own cabinet | [Studio guide](docs/PLANNER.md) and [blank recording sheet](benchmarks/slots/template.csv) |
+| Work with my own IR folder or ZIP | [Index, compress and blend a library](docs/CLI.md#quick-run-with-public-data) |
+| Compare predictions with real takes | [Score a saved model](docs/PLANNER.md#score-a-frozen-model) or [verify sealed WAVs](docs/EXPERIMENTS.md#frozen-stereo-trials) |
 | Understand the evidence | [Four-page brief](research/Soundwoofer-Capture-Study.pdf), [paper](research/PAPER.md) and [current experiments](docs/EXPERIMENTS.md) |
 | Work on the software | [Code map](docs/README.md#repository-map), [test guide](tests/README.md) and [build specifications](Roadmap/README.md#build-order) |
 
@@ -26,7 +28,7 @@ A cabinet impulse response (IR) is a short audio file that captures how a speake
 | [Capture replay](lab/Capture-Replay.html) | Step back one take on Marshall. Switch to **Cold** to find the missed SM7B slot. Click an unrecorded position to export its prediction. |
 | [Blind listening test](lab/abx.html) | Load a dry recording with two IRs, or two finished clips. Run 16 trials and save a private log. [How to listen](docs/LISTENING.md) |
 
-Browser exports model spectral shape as mono 24-bit / 44.1 kHz filters. For stereo exports using a recorded phase template, see [frozen trials](docs/EXPERIMENTS.md#frozen-stereo-trials).
+The first two pages generate mono 24-bit / 44.1 kHz filters. Load a WAV into a convolver to hear it with your instrument. The blind test plays audio and exports a trial log. For stereo exports using a recorded phase template, see [frozen trials](docs/EXPERIMENTS.md#frozen-stereo-trials).
 
 ## Original pilot
 
@@ -38,7 +40,7 @@ Numbers show the recording order. Errors were measured after stopping. Each miss
 
 ## Why seven, eight, nine or twelve?
 
-The answer depends on the reference, the layout and the frequency resolution. The classic planner peaked at **1.648 dB on Marshall and 1.461 dB on Peavey**. Without a reference it stopped too soon on Marshall at 2.420 dB. At 100 bands it requested all twelve takes.
+The answer depends on the reference, the layout and the frequency resolution. At 25 bands the classic planner with a reference peaked at **1.648 dB on Marshall and 1.461 dB on Peavey**. Without a reference it stopped too soon on Marshall at 2.420 dB. At 100 bands it requested all twelve takes.
 
 A separate [nine-take detail model](docs/EXPERIMENTS.md#detail-refinement) peaked at **1.916 dB on six stereo exports at 100 bands**. Both cabinets informed its design. It missed the threshold at 200 and 400 bands. [Compare layouts and controls](docs/README.md#reading-the-numbers) · [Inspect individual errors](benchmarks/held_out.csv)
 
@@ -52,13 +54,15 @@ python -m capture demo --out work/demo
 python -m capture render work/demo/model.json --mic E906 --position 0.375 --out work/mic375.wav
 ```
 
-Expect a provisional stop at nine, three predicted WAVs and a separate E906 filter at 37.5% along the track. For your own measurements, [plan, freeze and score a session](docs/PLANNER.md). For the experimental model run `python -m capture demo --policy detail --bands 100 --out work/detail`.
+Expect a provisional stop at nine, three predicted WAVs and a separate E906 filter at 37.5% along the track. For your own measurements, [choose a workflow](docs/PLANNER.md#pick-a-workflow). For the experimental model run `python -m capture demo --policy detail --bands 100 --out work/detail`.
 
 ## What the library can reproduce
 
 A separate study compressed a known library of 368 responses. The tested 25-band blend model needed 80 originals at 2 dB. Reproducing waveform mixtures imposed stricter limits. [Compare the two tasks](docs/README.md#library-compression) · [See the method](virt/audit/METHOD.md)
 
 ## Reproduce and inspect
+
+The demos and file tools run with Python alone after installation. The public research checks use a bundled JavaScript verifier. The [native experiments](docs/EXPERIMENTS.md#native-re2-replay) load a pinned build of [Riemann Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) (RE2). Its optional Lean checks concern finite mathematical claims. The sound is evaluated separately.
 
 [Reproduction guide](docs/REPRODUCE.md) · [RE2 checks](docs/HANDOVER.md#what-the-encabulator-checked) · [Automated verification](.github/workflows/verify.yml) · [Prior work](PRIOR_ART.md) · [Citation](CITATION.cff)
 

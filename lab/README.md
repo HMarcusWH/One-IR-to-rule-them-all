@@ -10,6 +10,10 @@ Download an HTML file with **Download raw file** or extract the [repository ZIP]
 | [Capture-Replay.html](Capture-Replay.html) | Step through eight sessions, inspect the guard and export a predicted IR | Just the page |
 | [abx.html](abx.html) | Listen to hidden X and identify A or B over 16 trials | A dry recording and two IRs, or two rendered clips |
 
+The virtual lab and replay are generators. They show curves and export WAVs. The ABX page is the listening tool. The replay covers the classic cold and transfer runs only. For the newer fixed models and active queries see [the experimental commands](../docs/EXPERIMENTS.md).
+
+There is also an [archived pilot index](../pilot/index.html). It links to already rendered files. First [restore the two pilot archives](../audio/README.md#restore-the-examples), then open the index locally with the original folder layout intact.
+
 An IR on its own sounds like a click. To hear the tone, load the WAV into an IR loader or convolution effect after the amp stage. Bypass the existing cabinet block when evaluating a replacement. Keep the same performance and level across comparisons.
 
 [ABX](../docs/LISTENING.md) tests whether the difference is audible. The proposed [adaptive A/B workflow](../Roadmap/specs/audition.md) asks which sound the player likes. Only the former has a listening page today.

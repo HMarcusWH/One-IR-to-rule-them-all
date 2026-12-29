@@ -2,7 +2,7 @@
 
 **29 December 2026 · Marcus Hermansson · Soundwoofer Early Access Pack**
 
-[All guides](README.md) · [Capture package](../capture/README.md) · [Capture study](../research/PAPER.md) · [Printable brief](../research/Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md) · [Next trial](ROADMAP.md)
+[All guides](README.md) · [Command reference](CLI.md) · [Capture package](../capture/README.md) · [Capture study](../research/PAPER.md) · [Printable brief](../research/Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md) · [Next trial](ROADMAP.md)
 
 ## Code and evidence map
 
@@ -13,6 +13,46 @@
 | [Interactive replay](../lab/Capture-Replay.html) | [Builder](../lab/replay.py), [template](../lab/replay.template.html), [browser DSP](../lab/dsp.js) | [Browser download tests](../tools/test_replay_browser.py) |
 | [Continuous export](PLANNER.md#render-any-point-along-a-measured-track) | [Model reader and interpolation](../capture/virtual.py), [FIR synthesis](../virt/generate.py), [delay alignment](../capture/phase.py) | [Render checks](../virt/render_checks.csv), [timing controls](../benchmarks/phase.csv) |
 | [Listening protocol](LISTENING.md) | [Offline ABX](../lab/abx.html) | [Scoring tests](../tests/abx.mjs), [Chrome test](../tools/test_abx_browser.py) |
+| [Transfer and detail models](EXPERIMENTS.md) | [Fixed transfer](../capture/transfer.py), [multiscale fit](../capture/scales.py), [candidate selection](../capture/ambiguity.py) | [Bound checks](../benchmarks/transfer_bounds.json), [frontier](../benchmarks/frontier.json), [detail search](../benchmarks/detail.json) |
+| [Dictionary](EXPERIMENTS.md#tone-dictionary) | [Codec](../capture/dictionary.py), [library study](../capture/library_study.py) | [25 bands and geometry](../benchmarks/geometry_dictionary.json), [100 bands](../benchmarks/dictionary100.json) |
+| [Sealed trials](EXPERIMENTS.md#frozen-stereo-trials) | [Trial files and ABX log scoring](../capture/trials.py), [phase templates](../capture/resynthesis.py) | [Validation driver](../capture/validation.py), [results](../benchmarks/phase_validation.json) |
+| [Native checks](EXPERIMENTS.md#native-re2-replay) | [Adapter](../capture/engine.py), [formal runner](../capture/formal.py) | [Numerical diagnostics](../benchmarks/normal_blocks.json), [formal decisions](../benchmarks/formal_blocks.json) |
+
+## Match the right recording
+
+There are several numbering systems. A source ID, import index, grid slot and recording order can all refer to the same WAV with different numbers.
+
+| Field | Meaning |
+| --- | --- |
+| `id` in the [historical inventory](../virt/inventory.csv) | One-based Soundwoofer identifier. The archived virtual lab, `virt/generate.py --mix` and `pack_id` in [held_out.csv](../benchmarks/held_out.csv) use these IDs. |
+| `index` in a new `inventory.csv` | Zero-based row of an import sorted by relative path. `capture blend --indices` uses these numbers. |
+| `index` in [held_out.csv](../benchmarks/held_out.csv) | Zero-based row of the study grid. Marshall E906 end is slot 5 and pack ID 336. |
+| `order` in a live sheet | One-based time of acquisition. Blank means no take yet. In the historical decision tables the `order` field instead lists the ordered zero-based slot indices. |
+| `predicted_006.wav`, `phase_006.wav`, `minimum_006.wav` | Sixth data row of the session sheet, independent of acquisition order. The suffix changes if the sheet is reordered. |
+
+For the original ZIP, **58 of 368** sorted import rows differ from the historical ID minus one. For example, subtracting one from ID 21 gives 20, while the actual import index is 21. Use `wav_sha256` in the historical inventory and `sha256` in the imported one. This example follows the [dictionary import](EXPERIMENTS.md#tone-dictionary) and requires the complete original bank.
+
+```sh
+python - <<'PY'
+import csv
+from pathlib import Path
+
+def read(path):
+    with Path(path).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+study = read("virt/inventory.csv")
+bank = read("work/bank/inventory.csv")
+index = {row["sha256"]: int(row["index"]) for row in bank}
+if len(index) != len(bank) or set(index) != {row["wav_sha256"] for row in study}:
+    raise ValueError("Expected the complete original bank with unique file hashes")
+by_id = {int(row["id"]): index[row["wav_sha256"]] for row in study}
+print("Rows in a different order", sum(i - 1 != j for i, j in by_id.items()))
+print("Import index for pack ID 21", by_id[21])
+PY
+```
+
+The inventory has 37 raw filename groups. [Family exclusion](../capture/library_study.py) removes three known session prefixes to give 31 name families. The two complete four-mic grids are a 24-file subset. Name families and physical sessions answer different questions.
 
 ## What to preserve
 
@@ -26,6 +66,18 @@ The two folders [pilot](../pilot) and [virt](../virt) contain the research snaps
 | New cabinet | Apply the fixed seven- and eleven-slot plans before opening the withheld measurements | [Recording sheet](NEXT-SESSION.md), [session tool](../virt/session.py) |
 | Adaptive recording | Both reference-assisted runs stopped at nine of twelve. The cold plan made one false stop. The reference alone reproduced both orders. | [Planner](../capture/planner.py), [observed outcomes](../benchmarks/adaptive.csv), [control](../benchmarks/reference_control.csv) |
 | Listening and timing | Align same-mic responses, compare them against raw blends, and test with local audio | [Ten timing controls](../benchmarks/phase.csv), [blind protocol](LISTENING.md) |
+
+## Find the archived inputs and outputs
+
+| Question | Files |
+| --- | --- |
+| Which sources approximate a known WAV? | [Pilot index](../pilot/index.html), [pair matches](../pilot/data/matches.csv), [spectral comparisons](../pilot/data/spectra_db.csv) and [export measurements](../pilot/data/exports.csv) |
+| Which targets require their own recording? | [Individual minimum sets](../pilot/data/minimum_sets.csv), [replacements](../pilot/data/replacements.csv), [mixture proof](../virt/audit/METHOD.md) and [waveform recipes](../virt/wave_recipes.csv) |
+| How do I reproduce a tone palette? | [Minimum counts](../virt/palette_counts.csv), [anchor list](../virt/anchor_list.csv), [models](../virt/models/) and [generator](../virt/generate.py) |
+| Where do the fixed positions come from? | [Designs](../virt/designs.csv), [grid errors](../virt/grid_errors.csv), [resolution sweep](../virt/resolution.csv) and [position tests](../virt/position_tests.csv) |
+| What came out of each renderer? | [WAV checks](../virt/render_checks.csv), [session checks](../virt/session_checks.csv) and [six derived collections](../audio/README.md) |
+
+Use [the current reproduction guide](REPRODUCE.md) for commands from the repository root. The [pilot notes](../pilot/README.txt) and [virtual study notes](../virt/README.txt) use their respective snapshot directories as working directories.
 
 ## What follows from the evidence
 

@@ -24,7 +24,13 @@ Keep the measured WAVs, unredacted logs and local outputs in `work/` or outside 
 
 Start from the [build specifications](Roadmap/README.md). Name the milestone and its prerequisites, show a small passing example and a failure, and link to a replayable result. Keep prototypes in the roadmap distinct from supported commands in the [studio guide](docs/PLANNER.md). When a feature ships, update both its status and the relevant user guide.
 
-For documentation changes run `python tools/check_docs.py`. Preserve existing links, the paths of the two [research snapshots](docs/HANDOVER.md#what-to-preserve) and the original WAV archives. Use a new result set for a new method.
+## Keep the guides in sync
+
+- Update [the command reference](docs/CLI.md) for a new option or policy. Include a parseable command in a shell example. Add a research entry point to [the runner table](docs/REPRODUCE.md#which-replay-should-i-run) with its requirements and outputs.
+- For a new result, link the underlying table from [the benchmark index](benchmarks/README.md). Give the number of cases, withheld set, frequency resolution and whether the score refers to a model or a decoded WAV. Label simulations, development measurements and independent sessions separately.
+- Link every new guide from a reachable page. Run `python tools/check_docs.py` and `python -m unittest discover -s tests -p test_docs.py -v`. These checks cover local navigation, parser examples and selected numerical claims. Also exercise the actual commands you changed in a fresh directory.
+
+Preserve existing links, the paths of the two [research snapshots](docs/HANDOVER.md#what-to-preserve) and the original WAV archives. Use a new result set for a new method.
 
 ## Change the code
 
@@ -32,6 +38,7 @@ Run the following checks from the repository root with Python 3.12 and Node.js 2
 
 ```sh
 python -m pip install -r capture/requirements.txt
+python tools/check_docs.py
 python -m unittest discover -s tests -v
 python -m capture.replay
 python -m capture.control
@@ -43,4 +50,4 @@ node tests/abx.mjs
 - For the interactive replay, edit [the template](lab/replay.template.html) and [builder](lab/replay.py). Run `python -m lab.replay --write` to update the self-contained HTML and the README diagram. Review the generated diff.
 - For historical studies, preserve the pinned source snapshots, WAV archives and manifests. The [reproduction guide](docs/REPRODUCE.md) covers exact witnesses, numeric regeneration and browser tests.
 
-The [verification workflow](.github/workflows/verify.yml) runs on public inputs. Only the optional checks against source recordings require the private ZIP.
+The [verification workflow](.github/workflows/verify.yml) runs on public inputs. The [reproduction guide](docs/REPRODUCE.md#what-continuous-integration-covers) distinguishes public checks from optional source remeasurement, Lean review and witness regeneration.

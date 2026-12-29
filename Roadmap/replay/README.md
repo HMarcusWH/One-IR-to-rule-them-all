@@ -29,4 +29,15 @@ python -m unittest discover -s tests -p test_roadmap.py -v
 | Original Soundwoofer ZIP | 12 clean and 144 single-loss phase-template renders | [Optional source replay](planning/README.md#baseline-and-optional-archive) |
 | Pinned preview of RE2 and Lean | Five small designs, mic track placement, one finite proof packet and independent review | [Preview build](planning/README.md#pinned-re2-preview) |
 
+For recomputation in a POSIX shell set the paths below from the repository root. Start the [audition procedure](audition/README.md#reproduce-from-the-source-pack) inside `"$IR/Roadmap/replay/audition"`. The [planning procedure](planning/README.md#baseline-and-optional-archive) changes to `"$KIT"` itself.
+
+```sh
+IR="$PWD"
+KIT="$IR/Roadmap/replay/planning"
+PACK="/absolute/path/to/Soundwoofer.zip"
+RE2="/absolute/path/to/re2-preview"
+```
+
+`PACK` and `RE2` are needed only for steps using those inputs. Use the exact preview revision in the [planning notes](planning/README.md) and its matching worker. Install `python -m pip install 'pydantic>=2.11,<3'` alongside the capture dependencies for the Python handler. Keep the [supported backend](../../docs/EXPERIMENTS.md#native-re2-replay) in a different checkout.
+
 Use temporary output directories, then compare against the stored JSON. Keep the fixture files and their `SHA256SUMS` together. A change to a research method needs its own result set and explanation. See [data terms](../../DATA_LICENSE.md) before sharing any derivatives.

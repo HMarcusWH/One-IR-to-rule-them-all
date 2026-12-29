@@ -1,8 +1,8 @@
 # Capture package
 
-[Project](../README.md) · [Studio workflow](../docs/PLANNER.md) · [Experiments](../docs/EXPERIMENTS.md) · [Tests](../tests/README.md)
+[Project](../README.md) · [CLI reference](../docs/CLI.md) · [Studio workflow](../docs/PLANNER.md) · [Experiments](../docs/EXPERIMENTS.md) · [Tests](../tests/README.md)
 
-From the repository root, install [requirements.txt](requirements.txt) using Python 3.12. Run `python -m capture --help` to list commands and `python -m capture plan --help` for one command's options. The entry point is [__main__.py](__main__.py).
+From the repository root, install [requirements.txt](requirements.txt) using Python 3.12. Run `python -m capture --help` to list commands and `python -m capture plan --help` for one command's options. The entry point is [`__main__.py`](__main__.py).
 
 ## From recordings to a score
 
@@ -17,13 +17,13 @@ From the repository root, install [requirements.txt](requirements.txt) using Pyt
 | `freeze`, `validate` | Bind model and exports to a trial, then score held-out WAVs | [trials.py](trials.py), [resynthesis.py](resynthesis.py), [trial guide](../docs/EXPERIMENTS.md#frozen-stereo-trials) |
 | `abx` | Check private listening logs | [Listening protocol](../docs/LISTENING.md) |
 
-Use a new output directory for each run. Keep `decision.json` with the requested action, `model.json` with the frozen predictions and `predictions.json` with the WAV mapping. Early decisions can precede a usable model. A provisional stop is an instruction to save the model before collecting withheld measurements.
+For a demo or saved session use a new output directory. Other commands take a filename or print JSON. See [the command table](../docs/CLI.md#choose-a-command). Keep `decision.json` with the requested action, `model.json` with the frozen predictions and `predictions.json` with the WAV mapping. Early decisions can precede a usable model. A provisional stop is an instruction to save the model before collecting withheld measurements.
 
 ## Where to change a method
 
 - **Classic planner** · [Planner](planner.py) and [reference-only control](control.py). Keep [the original protocol](../benchmarks/PROTOCOL.md) reproducible.
 - **Experimental estimators** · [Ten-take transfer](transfer.py), [exact bounds](bounds.py), [split and detail layers](scales.py), [detail search](detail.py), [active queries](ambiguity.py) and [geometry](geometry.py).
-- **Benchmark runners** · [Public replay](replay.py), [layout audit](audit.py), [frontier](frontier.py), [library study](library_study.py) and [private trial validation](validation.py). [study.py](study.py) runs the integrated checks.
+- **Benchmark runners** · [Runner table and dependencies](../docs/REPRODUCE.md#which-replay-should-i-run). [Public replay](replay.py), [layout audit](audit.py), [frontier](frontier.py), [library study](library_study.py) and [private trial validation](validation.py). [study.py](study.py) runs the integrated checks.
 - **RE2** · [engine.py](engine.py) checks the pinned adapter. [formal.py](formal.py) tests finite first-band systems. See [the scope of the checks](../docs/EXPERIMENTS.md#integrated-replay).
 
 For new work see the [proposed data contracts](../Roadmap/specs/interfaces.md). They are design notes. The CLI help describes what is installed today.
