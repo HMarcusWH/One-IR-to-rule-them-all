@@ -4,7 +4,7 @@
 
 How few real recordings can give a player continuous control over mic placement and cabinet tone? This repository includes the experiments, the offline WAV generator and the evidence behind the limits. The starting library contained 368 measured responses.
 
-[Read the four-page report](virt/Soundwoofer-Virtual-IRs.pdf) · [Plan a new capture](docs/NEXT-SESSION.md) · [Check the mathematics](virt/audit/METHOD.md) · [Reproduce the work](docs/REPRODUCE.md)
+[Soundwoofer brief](research/Soundwoofer-Capture-Study.pdf) · [Research paper](research/PAPER.md) · [Prior work](PRIOR_ART.md) · [Recording protocol](docs/ROADMAP.md) · [Reproduction guide](docs/REPRODUCE.md)
 
 ## How many recordings on the next cabinet?
 
@@ -57,10 +57,10 @@ The earlier **348** result was for individual waveform targets at 20% error. Can
 
 | Audience | Files |
 |---|---|
-| Recording engineer | [Capture sheet](docs/NEXT-SESSION.md), [new session tool](virt/session.py), [per-position errors](virt/grid_errors.csv) |
+| Recording engineer | [Capture sheet](docs/NEXT-SESSION.md), [adaptive planner](capture/planner.py), [fixed session tool](virt/session.py), [per-position errors](virt/grid_errors.csv) |
 | Audio developer | [DSP source](lab/dsp.js), [HTML template](lab/form.html), [Python renderer](virt/generate.py), [saved models](virt/models) |
 | Researcher | [Method and proof](virt/audit/METHOD.md), [candidate search](research/README.md), [layout enumeration](virt/design.py), [100-band sensitivity](virt/resolution.csv) |
-| Reviewer | [Original proposal](docs/Soundwoofer-RE2.pdf), [first experiment](pilot/Soundwoofer-RE2-results.pdf), [latest report](virt/Soundwoofer-Virtual-IRs.pdf), [scope and provenance](docs/HANDOVER.md) |
+| Reviewer | [Original proposal](docs/Soundwoofer-RE2.pdf), [first experiment](pilot/Soundwoofer-RE2-results.pdf), [virtual library report](virt/Soundwoofer-Virtual-IRs.pdf), [scope and provenance](docs/HANDOVER.md) |
 
 The two preserved studies contain **1,808 derived WAVs**. [The first experiment](pilot/index.html) links to 736 stereo mixes. [The virtual study](audio) includes 736 synthesized palette responses and 336 mic-position exports. The measured source archive is excluded.
 
@@ -82,12 +82,14 @@ Use Python 3.12 and Node.js 24. The default check unpacks and verifies the six a
 python tools/check.py
 ```
 
-For the numerical layout search, simulated browser export checks or new sessions, install NumPy from [requirements.txt](requirements.txt). The [reproduction guide](docs/REPRODUCE.md) explains the optional full replay and how to rebuild the certificates.
+For the numerical layout search and simulated browser exports, install NumPy from [requirements.txt](requirements.txt). Use [capture/requirements.txt](capture/requirements.txt) for live WAV import. The [reproduction guide](docs/REPRODUCE.md) explains the optional full replay and how to rebuild the certificates.
+
+[GitHub Actions](https://github.com/HMarcusWH/One-IR-to-rule-them-all/actions/workflows/verify.yml) runs the numerical checks, exhaustive source-pair replay, listening app tests and benchmark comparisons on public inputs.
 
 ## License and attribution
 
 The original source code is available under [Apache-2.0](LICENSE). See [data terms](DATA_LICENSE.md) for the separate status of the Soundwoofer archive, derived audio and models, and [CITATION.cff](CITATION.cff) for software citation details.
 
-**Next experiment**
+## Next experiment
 
-Freeze both layouts before recording a new cabinet, capture all 12 slots and additional intermediate positions, then compare predictions with the withheld recordings. [The session sheet](docs/NEXT-SESSION.md) includes filenames, commands and scoring instructions.
+[Freeze the comparison](docs/ROADMAP.md) between the eight-slot reference schedule, guarded planner and fixed alternatives. Capture all 12 slots and additional intermediate positions on independent guitar and bass cabinets, then compare predictions with the withheld recordings. [The session sheet](docs/NEXT-SESSION.md) includes filenames, commands and scoring instructions.

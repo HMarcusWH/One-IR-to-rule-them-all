@@ -1,4 +1,10 @@
-# How to continue the search
+# Soundwoofer research
+
+[Sequential capture paper](PAPER.md) · [Printable summary](Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md)
+
+The [brief generator](brief.py) uses the published CSVs and ReportLab 4.4.10. Set `DM_SANS` to a directory containing the static font files `DMSans_400Regular.ttf` and `DMSans_700Bold.ttf`. From the repository root, `python research/brief.py` rebuilds the PDF. The paper describes the protocol, control experiment, scope of RE2 verification and unresolved questions.
+
+## How to continue the search
 
 The exact verifier needs no numerical solver. The code here shows how the candidate solutions were discovered and how to rebuild their certificates. Work from the repository root with the packages in [requirements.txt](requirements.txt).
 

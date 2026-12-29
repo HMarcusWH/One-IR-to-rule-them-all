@@ -2,6 +2,8 @@
 
 **29 December 2026 · Marcus Hermansson · Soundwoofer Early Access Pack**
 
+[Capture study](../research/PAPER.md) · [Printable brief](../research/Soundwoofer-Capture-Study.pdf) · [Prior work](../PRIOR_ART.md) · [Next trial](ROADMAP.md)
+
 ## What to preserve
 
 The two folders [pilot](../pilot) and [virt](../virt) contain the research snapshots. The 1,808 WAVs are grouped into [six archives](../audio) for distribution. Run `python tools/unpack.py` from the root to restore the complete original folders. Their original manifests are pinned in [tools/check.py](../tools/check.py). Treat statements in their historical readmes about the location of files as descriptions of the original runs. Each snapshot carries a copy of the same small RE2 runtime so it can be used independently.
@@ -12,6 +14,8 @@ The two folders [pilot](../pilot) and [virt](../virt) contain the research snaps
 | Measured library | For each WAV, excluded it from the candidate library and used its samples as a fitting target. Exhausted 24,715,248 source pairs across all targets for the waveform loss | [Report](../pilot/Soundwoofer-RE2-results.pdf), [pair verifier](../pilot/replay/check.mjs), [matches](../pilot/data/matches.csv) |
 | Continuous control | Accounted for waveform cancellation, certified 12 tone palettes and searched shared recording layouts at two resolutions | [Report](../virt/Soundwoofer-Virtual-IRs.pdf), [proof](../virt/audit/METHOD.md), [results](../virt/audit/results.txt) |
 | New cabinet | Apply the fixed seven- and eleven-slot plans before opening the withheld measurements | [Recording sheet](NEXT-SESSION.md), [session tool](../virt/session.py) |
+| Adaptive recording | Both reference-assisted runs stopped at nine of twelve. The cold plan made one false stop. The reference alone reproduced both orders. | [Planner](../capture/planner.py), [observed outcomes](../benchmarks/adaptive.csv), [control](../benchmarks/reference_control.csv) |
+| Listening and timing | Align same-mic responses, compare them against raw blends, and test with local audio | [Ten timing controls](../benchmarks/phase.csv), [blind protocol](LISTENING.md) |
 
 ## What follows from the evidence
 
@@ -23,7 +27,7 @@ The two folders [pilot](../pilot) and [virt](../virt) contain the research snaps
 
 ## What the Encabulator checked
 
-The pinned upstream revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4dddfd116173ccdc715a0820f0dfdc2fdd284492). The [adapter](../virt/audit/re2.mjs) checks six Git blob IDs before loading them. In the later study, RE2 verified 2,858 linear programs, two positive definite matrices and 50 quadratic fits, with deliberately invalid witnesses rejected.
+The pinned upstream revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/4dddfd116173ccdc715a0820f0dfdc2fdd284492). The [adapter](../virt/audit/re2.mjs) checks six Git blob IDs before loading them. In the virtual library study, RE2 verified 2,858 linear programs, two positive definite matrices and 50 quadratic fits, with deliberately invalid witnesses rejected.
 
 | Included module | Role |
 |---|---|
@@ -32,6 +36,8 @@ The pinned upstream revision is [4dddfd116173ccdc715a0820f0dfdc2fdd284492](https
 | [ldl-verifier.mjs](../virt/RE2/companions/proof-runtime/ldl-verifier.mjs) | Exact matrix factor checks |
 | [exact.mjs](../virt/RE2/companions/proof-runtime/exact.mjs) | Rational arithmetic and dimension limits |
 | [algebra.mjs](../virt/RE2/companions/proof-runtime/domains/algebra.mjs) and [solve-square.mjs](../virt/RE2/companions/proof-runtime/domains/internal/solve-square.mjs) | Linear algebra |
+
+The later [sequential replay](../capture/replay.py) reuses the same pinned runtime for 2,250 exact fits, 30 positive definite matrices and 30 checks of score maxima. The stopping heuristic can still be wrong.
 
 Python supplies PCM decoding, FFT features, candidate search, counting, proofs around the supplied witnesses, grid enumeration and the reference renderer. Browser DSP is implemented separately in JavaScript. No acoustic simulator, neural network or Lean proof is involved. Numerical checks do not determine audibility.
 
