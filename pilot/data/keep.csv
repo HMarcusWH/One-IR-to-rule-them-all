@@ -1,0 +1,737 @@
+limit_pct,id,filename,keep,individually_required
+10,1,Ampeg Classic B5 Left A 230 200 320.wav,1,1
+10,2,Ampeg Classic B5 Right A 230 200 320.wav,1,1
+10,3,Ampeg Classic BD300 B 22 32 -61.wav,1,1
+10,4,Ampeg Classic D11L HL A 1 42 24.wav,1,1
+10,5,Ampeg Classic D6 B 24 30 -61.wav,1,1
+10,6,Ampeg Classic Gemini 5 A 0 95 123.wav,1,1
+10,7,Ampeg Classic NT1-A A 22 5 16.wav,1,1
+10,8,Ampeg Classic SE4400a B 0 20 7.wav,1,1
+10,9,Ampeg Classic SM57 A 0 0 0 45.wav,0,0
+10,10,Ampeg Classic SM57 A 0 0 0.wav,1,0
+10,11,Ampeg Classic SM57 A 0 20 1.wav,1,1
+10,12,Ampeg Classic SM57 A 0 30 1.wav,1,1
+10,13,Ashdown ABM BP150 B5 Left A 230 200 320.wav,1,1
+10,14,Ashdown ABM BP150 B5 Right A 230 200 320.wav,1,1
+10,15,Ashdown ABM BP150 BD300 C -15 14 -35.wav,1,1
+10,16,Ashdown ABM BP150 D11L HL C -4 -1 17.wav,1,1
+10,17,Ashdown ABM BP150 D6 C 15 15 -35.wav,1,1
+10,18,Ashdown ABM BP150 Gemini 5 A 0 95 123.wav,1,1
+10,19,Ashdown ABM BP150 NT1-A C 7 12 16.wav,1,1
+10,20,Ashdown ABM BP150 SE4400a C -10 -4 13.wav,1,1
+10,21,Ashdown ABM BP150 SM57 A 0 0 2.wav,1,1
+10,22,Ashdown ABM BP150 SM57 A -2 0 3 45.wav,1,1
+10,23,Ashdown ABM BP150 SM57 B 1 -1 1.wav,1,1
+10,24,Ashdown ABM BP150 SM57 B 10 3 1.wav,1,1
+10,25,Ashdown MAG 410 T Deep B5 Left A 230 200 320.wav,1,1
+10,26,Ashdown MAG 410 T Deep B5 Right A 230 200 320.wav,1,1
+10,27,Ashdown MAG 410 T Deep BD300 C -5 8 -43.wav,1,1
+10,28,Ashdown MAG 410 T Deep D11L HL A 8 0 15.wav,1,1
+10,29,Ashdown MAG 410 T Deep D6 D 5 8 -43.wav,1,1
+10,30,Ashdown MAG 410 T Deep Gemini 5 A 0 95 123.wav,1,1
+10,31,Ashdown MAG 410 T Deep NT1-A A 3 8 15.wav,1,1
+10,32,Ashdown MAG 410 T Deep SE4400a A -4 -4 2.wav,1,1
+10,33,Ashdown MAG 410 T Deep SM57 A 0 0 1.wav,1,1
+10,34,Ashdown MAG 410 T Deep SM57 A -2 0 1 45.wav,1,1
+10,35,Ashdown MAG 410 T Deep SM57 B 0 -9 0.wav,1,1
+10,36,Ashdown MAG 410 T Deep SM57 B 9 -7 0.wav,1,1
+10,37,Bandit 112 B5 Left A 230 200 320.wav,1,1
+10,38,Bandit 112 B5 Right A 230 200 320.wav,1,1
+10,39,Bandit 112 BD300 A -10 4 -10 45.wav,1,1
+10,40,Bandit 112 D11L HL A 0 -7 1 45.wav,1,1
+10,41,Bandit 112 D6 A 18 3 -14 45.wav,1,1
+10,42,Bandit 112 Gemini 5 A 0 95 123.wav,1,1
+10,43,Bandit 112 NT1-A A 12 9 7.wav,1,1
+10,44,Bandit 112 SE4400a A -1 9 6.wav,1,1
+10,45,Bandit 112 SM57 A 0 0 0.wav,1,1
+10,46,Bandit 112 SM57 A 14 2 0.wav,1,1
+10,47,Bandit 112 SM57 A -2 0 0 45.wav,1,1
+10,48,Bandit 112 SM57 A 6 2 0.wav,1,1
+10,49,Behringer Ultrastack BG412F B5 Left A 230 200 320.wav,1,1
+10,50,Behringer Ultrastack BG412F B5 Right A 230 200 320.wav,1,1
+10,51,Behringer Ultrastack BG412F BD300 C -1 6 -39.wav,1,1
+10,52,Behringer Ultrastack BG412F D11L HL A 2 2 14.wav,1,1
+10,53,Behringer Ultrastack BG412F D6 D 1 7 -38.wav,1,1
+10,54,Behringer Ultrastack BG412F Gemini 5 A 0 95 123.wav,1,1
+10,55,Behringer Ultrastack BG412F NT1-A D 2 0 17.wav,1,1
+10,56,Behringer Ultrastack BG412F SE4400a C 0 -2 1.wav,1,1
+10,57,Behringer Ultrastack BG412F SM57 A 0 0 1.wav,1,1
+10,58,Behringer Ultrastack BG412F SM57 A -2 0 2 45.wav,1,1
+10,59,Behringer Ultrastack BG412F SM57 B 1 -1 1.wav,1,1
+10,60,Behringer Ultrastack BG412F SM57 B 10 3 1.wav,1,1
+10,61,Bugera V55 Infinium B5 Left A 230 200 320.wav,1,1
+10,62,Bugera V55 Infinium B5 Right A 230 200 320.wav,1,1
+10,63,Bugera V55 Infinium BD300 A -14 -1 -10 45.wav,1,1
+10,64,Bugera V55 Infinium D11L HL A 0 -7 1 45.wav,1,1
+10,65,Bugera V55 Infinium D6 A 14 0 -10 45.wav,1,1
+10,66,Bugera V55 Infinium Gemini 5 A 0 95 123.wav,1,1
+10,67,Bugera V55 Infinium NT1-A A 12 9 7.wav,1,1
+10,68,Bugera V55 Infinium SE4400a A -1 9 6.wav,1,1
+10,69,Bugera V55 Infinium SM57 A 0 0 0.wav,1,1
+10,70,Bugera V55 Infinium SM57 A 14 2 0.wav,1,1
+10,71,Bugera V55 Infinium SM57 A -2 0 0 45.wav,1,1
+10,72,Bugera V55 Infinium SM57 A 6 2 0.wav,1,1
+10,73,Crate GFX 212 B5 Left A 230 200 320.wav,1,1
+10,74,Crate GFX 212 B5 Right A 230 200 320.wav,1,1
+10,75,Crate GFX 212 BD300 A -10 3 -3 45.wav,1,1
+10,76,Crate GFX 212 D11L HL B 0 -6 3 45.wav,1,1
+10,77,Crate GFX 212 D6 B 6 -4 -4 45.wav,1,1
+10,78,Crate GFX 212 Gemini 5 A 0 95 123.wav,1,1
+10,79,Crate GFX 212 NT1-A B -1 -1 8.wav,1,1
+10,80,Crate GFX 212 SE4400a A 0 7 3.wav,1,1
+10,81,Crate GFX 212 SM57 A 0 0 2.wav,1,1
+10,82,Crate GFX 212 SM57 A -3 0 1 45.wav,1,1
+10,83,Crate GFX 212 SM57 B 10 -1 1.wav,1,1
+10,84,Crate GFX 212 SM57 B 4 -1 1.wav,1,1
+10,85,Custom 412 B5 Left A 230 200 320.wav,1,1
+10,86,Custom 412 B5 Right A 230 200 320.wav,1,1
+10,87,Custom 412 BD300 C 0 0 -37.wav,1,1
+10,88,Custom 412 D11L HL D 4 -11 6 45.wav,1,1
+10,89,Custom 412 D6 D 0 0 -37.wav,1,1
+10,90,Custom 412 Gemini 5 A 0 95 123.wav,1,1
+10,91,Custom 412 NT1-A D 0 0 25.wav,1,1
+10,92,Custom 412 SE4400a C 0 0 7.wav,1,1
+10,93,Custom 412 SM57 A 0 0 2.wav,1,1
+10,94,Custom 412 SM57 A -5 0 2 45.wav,1,1
+10,95,Custom 412 SM57 B 12 0 0.wav,1,1
+10,96,Custom 412 SM57 B 8 0 0.wav,1,1
+10,97,EBS Gorm ET350 B5 Left A 230 200 320.wav,1,1
+10,98,EBS Gorm ET350 B5 Right A 230 200 320.wav,1,1
+10,99,EBS Gorm ET350 BD300 B 0 0 -34.wav,1,1
+10,100,EBS Gorm ET350 D11L HL A -5 1 25.wav,1,1
+10,101,EBS Gorm ET350 D6 A 0 0 -33.wav,1,1
+10,102,EBS Gorm ET350 Gemini 5 A 0 95 123.wav,1,1
+10,103,EBS Gorm ET350 NT1-A A 8 20 14.wav,1,1
+10,104,EBS Gorm ET350 SE4400a B 0 6 5.wav,1,1
+10,105,EBS Gorm ET350 SM57 A 0 1 7.wav,1,1
+10,106,EBS Gorm ET350 SM57 A 9 1 7.wav,1,1
+10,107,EBS Gorm ET350 SM57 B 1 0 2.wav,1,1
+10,108,EBS Gorm ET350 SM57 B -2 0 2 45.wav,1,1
+10,109,FBT 250 B5 Left A 230 200 320.wav,1,1
+10,110,FBT 250 B5 Right A 230 200 320.wav,1,1
+10,111,FBT 250 BD300 A 4 0 -32.wav,1,1
+10,112,FBT 250 D11L HL A -5 5 24.wav,1,1
+10,113,FBT 250 D6 A -5 0 -32.wav,1,1
+10,114,FBT 250 Gemini 5 A 0 95 123.wav,1,1
+10,115,FBT 250 NT1-A A -1 13 7.wav,1,1
+10,116,FBT 250 SE4400a A -2 -8 4.wav,1,1
+10,117,FBT 250 SM57 A 0 0 2.wav,1,1
+10,118,FBT 250 SM57 A -3 0 2 45.wav,1,1
+10,119,FBT 250 SM57 A 4 -5 1.wav,1,1
+10,120,FBT 250 SM57 A 9 0 1.wav,1,1
+10,121,Frances Bloom Marshall 1960VB NT1-A C 0 0 0.wav,1,1
+10,122,Frances Bloom Marshall 1960VB SM57 A 0 0 0.wav,1,1
+10,123,Gallien Krueger GK 250ML B5 Left A 230 200 320.wav,1,1
+10,124,Gallien Krueger GK 250ML B5 Right A 230 200 320.wav,1,1
+10,125,Gallien Krueger GK 250ML BD300 A 0 3 -16.wav,1,1
+10,126,Gallien Krueger GK 250ML D11L HL A 10 3 12 45.wav,1,1
+10,127,Gallien Krueger GK 250ML D6 B 8 3 1 45.wav,1,1
+10,128,Gallien Krueger GK 250ML Gemini 5 A 0 95 123.wav,1,1
+10,129,Gallien Krueger GK 250ML NT1-A A 0 1 14.wav,1,1
+10,130,Gallien Krueger GK 250ML SE4400a A -5 0 1.wav,1,1
+10,131,Gallien Krueger GK 250ML SM57 A 0 0 3.wav,1,1
+10,132,Gallien Krueger GK 250ML SM57 A 0 -2 3 45.wav,1,1
+10,133,Gallien Krueger GK 250ML SM57 A 7 -3 2.wav,1,1
+10,134,Gallien Krueger GK 250ML SM57 B 0 -3 2.wav,1,1
+10,135,Kustom Shanute Kansas B5 Left A 230 200 320.wav,1,1
+10,136,Kustom Shanute Kansas B5 Right A 230 200 320.wav,1,1
+10,137,Kustom Shanute Kansas BD300 A -10 11 -40.wav,1,1
+10,138,Kustom Shanute Kansas D11L HL A -3 -4 22.wav,1,1
+10,139,Kustom Shanute Kansas D6 A 7 12 -40.wav,1,1
+10,140,Kustom Shanute Kansas Gemini 5 A 0 95 123.wav,1,1
+10,141,Kustom Shanute Kansas NT1-A A 10 10 18.wav,1,1
+10,142,Kustom Shanute Kansas SE4400a A -12 1 5.wav,1,1
+10,143,Kustom Shanute Kansas SM57 A 0 0 1.wav,1,1
+10,144,Kustom Shanute Kansas SM57 A 1 -10 1.wav,1,1
+10,145,Kustom Shanute Kansas SM57 A 11 13 0.wav,1,1
+10,146,Kustom Shanute Kansas SM57 A -2 0 2 45.wav,1,1
+10,147,Line 6 Spider III B5 Left A 230 200 320.wav,1,1
+10,148,Line 6 Spider III B5 Right A 230 200 320.wav,1,1
+10,149,Line 6 Spider III BD300 A -10 2 -8 45.wav,1,1
+10,150,Line 6 Spider III D11L HL A 0 -7 1 45.wav,1,1
+10,151,Line 6 Spider III D6 A 11 3 -9 45.wav,1,1
+10,152,Line 6 Spider III Gemini 5 A 0 95 123.wav,1,1
+10,153,Line 6 Spider III NT1-A A 12 9 7.wav,1,1
+10,154,Line 6 Spider III SE4400a A -1 9 6.wav,1,1
+10,155,Line 6 Spider III SM57 A 0 0 0.wav,1,1
+10,156,Line 6 Spider III SM57 A 14 2 0.wav,1,1
+10,157,Line 6 Spider III SM57 A -2 0 0 45.wav,1,1
+10,158,Line 6 Spider III SM57 A 6 2 0.wav,1,1
+10,159,Marshall 1960VB B5 Left A 230 200 320.wav,1,1
+10,160,Marshall 1960VB B5 Right A 230 200 320.wav,1,1
+10,161,Marshall 1960VB BD300 C 0 0 -36.wav,1,1
+10,162,Marshall 1960VB D11L HL D 5 -5 2 45.wav,1,1
+10,163,Marshall 1960VB D6 D 0 0 -36.wav,1,1
+10,164,Marshall 1960VB Gemini 5 A 0 95 123.wav,1,1
+10,165,Marshall 1960VB NT1-A D 0 0 23.wav,1,1
+10,166,Marshall 1960VB SE4400a C 6 0 6.wav,1,1
+10,167,Marshall 1960VB SM57 A 0 0 0.wav,1,1
+10,168,Marshall 1960VB SM57 A -2 0 0 45.wav,1,1
+10,169,Marshall 1960VB SM57 B 10 0 0.wav,1,1
+10,170,Marshall 1960VB SM57 B 5 0 0.wav,1,1
+10,171,Marshall JVM 205C B5 Left A 230 200 320.wav,1,1
+10,172,Marshall JVM 205C B5 Right A 230 200 320.wav,1,1
+10,173,Marshall JVM 205C BD300 A 0 15 -24.wav,1,1
+10,174,Marshall JVM 205C D11L HL B 0 -6 3 45.wav,1,1
+10,175,Marshall JVM 205C D6 B 0 15 -23.wav,1,1
+10,176,Marshall JVM 205C Gemini 5 A 0 95 123.wav,1,1
+10,177,Marshall JVM 205C NT1-A B -5 -3 5.wav,1,1
+10,178,Marshall JVM 205C SE4400a A 0 5 5.wav,1,1
+10,179,Marshall JVM 205C SM57 A 0 0 1.wav,1,1
+10,180,Marshall JVM 205C SM57 A -5 0 1 45.wav,1,1
+10,181,Marshall JVM 205C SM57 B 13 -1 0.wav,1,1
+10,182,Marshall JVM 205C SM57 B 5 0 0.wav,1,1
+10,183,Marshall MF280B B5 Left A 230 200 320.wav,1,1
+10,184,Marshall MF280B B5 Right A 230 200 320.wav,1,1
+10,185,Marshall MF280B BD300 C 0 0 -36.wav,1,1
+10,186,Marshall MF280B D11L HL D 5 -5 2 45.wav,1,1
+10,187,Marshall MF280B D6 D 0 0 -36.wav,1,1
+10,188,Marshall MF280B Gemini 5 A 0 95 123.wav,1,1
+10,189,Marshall MF280B NT1-A D 0 0 23.wav,1,1
+10,190,Marshall MF280B SE4400a C 6 0 6.wav,1,1
+10,191,Marshall MF280B SM57 A 0 0 0.wav,1,1
+10,192,Marshall MF280B SM57 A -2 0 0 45.wav,1,1
+10,193,Marshall MF280B SM57 B 10 0 0.wav,1,1
+10,194,Marshall MF280B SM57 B 5 0 0.wav,1,1
+10,195,Nemesis NC250 B5 Left A 230 200 320.wav,1,1
+10,196,Nemesis NC250 B5 Right A 230 200 320.wav,1,1
+10,197,Nemesis NC250 BD300 A 7 16 -40 45.wav,1,1
+10,198,Nemesis NC250 D11L HL A 0 -14 3 45.wav,1,1
+10,199,Nemesis NC250 D6 A 30 11 0 45.wav,1,1
+10,200,Nemesis NC250 Gemini 5 A 0 95 123.wav,1,1
+10,201,Nemesis NC250 NT1-A A 5 8 8.wav,1,1
+10,202,Nemesis NC250 SE4400a A -5 8 8.wav,1,1
+10,203,Nemesis NC250 SM57 A 0 0 0.wav,1,1
+10,204,Nemesis NC250 SM57 A 10 0 1.wav,1,1
+10,205,Nemesis NC250 SM57 A 15 0 2.wav,1,1
+10,206,Nemesis NC250 SM57 A -2 0 0 45.wav,1,1
+10,207,Peavey 115BXBW B5 Left A 230 200 320.wav,1,1
+10,208,Peavey 115BXBW B5 Right A 230 200 320.wav,1,1
+10,209,Peavey 115BXBW BD300 A -10 19 -46.wav,1,1
+10,210,Peavey 115BXBW D11L HL A -3 -4 22.wav,1,1
+10,211,Peavey 115BXBW D6 A 13 22 -45.wav,1,1
+10,212,Peavey 115BXBW Gemini 5 A 0 95 123.wav,1,1
+10,213,Peavey 115BXBW NT1-A A 10 10 17.wav,1,1
+10,214,Peavey 115BXBW SE4400a A -12 1 5.wav,1,1
+10,215,Peavey 115BXBW SM57 A 0 0 1.wav,1,1
+10,216,Peavey 115BXBW SM57 A 1 -10 0.wav,1,1
+10,217,Peavey 115BXBW SM57 A 10 -18 0.wav,1,1
+10,218,Peavey 115BXBW SM57 A -3 0 1 45.wav,1,1
+10,219,Rocksta Reactions Bugera V55 Infinium D6 A 1 1 -23.wav,1,1
+10,220,Rocksta Reactions Bugera V55 Infinium NT1-A A 0 -2 6.wav,1,1
+10,221,Rocksta Reactions Bugera V55 Infinium SM57 A 5 1 0 45.wav,1,1
+10,222,Rocksta Reactions Custom Cab D6 D -4 4 -40 45.wav,1,1
+10,223,Rocksta Reactions Custom Cab NT1-A A -2 1 5.wav,1,1
+10,224,Rocksta Reactions Custom Cab SM57 C -1 1 1.wav,1,1
+10,225,Rocksta Reactions Fender Twin Reverb Seiren Pro L A 8 4 45 45.wav,0,0
+10,226,Rocksta Reactions Fender Twin Reverb Seiren Pro R A 8 4 45 45.wav,1,0
+10,227,Rocksta Reactions Fender Twin Reverb SM57 A 2 3 3 45.wav,1,1
+10,228,Rocksta Reactions Koch Beta91A C+D 12 -31 -15.wav,1,1
+10,229,Rocksta Reactions Koch D6 D 5 12 -36.wav,1,1
+10,230,Rocksta Reactions Koch MT184S C -1 1 1.wav,1,1
+10,231,Rocksta Reactions Koch MT84 A -2 0 5.wav,1,1
+10,232,Rocksta Reactions Koch NT1-A A 0 0 5.wav,1,1
+10,233,Rocksta Reactions Koch SM57 C 3 1 2.wav,1,1
+10,234,Rocksta Reactions Marshall 1960VB B5 Left A 230 200 320.wav,1,1
+10,235,Rocksta Reactions Marshall 1960VB B5 Right A 230 200 320.wav,1,1
+10,236,Rocksta Reactions Marshall 1960VB BD300 C 0 0 -36.wav,1,1
+10,237,Rocksta Reactions Marshall 1960VB D11L HL D -8 -5 5 45.wav,1,1
+10,238,Rocksta Reactions Marshall 1960VB D6 D 0 0 -36.wav,1,1
+10,239,Rocksta Reactions Marshall 1960VB Gemini 5 A 0 95 123.wav,1,1
+10,240,Rocksta Reactions Marshall 1960VB NT1-A D 9 5 7.wav,1,1
+10,241,Rocksta Reactions Marshall 1960VB SE4400a C 0 0 3.wav,1,1
+10,242,Rocksta Reactions Marshall 1960VB SM57 A 0 0 0.wav,1,1
+10,243,Rocksta Reactions Marshall 1960VB SM57 A 0 -2 0 45.wav,1,1
+10,244,Rocksta Reactions Marshall 1960VB SM57 B 13 -3 0.wav,1,1
+10,245,Rocksta Reactions Marshall 1960VB SM57 B 4 3 0.wav,1,1
+10,246,Rocksta Reactions Marshall JCM800 Lead Series D6 C 0 0 -37.wav,1,1
+10,247,Rocksta Reactions Marshall JCM800 Lead Series E906 A 0 0 1.wav,1,1
+10,248,Rocksta Reactions Marshall JCM800 Lead Series NT1-A B 0 0 2.wav,1,1
+10,249,Rocksta Reactions Marshall JCM800 Lead Series SM57 C -5 0 1.wav,1,1
+10,250,Rocksta Reactions Marshall MF280B B5 Left A 230 200 320.wav,1,1
+10,251,Rocksta Reactions Marshall MF280B B5 Right A 230 200 320.wav,1,1
+10,252,Rocksta Reactions Marshall MF280B BD300 C 0 0 -36.wav,1,1
+10,253,Rocksta Reactions Marshall MF280B D11L HL D -8 -5 5 45.wav,1,1
+10,254,Rocksta Reactions Marshall MF280B D6 D 0 0 -36.wav,1,1
+10,255,Rocksta Reactions Marshall MF280B Gemini 5 A 0 95 123.wav,1,1
+10,256,Rocksta Reactions Marshall MF280B NT1-A D 9 5 7.wav,1,1
+10,257,Rocksta Reactions Marshall MF280B SE4400a C 0 0 3.wav,1,1
+10,258,Rocksta Reactions Marshall MF280B SM57 A 0 0 0.wav,1,1
+10,259,Rocksta Reactions Marshall MF280B SM57 A 0 -2 0 45.wav,1,1
+10,260,Rocksta Reactions Marshall MF280B SM57 B 13 -3 0.wav,1,1
+10,261,Rocksta Reactions Marshall MF280B SM57 B 4 3 0.wav,1,1
+10,262,Rocksta Reactions Mesa Powerhouse B5 Left A 230 200 320.wav,1,1
+10,263,Rocksta Reactions Mesa Powerhouse B5 Right A 230 200 320.wav,1,1
+10,264,Rocksta Reactions Mesa Powerhouse BD300 G 0 0 49.wav,1,1
+10,265,Rocksta Reactions Mesa Powerhouse D11L HL C 0 -6 3 45.wav,1,1
+10,266,Rocksta Reactions Mesa Powerhouse D6 H 0 0 48 45.wav,1,1
+10,267,Rocksta Reactions Mesa Powerhouse Gemini 5 A 0 95 123.wav,1,1
+10,268,Rocksta Reactions Mesa Powerhouse NT1-A D 0 7 8.wav,1,1
+10,269,Rocksta Reactions Mesa Powerhouse SE4400a E 0 0 5.wav,1,1
+10,270,Rocksta Reactions Mesa Powerhouse SM57 A 0 0 1.wav,1,1
+10,271,Rocksta Reactions Mesa Powerhouse SM57 A 1 -8 1 45.wav,1,1
+10,272,Rocksta Reactions Mesa Powerhouse SM57 B 10 0 0.wav,1,1
+10,273,Rocksta Reactions Mesa Powerhouse SM57 B 4 0 0.wav,1,1
+10,274,Rocksta Reactions Mesa Traditional D6 D 0 -18 -36.wav,1,1
+10,275,Rocksta Reactions Mesa Traditional NT1-A A 0 0 3.wav,1,1
+10,276,Rocksta Reactions Mesa Traditional SM57 C 5 -1 3 45.wav,1,1
+10,277,Rocksta Reactions Warwick BC20 B5 Left A 230 200 320.wav,1,1
+10,278,Rocksta Reactions Warwick BC20 B5 Right A 230 200 320.wav,1,1
+10,279,Rocksta Reactions Warwick BC20 BD300 A -7 -13 1.wav,1,1
+10,280,Rocksta Reactions Warwick BC20 D11L HL A 0 10 0 45.wav,1,1
+10,281,Rocksta Reactions Warwick BC20 D6 A 14 3 0.wav,1,1
+10,282,Rocksta Reactions Warwick BC20 Gemini 5 A 0 95 123.wav,1,1
+10,283,Rocksta Reactions Warwick BC20 NT1-A A -6 7 7.wav,1,1
+10,284,Rocksta Reactions Warwick BC20 SE4400a A -5 0 2.wav,1,1
+10,285,Rocksta Reactions Warwick BC20 SM57 A 0 0 0.wav,1,1
+10,286,Rocksta Reactions Warwick BC20 SM57 A 0 3 0 45.wav,1,1
+10,287,Rocksta Reactions Warwick BC20 SM57 A 3 0 0.wav,1,1
+10,288,Rocksta Reactions Warwick BC20 SM57 A 9 0 0.wav,1,1
+10,289,Torque 112 B5 Left A 230 200 320.wav,1,1
+10,290,Torque 112 B5 Right A 230 200 320.wav,1,1
+10,291,Torque 112 BD300 B -7 2 -28.wav,1,1
+10,292,Torque 112 D11L HL B 0 -5 24.wav,1,1
+10,293,Torque 112 D6 B 3 1 -28.wav,1,1
+10,294,Torque 112 Gemini 5 A 0 95 123.wav,1,1
+10,295,Torque 112 NT1-A B 0 -10 7.wav,1,1
+10,296,Torque 112 SE4400a B -2 8 4.wav,1,1
+10,297,Torque 112 SM57 A -1 0 2 45.wav,1,1
+10,298,Torque 112 SM57 A 1 0 2.wav,1,1
+10,299,Torque 112 SM57 B 11 3 1.wav,1,1
+10,300,Torque 112 SM57 B 4 7 1.wav,1,1
+10,301,Trace Elliot 1248H B5 Left A 230 200 320.wav,1,1
+10,302,Trace Elliot 1248H B5 Right A 230 200 320.wav,1,1
+10,303,Trace Elliot 1248H BD300 C -19 4 -36.wav,1,1
+10,304,Trace Elliot 1248H D11L HL A 1 1 15.wav,1,1
+10,305,Trace Elliot 1248H D6 D 17 5 -36.wav,1,1
+10,306,Trace Elliot 1248H Gemini 5 A 0 95 123.wav,1,1
+10,307,Trace Elliot 1248H NT1-A D 2 -2 15.wav,1,1
+10,308,Trace Elliot 1248H SE4400a C -3 0 1.wav,1,1
+10,309,Trace Elliot 1248H SM57 A 0 0 1.wav,1,1
+10,310,Trace Elliot 1248H SM57 A -2 0 2 45.wav,1,1
+10,311,Trace Elliot 1248H SM57 B 11 2 1.wav,1,1
+10,312,Trace Elliot 1248H SM57 B 2 -2 1.wav,1,1
+10,313,Vox T25 B5 Left A 230 200 320.wav,1,1
+10,314,Vox T25 B5 Right A 230 200 320.wav,1,1
+10,315,Vox T25 BD300 A 8 -5 -29.wav,1,1
+10,316,Vox T25 D11L HL A -5 5 24.wav,1,1
+10,317,Vox T25 D6 A -3 0 -28.wav,1,1
+10,318,Vox T25 Gemini 5 A 0 95 123.wav,1,1
+10,319,Vox T25 NT1-A A -1 13 7.wav,1,1
+10,320,Vox T25 SE4400a A -2 -8 4.wav,1,1
+10,321,Vox T25 SM57 A 0 0 2.wav,1,1
+10,322,Vox T25 SM57 A -3 0 2 45.wav,1,1
+10,323,Vox T25 SM57 A 4 -5 1.wav,1,1
+10,324,Vox T25 SM57 A 9 0 1.wav,1,1
+10,325,Växhuset Session Behringer BG412F Beta 58 B 2 4 1 45.wav,1,1
+10,326,Växhuset Session Behringer BG412F Beta 58 B 2 4 1.wav,1,1
+10,327,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 0 0 1.wav,1,1
+10,328,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 3 3 1 45.wav,1,1
+10,329,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 3 3 1.wav,1,1
+10,330,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 6 6 1.wav,1,1
+10,331,Växhuset Session Marshall MF280B Beta 58 B 0 0 0.wav,1,1
+10,332,Växhuset Session Marshall MF280B Beta 58 B 10 10 0.wav,1,1
+10,333,Växhuset Session Marshall MF280B Beta 58 B 5 5 0 45.wav,1,1
+10,334,Växhuset Session Marshall MF280B Beta 58 B 5 5 0.wav,1,1
+10,335,Växhuset Session Marshall MF280B E906 B 0 0 1.wav,1,1
+10,336,Växhuset Session Marshall MF280B E906 B 10 10 1.wav,1,1
+10,337,Växhuset Session Marshall MF280B E906 B 5 5 1.wav,1,1
+10,338,Växhuset Session Marshall MF280B SM7B B 0 0 0.wav,1,1
+10,339,Växhuset Session Marshall MF280B SM7B B 10 10 0.wav,1,1
+10,340,Växhuset Session Marshall MF280B SM7B B 5 5 0.wav,1,1
+10,341,Växhuset Session Marshall MF280B X1A B 0 0 1.wav,1,1
+10,342,Växhuset Session Marshall MF280B X1A B 10 10 1.wav,1,1
+10,343,Växhuset Session Marshall MF280B X1A B 5 5 1.wav,1,1
+10,344,Växhuset Session Peavey EX412 (Slant) Beta 58 D 0 0 0.wav,1,1
+10,345,Växhuset Session Peavey EX412 (Slant) Beta 58 D 10 10 0.wav,1,1
+10,346,Växhuset Session Peavey EX412 (Slant) Beta 58 D 5 5 0 45.wav,1,1
+10,347,Växhuset Session Peavey EX412 (Slant) Beta 58 D 5 5 0.wav,1,1
+10,348,Växhuset Session Peavey EX412 (Slant) E906 D 0 0 1.wav,1,1
+10,349,Växhuset Session Peavey EX412 (Slant) E906 D 10 10 1.wav,1,1
+10,350,Växhuset Session Peavey EX412 (Slant) E906 D 5 5 1.wav,1,1
+10,351,Växhuset Session Peavey EX412 (Slant) SM7B D 0 0 0.wav,1,1
+10,352,Växhuset Session Peavey EX412 (Slant) SM7B D 10 10 0.wav,1,1
+10,353,Växhuset Session Peavey EX412 (Slant) SM7B D 5 5 0.wav,1,1
+10,354,Växhuset Session Peavey EX412 (Slant) X1A D 0 0 1.wav,1,1
+10,355,Växhuset Session Peavey EX412 (Slant) X1A D 10 10 1.wav,1,1
+10,356,Växhuset Session Peavey EX412 (Slant) X1A D 5 5 1.wav,1,1
+10,357,Yorkville Stage 120B Combo B5 Left A 230 200 320.wav,1,1
+10,358,Yorkville Stage 120B Combo B5 Right A 230 200 320.wav,1,1
+10,359,Yorkville Stage 120B Combo BD300 A -7 2 -31.wav,1,1
+10,360,Yorkville Stage 120B Combo D11L HL A 5 -5 25.wav,1,1
+10,361,Yorkville Stage 120B Combo D6 A 10 3 -31.wav,1,1
+10,362,Yorkville Stage 120B Combo Gemini 5 A 0 95 123.wav,1,1
+10,363,Yorkville Stage 120B Combo NT1-A A 10 -15 11.wav,1,1
+10,364,Yorkville Stage 120B Combo SE4400a A 2 10 2.wav,1,1
+10,365,Yorkville Stage 120B Combo SM57 A 0 2 1.wav,1,1
+10,366,Yorkville Stage 120B Combo SM57 A 10 10 0.wav,1,1
+10,367,Yorkville Stage 120B Combo SM57 A 20 5 0.wav,1,1
+10,368,Yorkville Stage 120B Combo SM57 A -3 2 1 45.wav,1,1
+20,1,Ampeg Classic B5 Left A 230 200 320.wav,1,1
+20,2,Ampeg Classic B5 Right A 230 200 320.wav,1,1
+20,3,Ampeg Classic BD300 B 22 32 -61.wav,1,1
+20,4,Ampeg Classic D11L HL A 1 42 24.wav,1,1
+20,5,Ampeg Classic D6 B 24 30 -61.wav,1,1
+20,6,Ampeg Classic Gemini 5 A 0 95 123.wav,1,1
+20,7,Ampeg Classic NT1-A A 22 5 16.wav,1,1
+20,8,Ampeg Classic SE4400a B 0 20 7.wav,1,1
+20,9,Ampeg Classic SM57 A 0 0 0 45.wav,0,0
+20,10,Ampeg Classic SM57 A 0 0 0.wav,0,0
+20,11,Ampeg Classic SM57 A 0 20 1.wav,1,0
+20,12,Ampeg Classic SM57 A 0 30 1.wav,0,0
+20,13,Ashdown ABM BP150 B5 Left A 230 200 320.wav,1,1
+20,14,Ashdown ABM BP150 B5 Right A 230 200 320.wav,1,1
+20,15,Ashdown ABM BP150 BD300 C -15 14 -35.wav,1,1
+20,16,Ashdown ABM BP150 D11L HL C -4 -1 17.wav,1,1
+20,17,Ashdown ABM BP150 D6 C 15 15 -35.wav,1,1
+20,18,Ashdown ABM BP150 Gemini 5 A 0 95 123.wav,1,1
+20,19,Ashdown ABM BP150 NT1-A C 7 12 16.wav,1,1
+20,20,Ashdown ABM BP150 SE4400a C -10 -4 13.wav,1,1
+20,21,Ashdown ABM BP150 SM57 A 0 0 2.wav,1,1
+20,22,Ashdown ABM BP150 SM57 A -2 0 3 45.wav,1,1
+20,23,Ashdown ABM BP150 SM57 B 1 -1 1.wav,1,1
+20,24,Ashdown ABM BP150 SM57 B 10 3 1.wav,1,1
+20,25,Ashdown MAG 410 T Deep B5 Left A 230 200 320.wav,1,1
+20,26,Ashdown MAG 410 T Deep B5 Right A 230 200 320.wav,1,1
+20,27,Ashdown MAG 410 T Deep BD300 C -5 8 -43.wav,1,1
+20,28,Ashdown MAG 410 T Deep D11L HL A 8 0 15.wav,1,1
+20,29,Ashdown MAG 410 T Deep D6 D 5 8 -43.wav,1,1
+20,30,Ashdown MAG 410 T Deep Gemini 5 A 0 95 123.wav,1,1
+20,31,Ashdown MAG 410 T Deep NT1-A A 3 8 15.wav,1,1
+20,32,Ashdown MAG 410 T Deep SE4400a A -4 -4 2.wav,1,1
+20,33,Ashdown MAG 410 T Deep SM57 A 0 0 1.wav,1,1
+20,34,Ashdown MAG 410 T Deep SM57 A -2 0 1 45.wav,1,1
+20,35,Ashdown MAG 410 T Deep SM57 B 0 -9 0.wav,1,1
+20,36,Ashdown MAG 410 T Deep SM57 B 9 -7 0.wav,1,1
+20,37,Bandit 112 B5 Left A 230 200 320.wav,1,1
+20,38,Bandit 112 B5 Right A 230 200 320.wav,1,1
+20,39,Bandit 112 BD300 A -10 4 -10 45.wav,1,1
+20,40,Bandit 112 D11L HL A 0 -7 1 45.wav,1,1
+20,41,Bandit 112 D6 A 18 3 -14 45.wav,1,1
+20,42,Bandit 112 Gemini 5 A 0 95 123.wav,1,1
+20,43,Bandit 112 NT1-A A 12 9 7.wav,1,1
+20,44,Bandit 112 SE4400a A -1 9 6.wav,1,1
+20,45,Bandit 112 SM57 A 0 0 0.wav,1,1
+20,46,Bandit 112 SM57 A 14 2 0.wav,1,1
+20,47,Bandit 112 SM57 A -2 0 0 45.wav,1,1
+20,48,Bandit 112 SM57 A 6 2 0.wav,1,1
+20,49,Behringer Ultrastack BG412F B5 Left A 230 200 320.wav,1,1
+20,50,Behringer Ultrastack BG412F B5 Right A 230 200 320.wav,1,1
+20,51,Behringer Ultrastack BG412F BD300 C -1 6 -39.wav,1,1
+20,52,Behringer Ultrastack BG412F D11L HL A 2 2 14.wav,1,1
+20,53,Behringer Ultrastack BG412F D6 D 1 7 -38.wav,1,1
+20,54,Behringer Ultrastack BG412F Gemini 5 A 0 95 123.wav,1,1
+20,55,Behringer Ultrastack BG412F NT1-A D 2 0 17.wav,1,1
+20,56,Behringer Ultrastack BG412F SE4400a C 0 -2 1.wav,1,1
+20,57,Behringer Ultrastack BG412F SM57 A 0 0 1.wav,1,1
+20,58,Behringer Ultrastack BG412F SM57 A -2 0 2 45.wav,1,1
+20,59,Behringer Ultrastack BG412F SM57 B 1 -1 1.wav,1,1
+20,60,Behringer Ultrastack BG412F SM57 B 10 3 1.wav,1,1
+20,61,Bugera V55 Infinium B5 Left A 230 200 320.wav,1,1
+20,62,Bugera V55 Infinium B5 Right A 230 200 320.wav,1,1
+20,63,Bugera V55 Infinium BD300 A -14 -1 -10 45.wav,1,1
+20,64,Bugera V55 Infinium D11L HL A 0 -7 1 45.wav,1,1
+20,65,Bugera V55 Infinium D6 A 14 0 -10 45.wav,1,1
+20,66,Bugera V55 Infinium Gemini 5 A 0 95 123.wav,1,1
+20,67,Bugera V55 Infinium NT1-A A 12 9 7.wav,1,1
+20,68,Bugera V55 Infinium SE4400a A -1 9 6.wav,1,1
+20,69,Bugera V55 Infinium SM57 A 0 0 0.wav,1,1
+20,70,Bugera V55 Infinium SM57 A 14 2 0.wav,1,1
+20,71,Bugera V55 Infinium SM57 A -2 0 0 45.wav,0,0
+20,72,Bugera V55 Infinium SM57 A 6 2 0.wav,1,1
+20,73,Crate GFX 212 B5 Left A 230 200 320.wav,1,1
+20,74,Crate GFX 212 B5 Right A 230 200 320.wav,1,1
+20,75,Crate GFX 212 BD300 A -10 3 -3 45.wav,1,1
+20,76,Crate GFX 212 D11L HL B 0 -6 3 45.wav,1,1
+20,77,Crate GFX 212 D6 B 6 -4 -4 45.wav,1,1
+20,78,Crate GFX 212 Gemini 5 A 0 95 123.wav,1,1
+20,79,Crate GFX 212 NT1-A B -1 -1 8.wav,1,1
+20,80,Crate GFX 212 SE4400a A 0 7 3.wav,1,1
+20,81,Crate GFX 212 SM57 A 0 0 2.wav,1,1
+20,82,Crate GFX 212 SM57 A -3 0 1 45.wav,1,1
+20,83,Crate GFX 212 SM57 B 10 -1 1.wav,1,1
+20,84,Crate GFX 212 SM57 B 4 -1 1.wav,1,1
+20,85,Custom 412 B5 Left A 230 200 320.wav,1,1
+20,86,Custom 412 B5 Right A 230 200 320.wav,1,1
+20,87,Custom 412 BD300 C 0 0 -37.wav,1,1
+20,88,Custom 412 D11L HL D 4 -11 6 45.wav,1,1
+20,89,Custom 412 D6 D 0 0 -37.wav,1,1
+20,90,Custom 412 Gemini 5 A 0 95 123.wav,1,1
+20,91,Custom 412 NT1-A D 0 0 25.wav,1,1
+20,92,Custom 412 SE4400a C 0 0 7.wav,1,1
+20,93,Custom 412 SM57 A 0 0 2.wav,1,1
+20,94,Custom 412 SM57 A -5 0 2 45.wav,1,1
+20,95,Custom 412 SM57 B 12 0 0.wav,1,1
+20,96,Custom 412 SM57 B 8 0 0.wav,0,0
+20,97,EBS Gorm ET350 B5 Left A 230 200 320.wav,1,1
+20,98,EBS Gorm ET350 B5 Right A 230 200 320.wav,1,1
+20,99,EBS Gorm ET350 BD300 B 0 0 -34.wav,1,1
+20,100,EBS Gorm ET350 D11L HL A -5 1 25.wav,1,1
+20,101,EBS Gorm ET350 D6 A 0 0 -33.wav,1,1
+20,102,EBS Gorm ET350 Gemini 5 A 0 95 123.wav,1,1
+20,103,EBS Gorm ET350 NT1-A A 8 20 14.wav,1,1
+20,104,EBS Gorm ET350 SE4400a B 0 6 5.wav,1,1
+20,105,EBS Gorm ET350 SM57 A 0 1 7.wav,1,1
+20,106,EBS Gorm ET350 SM57 A 9 1 7.wav,1,1
+20,107,EBS Gorm ET350 SM57 B 1 0 2.wav,1,1
+20,108,EBS Gorm ET350 SM57 B -2 0 2 45.wav,0,0
+20,109,FBT 250 B5 Left A 230 200 320.wav,1,1
+20,110,FBT 250 B5 Right A 230 200 320.wav,1,1
+20,111,FBT 250 BD300 A 4 0 -32.wav,1,1
+20,112,FBT 250 D11L HL A -5 5 24.wav,1,1
+20,113,FBT 250 D6 A -5 0 -32.wav,1,1
+20,114,FBT 250 Gemini 5 A 0 95 123.wav,1,1
+20,115,FBT 250 NT1-A A -1 13 7.wav,1,1
+20,116,FBT 250 SE4400a A -2 -8 4.wav,1,1
+20,117,FBT 250 SM57 A 0 0 2.wav,1,1
+20,118,FBT 250 SM57 A -3 0 2 45.wav,1,1
+20,119,FBT 250 SM57 A 4 -5 1.wav,1,1
+20,120,FBT 250 SM57 A 9 0 1.wav,1,1
+20,121,Frances Bloom Marshall 1960VB NT1-A C 0 0 0.wav,1,1
+20,122,Frances Bloom Marshall 1960VB SM57 A 0 0 0.wav,1,1
+20,123,Gallien Krueger GK 250ML B5 Left A 230 200 320.wav,1,1
+20,124,Gallien Krueger GK 250ML B5 Right A 230 200 320.wav,1,1
+20,125,Gallien Krueger GK 250ML BD300 A 0 3 -16.wav,1,1
+20,126,Gallien Krueger GK 250ML D11L HL A 10 3 12 45.wav,1,1
+20,127,Gallien Krueger GK 250ML D6 B 8 3 1 45.wav,1,1
+20,128,Gallien Krueger GK 250ML Gemini 5 A 0 95 123.wav,1,1
+20,129,Gallien Krueger GK 250ML NT1-A A 0 1 14.wav,1,1
+20,130,Gallien Krueger GK 250ML SE4400a A -5 0 1.wav,1,1
+20,131,Gallien Krueger GK 250ML SM57 A 0 0 3.wav,1,1
+20,132,Gallien Krueger GK 250ML SM57 A 0 -2 3 45.wav,1,1
+20,133,Gallien Krueger GK 250ML SM57 A 7 -3 2.wav,1,1
+20,134,Gallien Krueger GK 250ML SM57 B 0 -3 2.wav,1,1
+20,135,Kustom Shanute Kansas B5 Left A 230 200 320.wav,1,1
+20,136,Kustom Shanute Kansas B5 Right A 230 200 320.wav,1,1
+20,137,Kustom Shanute Kansas BD300 A -10 11 -40.wav,1,1
+20,138,Kustom Shanute Kansas D11L HL A -3 -4 22.wav,1,1
+20,139,Kustom Shanute Kansas D6 A 7 12 -40.wav,1,1
+20,140,Kustom Shanute Kansas Gemini 5 A 0 95 123.wav,1,1
+20,141,Kustom Shanute Kansas NT1-A A 10 10 18.wav,1,1
+20,142,Kustom Shanute Kansas SE4400a A -12 1 5.wav,1,1
+20,143,Kustom Shanute Kansas SM57 A 0 0 1.wav,0,0
+20,144,Kustom Shanute Kansas SM57 A 1 -10 1.wav,1,1
+20,145,Kustom Shanute Kansas SM57 A 11 13 0.wav,1,1
+20,146,Kustom Shanute Kansas SM57 A -2 0 2 45.wav,1,0
+20,147,Line 6 Spider III B5 Left A 230 200 320.wav,1,1
+20,148,Line 6 Spider III B5 Right A 230 200 320.wav,1,1
+20,149,Line 6 Spider III BD300 A -10 2 -8 45.wav,1,1
+20,150,Line 6 Spider III D11L HL A 0 -7 1 45.wav,1,1
+20,151,Line 6 Spider III D6 A 11 3 -9 45.wav,1,1
+20,152,Line 6 Spider III Gemini 5 A 0 95 123.wav,1,1
+20,153,Line 6 Spider III NT1-A A 12 9 7.wav,1,1
+20,154,Line 6 Spider III SE4400a A -1 9 6.wav,1,1
+20,155,Line 6 Spider III SM57 A 0 0 0.wav,1,1
+20,156,Line 6 Spider III SM57 A 14 2 0.wav,1,1
+20,157,Line 6 Spider III SM57 A -2 0 0 45.wav,1,1
+20,158,Line 6 Spider III SM57 A 6 2 0.wav,1,1
+20,159,Marshall 1960VB B5 Left A 230 200 320.wav,1,1
+20,160,Marshall 1960VB B5 Right A 230 200 320.wav,1,1
+20,161,Marshall 1960VB BD300 C 0 0 -36.wav,1,1
+20,162,Marshall 1960VB D11L HL D 5 -5 2 45.wav,1,1
+20,163,Marshall 1960VB D6 D 0 0 -36.wav,1,1
+20,164,Marshall 1960VB Gemini 5 A 0 95 123.wav,1,1
+20,165,Marshall 1960VB NT1-A D 0 0 23.wav,1,1
+20,166,Marshall 1960VB SE4400a C 6 0 6.wav,1,1
+20,167,Marshall 1960VB SM57 A 0 0 0.wav,0,0
+20,168,Marshall 1960VB SM57 A -2 0 0 45.wav,1,1
+20,169,Marshall 1960VB SM57 B 10 0 0.wav,1,1
+20,170,Marshall 1960VB SM57 B 5 0 0.wav,1,1
+20,171,Marshall JVM 205C B5 Left A 230 200 320.wav,1,1
+20,172,Marshall JVM 205C B5 Right A 230 200 320.wav,1,1
+20,173,Marshall JVM 205C BD300 A 0 15 -24.wav,1,1
+20,174,Marshall JVM 205C D11L HL B 0 -6 3 45.wav,1,1
+20,175,Marshall JVM 205C D6 B 0 15 -23.wav,1,1
+20,176,Marshall JVM 205C Gemini 5 A 0 95 123.wav,1,1
+20,177,Marshall JVM 205C NT1-A B -5 -3 5.wav,1,1
+20,178,Marshall JVM 205C SE4400a A 0 5 5.wav,1,1
+20,179,Marshall JVM 205C SM57 A 0 0 1.wav,1,1
+20,180,Marshall JVM 205C SM57 A -5 0 1 45.wav,1,1
+20,181,Marshall JVM 205C SM57 B 13 -1 0.wav,1,1
+20,182,Marshall JVM 205C SM57 B 5 0 0.wav,1,1
+20,183,Marshall MF280B B5 Left A 230 200 320.wav,1,1
+20,184,Marshall MF280B B5 Right A 230 200 320.wav,1,1
+20,185,Marshall MF280B BD300 C 0 0 -36.wav,1,1
+20,186,Marshall MF280B D11L HL D 5 -5 2 45.wav,1,1
+20,187,Marshall MF280B D6 D 0 0 -36.wav,1,1
+20,188,Marshall MF280B Gemini 5 A 0 95 123.wav,1,1
+20,189,Marshall MF280B NT1-A D 0 0 23.wav,1,1
+20,190,Marshall MF280B SE4400a C 6 0 6.wav,1,1
+20,191,Marshall MF280B SM57 A 0 0 0.wav,0,0
+20,192,Marshall MF280B SM57 A -2 0 0 45.wav,1,1
+20,193,Marshall MF280B SM57 B 10 0 0.wav,1,1
+20,194,Marshall MF280B SM57 B 5 0 0.wav,1,1
+20,195,Nemesis NC250 B5 Left A 230 200 320.wav,1,1
+20,196,Nemesis NC250 B5 Right A 230 200 320.wav,1,1
+20,197,Nemesis NC250 BD300 A 7 16 -40 45.wav,1,1
+20,198,Nemesis NC250 D11L HL A 0 -14 3 45.wav,1,1
+20,199,Nemesis NC250 D6 A 30 11 0 45.wav,1,1
+20,200,Nemesis NC250 Gemini 5 A 0 95 123.wav,1,1
+20,201,Nemesis NC250 NT1-A A 5 8 8.wav,1,1
+20,202,Nemesis NC250 SE4400a A -5 8 8.wav,1,1
+20,203,Nemesis NC250 SM57 A 0 0 0.wav,1,1
+20,204,Nemesis NC250 SM57 A 10 0 1.wav,0,0
+20,205,Nemesis NC250 SM57 A 15 0 2.wav,1,1
+20,206,Nemesis NC250 SM57 A -2 0 0 45.wav,1,1
+20,207,Peavey 115BXBW B5 Left A 230 200 320.wav,1,1
+20,208,Peavey 115BXBW B5 Right A 230 200 320.wav,1,1
+20,209,Peavey 115BXBW BD300 A -10 19 -46.wav,1,1
+20,210,Peavey 115BXBW D11L HL A -3 -4 22.wav,1,1
+20,211,Peavey 115BXBW D6 A 13 22 -45.wav,1,1
+20,212,Peavey 115BXBW Gemini 5 A 0 95 123.wav,1,1
+20,213,Peavey 115BXBW NT1-A A 10 10 17.wav,1,1
+20,214,Peavey 115BXBW SE4400a A -12 1 5.wav,1,1
+20,215,Peavey 115BXBW SM57 A 0 0 1.wav,1,1
+20,216,Peavey 115BXBW SM57 A 1 -10 0.wav,0,0
+20,217,Peavey 115BXBW SM57 A 10 -18 0.wav,1,1
+20,218,Peavey 115BXBW SM57 A -3 0 1 45.wav,0,0
+20,219,Rocksta Reactions Bugera V55 Infinium D6 A 1 1 -23.wav,1,1
+20,220,Rocksta Reactions Bugera V55 Infinium NT1-A A 0 -2 6.wav,1,1
+20,221,Rocksta Reactions Bugera V55 Infinium SM57 A 5 1 0 45.wav,1,1
+20,222,Rocksta Reactions Custom Cab D6 D -4 4 -40 45.wav,1,1
+20,223,Rocksta Reactions Custom Cab NT1-A A -2 1 5.wav,1,1
+20,224,Rocksta Reactions Custom Cab SM57 C -1 1 1.wav,1,1
+20,225,Rocksta Reactions Fender Twin Reverb Seiren Pro L A 8 4 45 45.wav,0,0
+20,226,Rocksta Reactions Fender Twin Reverb Seiren Pro R A 8 4 45 45.wav,1,0
+20,227,Rocksta Reactions Fender Twin Reverb SM57 A 2 3 3 45.wav,1,1
+20,228,Rocksta Reactions Koch Beta91A C+D 12 -31 -15.wav,1,1
+20,229,Rocksta Reactions Koch D6 D 5 12 -36.wav,1,1
+20,230,Rocksta Reactions Koch MT184S C -1 1 1.wav,1,1
+20,231,Rocksta Reactions Koch MT84 A -2 0 5.wav,1,1
+20,232,Rocksta Reactions Koch NT1-A A 0 0 5.wav,0,0
+20,233,Rocksta Reactions Koch SM57 C 3 1 2.wav,1,1
+20,234,Rocksta Reactions Marshall 1960VB B5 Left A 230 200 320.wav,1,1
+20,235,Rocksta Reactions Marshall 1960VB B5 Right A 230 200 320.wav,1,1
+20,236,Rocksta Reactions Marshall 1960VB BD300 C 0 0 -36.wav,1,1
+20,237,Rocksta Reactions Marshall 1960VB D11L HL D -8 -5 5 45.wav,1,1
+20,238,Rocksta Reactions Marshall 1960VB D6 D 0 0 -36.wav,1,1
+20,239,Rocksta Reactions Marshall 1960VB Gemini 5 A 0 95 123.wav,1,1
+20,240,Rocksta Reactions Marshall 1960VB NT1-A D 9 5 7.wav,1,1
+20,241,Rocksta Reactions Marshall 1960VB SE4400a C 0 0 3.wav,1,1
+20,242,Rocksta Reactions Marshall 1960VB SM57 A 0 0 0.wav,1,1
+20,243,Rocksta Reactions Marshall 1960VB SM57 A 0 -2 0 45.wav,1,0
+20,244,Rocksta Reactions Marshall 1960VB SM57 B 13 -3 0.wav,1,1
+20,245,Rocksta Reactions Marshall 1960VB SM57 B 4 3 0.wav,1,1
+20,246,Rocksta Reactions Marshall JCM800 Lead Series D6 C 0 0 -37.wav,1,1
+20,247,Rocksta Reactions Marshall JCM800 Lead Series E906 A 0 0 1.wav,1,1
+20,248,Rocksta Reactions Marshall JCM800 Lead Series NT1-A B 0 0 2.wav,1,1
+20,249,Rocksta Reactions Marshall JCM800 Lead Series SM57 C -5 0 1.wav,1,1
+20,250,Rocksta Reactions Marshall MF280B B5 Left A 230 200 320.wav,1,1
+20,251,Rocksta Reactions Marshall MF280B B5 Right A 230 200 320.wav,1,1
+20,252,Rocksta Reactions Marshall MF280B BD300 C 0 0 -36.wav,1,1
+20,253,Rocksta Reactions Marshall MF280B D11L HL D -8 -5 5 45.wav,1,1
+20,254,Rocksta Reactions Marshall MF280B D6 D 0 0 -36.wav,1,1
+20,255,Rocksta Reactions Marshall MF280B Gemini 5 A 0 95 123.wav,1,1
+20,256,Rocksta Reactions Marshall MF280B NT1-A D 9 5 7.wav,1,1
+20,257,Rocksta Reactions Marshall MF280B SE4400a C 0 0 3.wav,1,1
+20,258,Rocksta Reactions Marshall MF280B SM57 A 0 0 0.wav,1,1
+20,259,Rocksta Reactions Marshall MF280B SM57 A 0 -2 0 45.wav,0,0
+20,260,Rocksta Reactions Marshall MF280B SM57 B 13 -3 0.wav,1,1
+20,261,Rocksta Reactions Marshall MF280B SM57 B 4 3 0.wav,1,1
+20,262,Rocksta Reactions Mesa Powerhouse B5 Left A 230 200 320.wav,1,1
+20,263,Rocksta Reactions Mesa Powerhouse B5 Right A 230 200 320.wav,1,1
+20,264,Rocksta Reactions Mesa Powerhouse BD300 G 0 0 49.wav,1,1
+20,265,Rocksta Reactions Mesa Powerhouse D11L HL C 0 -6 3 45.wav,1,1
+20,266,Rocksta Reactions Mesa Powerhouse D6 H 0 0 48 45.wav,1,1
+20,267,Rocksta Reactions Mesa Powerhouse Gemini 5 A 0 95 123.wav,1,1
+20,268,Rocksta Reactions Mesa Powerhouse NT1-A D 0 7 8.wav,1,1
+20,269,Rocksta Reactions Mesa Powerhouse SE4400a E 0 0 5.wav,1,1
+20,270,Rocksta Reactions Mesa Powerhouse SM57 A 0 0 1.wav,1,1
+20,271,Rocksta Reactions Mesa Powerhouse SM57 A 1 -8 1 45.wav,0,0
+20,272,Rocksta Reactions Mesa Powerhouse SM57 B 10 0 0.wav,1,1
+20,273,Rocksta Reactions Mesa Powerhouse SM57 B 4 0 0.wav,1,0
+20,274,Rocksta Reactions Mesa Traditional D6 D 0 -18 -36.wav,1,1
+20,275,Rocksta Reactions Mesa Traditional NT1-A A 0 0 3.wav,1,1
+20,276,Rocksta Reactions Mesa Traditional SM57 C 5 -1 3 45.wav,1,1
+20,277,Rocksta Reactions Warwick BC20 B5 Left A 230 200 320.wav,1,1
+20,278,Rocksta Reactions Warwick BC20 B5 Right A 230 200 320.wav,1,1
+20,279,Rocksta Reactions Warwick BC20 BD300 A -7 -13 1.wav,1,1
+20,280,Rocksta Reactions Warwick BC20 D11L HL A 0 10 0 45.wav,1,1
+20,281,Rocksta Reactions Warwick BC20 D6 A 14 3 0.wav,1,1
+20,282,Rocksta Reactions Warwick BC20 Gemini 5 A 0 95 123.wav,1,1
+20,283,Rocksta Reactions Warwick BC20 NT1-A A -6 7 7.wav,1,1
+20,284,Rocksta Reactions Warwick BC20 SE4400a A -5 0 2.wav,1,1
+20,285,Rocksta Reactions Warwick BC20 SM57 A 0 0 0.wav,1,1
+20,286,Rocksta Reactions Warwick BC20 SM57 A 0 3 0 45.wav,1,1
+20,287,Rocksta Reactions Warwick BC20 SM57 A 3 0 0.wav,1,1
+20,288,Rocksta Reactions Warwick BC20 SM57 A 9 0 0.wav,1,1
+20,289,Torque 112 B5 Left A 230 200 320.wav,1,1
+20,290,Torque 112 B5 Right A 230 200 320.wav,1,1
+20,291,Torque 112 BD300 B -7 2 -28.wav,1,1
+20,292,Torque 112 D11L HL B 0 -5 24.wav,1,1
+20,293,Torque 112 D6 B 3 1 -28.wav,1,1
+20,294,Torque 112 Gemini 5 A 0 95 123.wav,1,1
+20,295,Torque 112 NT1-A B 0 -10 7.wav,1,1
+20,296,Torque 112 SE4400a B -2 8 4.wav,1,1
+20,297,Torque 112 SM57 A -1 0 2 45.wav,1,1
+20,298,Torque 112 SM57 A 1 0 2.wav,0,0
+20,299,Torque 112 SM57 B 11 3 1.wav,1,1
+20,300,Torque 112 SM57 B 4 7 1.wav,1,1
+20,301,Trace Elliot 1248H B5 Left A 230 200 320.wav,1,1
+20,302,Trace Elliot 1248H B5 Right A 230 200 320.wav,1,1
+20,303,Trace Elliot 1248H BD300 C -19 4 -36.wav,1,1
+20,304,Trace Elliot 1248H D11L HL A 1 1 15.wav,1,1
+20,305,Trace Elliot 1248H D6 D 17 5 -36.wav,1,1
+20,306,Trace Elliot 1248H Gemini 5 A 0 95 123.wav,1,1
+20,307,Trace Elliot 1248H NT1-A D 2 -2 15.wav,1,1
+20,308,Trace Elliot 1248H SE4400a C -3 0 1.wav,1,1
+20,309,Trace Elliot 1248H SM57 A 0 0 1.wav,1,1
+20,310,Trace Elliot 1248H SM57 A -2 0 2 45.wav,1,1
+20,311,Trace Elliot 1248H SM57 B 11 2 1.wav,1,1
+20,312,Trace Elliot 1248H SM57 B 2 -2 1.wav,1,1
+20,313,Vox T25 B5 Left A 230 200 320.wav,1,1
+20,314,Vox T25 B5 Right A 230 200 320.wav,1,1
+20,315,Vox T25 BD300 A 8 -5 -29.wav,1,1
+20,316,Vox T25 D11L HL A -5 5 24.wav,1,1
+20,317,Vox T25 D6 A -3 0 -28.wav,1,1
+20,318,Vox T25 Gemini 5 A 0 95 123.wav,1,1
+20,319,Vox T25 NT1-A A -1 13 7.wav,1,1
+20,320,Vox T25 SE4400a A -2 -8 4.wav,1,1
+20,321,Vox T25 SM57 A 0 0 2.wav,1,1
+20,322,Vox T25 SM57 A -3 0 2 45.wav,1,1
+20,323,Vox T25 SM57 A 4 -5 1.wav,1,1
+20,324,Vox T25 SM57 A 9 0 1.wav,1,1
+20,325,Växhuset Session Behringer BG412F Beta 58 B 2 4 1 45.wav,1,1
+20,326,Växhuset Session Behringer BG412F Beta 58 B 2 4 1.wav,1,1
+20,327,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 0 0 1.wav,1,1
+20,328,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 3 3 1 45.wav,1,1
+20,329,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 3 3 1.wav,1,1
+20,330,Växhuset Session Gallien Krueger GK 250ML Beta 58 B 6 6 1.wav,1,1
+20,331,Växhuset Session Marshall MF280B Beta 58 B 0 0 0.wav,1,1
+20,332,Växhuset Session Marshall MF280B Beta 58 B 10 10 0.wav,1,1
+20,333,Växhuset Session Marshall MF280B Beta 58 B 5 5 0 45.wav,1,1
+20,334,Växhuset Session Marshall MF280B Beta 58 B 5 5 0.wav,1,1
+20,335,Växhuset Session Marshall MF280B E906 B 0 0 1.wav,1,1
+20,336,Växhuset Session Marshall MF280B E906 B 10 10 1.wav,1,1
+20,337,Växhuset Session Marshall MF280B E906 B 5 5 1.wav,0,0
+20,338,Växhuset Session Marshall MF280B SM7B B 0 0 0.wav,1,1
+20,339,Växhuset Session Marshall MF280B SM7B B 10 10 0.wav,1,1
+20,340,Växhuset Session Marshall MF280B SM7B B 5 5 0.wav,1,1
+20,341,Växhuset Session Marshall MF280B X1A B 0 0 1.wav,1,1
+20,342,Växhuset Session Marshall MF280B X1A B 10 10 1.wav,1,1
+20,343,Växhuset Session Marshall MF280B X1A B 5 5 1.wav,1,1
+20,344,Växhuset Session Peavey EX412 (Slant) Beta 58 D 0 0 0.wav,1,1
+20,345,Växhuset Session Peavey EX412 (Slant) Beta 58 D 10 10 0.wav,1,1
+20,346,Växhuset Session Peavey EX412 (Slant) Beta 58 D 5 5 0 45.wav,0,0
+20,347,Växhuset Session Peavey EX412 (Slant) Beta 58 D 5 5 0.wav,1,0
+20,348,Växhuset Session Peavey EX412 (Slant) E906 D 0 0 1.wav,0,0
+20,349,Växhuset Session Peavey EX412 (Slant) E906 D 10 10 1.wav,1,1
+20,350,Växhuset Session Peavey EX412 (Slant) E906 D 5 5 1.wav,1,1
+20,351,Växhuset Session Peavey EX412 (Slant) SM7B D 0 0 0.wav,1,1
+20,352,Växhuset Session Peavey EX412 (Slant) SM7B D 10 10 0.wav,1,1
+20,353,Växhuset Session Peavey EX412 (Slant) SM7B D 5 5 0.wav,1,1
+20,354,Växhuset Session Peavey EX412 (Slant) X1A D 0 0 1.wav,1,1
+20,355,Växhuset Session Peavey EX412 (Slant) X1A D 10 10 1.wav,1,1
+20,356,Växhuset Session Peavey EX412 (Slant) X1A D 5 5 1.wav,1,1
+20,357,Yorkville Stage 120B Combo B5 Left A 230 200 320.wav,1,1
+20,358,Yorkville Stage 120B Combo B5 Right A 230 200 320.wav,1,1
+20,359,Yorkville Stage 120B Combo BD300 A -7 2 -31.wav,1,1
+20,360,Yorkville Stage 120B Combo D11L HL A 5 -5 25.wav,1,1
+20,361,Yorkville Stage 120B Combo D6 A 10 3 -31.wav,1,1
+20,362,Yorkville Stage 120B Combo Gemini 5 A 0 95 123.wav,1,1
+20,363,Yorkville Stage 120B Combo NT1-A A 10 -15 11.wav,1,1
+20,364,Yorkville Stage 120B Combo SE4400a A 2 10 2.wav,1,1
+20,365,Yorkville Stage 120B Combo SM57 A 0 2 1.wav,1,1
+20,366,Yorkville Stage 120B Combo SM57 A 10 10 0.wav,1,1
+20,367,Yorkville Stage 120B Combo SM57 A 20 5 0.wav,1,1
+20,368,Yorkville Stage 120B Combo SM57 A -3 2 1 45.wav,1,1

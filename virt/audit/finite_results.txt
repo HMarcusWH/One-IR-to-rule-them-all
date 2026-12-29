@@ -1,0 +1,4 @@
+10 percent, individual targets only. Minimum 366
+20 percent, individual targets only. Minimum 348
+Source 348 alone 19.33995473725536 percent
+85% source 348, 15% source 265 20.60079476708816 percent

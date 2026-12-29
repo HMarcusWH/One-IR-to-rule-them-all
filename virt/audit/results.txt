@@ -1,0 +1,18 @@
+Wave 10 percent. Forced 364 disjoint pairs 2 minimum 366
+Wave 20 percent. Forced 349 disjoint pairs 5 minimum 354
+Single best minimax anchor 77 18.82911219370685 dB
+Best minimax segment [194, 222] 10.767473479419396 dB
+Tone 0.5 dB RMS, lower 314 upper 314 max. 0.4990057
+Tone 0.75 dB RMS, lower 265 upper 265 max. 0.7403522
+Tone 1.0 dB RMS, lower 230 upper 230 max. 0.9907732
+Tone 1.25 dB RMS, lower 181 upper 181 max. 1.2487916
+Tone 1.5 dB RMS, lower 139 upper 139 max. 1.4995124
+Tone 1.75 dB RMS, lower 102 upper 102 max. 1.7477773
+Tone 2.0 dB RMS, lower 80 upper 80 max. 1.9950668
+Tone 2.5 dB RMS, lower 50 upper 50 max. 2.481845
+Tone 3.0 dB RMS, lower 35 upper 35 max. 2.9993744
+Tone 3.5 dB RMS, lower 25 upper 25 max. 3.4964974
+Tone 4.0 dB RMS, lower 18 upper 18 max. 3.9935232
+Tone 5.0 dB RMS, lower 11 upper 11 max. 4.9829708
+RE2 accepted 2858 LPs and 2 positive definite matrices. Corrupted witnesses rejected.
+RE2 accepted 50 least-squares fits. Incorrect alternatives rejected.

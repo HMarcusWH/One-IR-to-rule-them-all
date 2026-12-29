@@ -1,0 +1,3 @@
+92 exports, profile selectors, SVG graph, button logic checked using mocked DOM
+52 exports at 25 bands, maximum synthesis error 0.0009823965557744
+40 exports at 100 bands, maximum synthesis error 0.000936584931221914
