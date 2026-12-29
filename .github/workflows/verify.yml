@@ -105,3 +105,4 @@ jobs:
       - working-directory: work/re2
         run: cargo build --locked --release --manifest-path companions/mcp/native/Cargo.toml
       - run: python -m capture.audit --re2 work/re2
+      - run: python -m capture.frontier --re2 work/re2

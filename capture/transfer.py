@@ -19,7 +19,16 @@ def predict(X, ids, y, reference, alpha):
     return curves, delta
 
 
-class Transfer(Planner):
+class Fixed(Planner):
+    def decide(self, observed):
+        # Reuse input validation, seed ordering and the full-grid result.
+        step = super().decide(observed)
+        if step.profiles is not None and step.risk:
+            return Decision("provisional_stop", None, step.risk, step.profiles)
+        return step
+
+
+class Transfer(Fixed):
     policy = "ten"
     note = ("Retrospective fixed layout. Risk is correction size only. "
             "No error guarantee or tolerance-based stop.")
@@ -38,10 +47,3 @@ class Transfer(Planner):
     def estimate(self, ids, y):
         curves, delta = predict(self.X, ids, y, self.reference, self.alpha)
         return curves, {j: float(self.alpha*rms(row)) for j, row in enumerate(delta) if j not in ids}
-
-    def decide(self, observed):
-        # Reuse input validation, seed ordering and the full-grid result.
-        step = super().decide(observed)
-        if step.profiles is not None and step.risk:
-            return Decision("provisional_stop", None, step.risk, step.profiles)
-        return step

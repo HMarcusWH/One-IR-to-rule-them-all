@@ -148,6 +148,8 @@ def finish(planner, measured, decision, out, evaluation=None, rows=None, study=N
         result.update(policy=planner.policy, note=planner.note)
         if hasattr(planner, "alpha"):
             result["alpha"] = planner.alpha
+    if hasattr(planner, "queries"):
+        result["queries"] = planner.queries
     if study is not None:
         result["study"] = study
     if j is not None and rows is not None:
@@ -160,12 +162,22 @@ def finish(planner, measured, decision, out, evaluation=None, rows=None, study=N
 
 
 def make_planner(args, slots, tolerance, reference):
-    if getattr(args, "policy", "classic") == "ten":
+    policy = getattr(args, "policy", "classic")
+    if getattr(args, "re2", None) and policy != "ambiguity":
+        raise ValueError("--re2 for session planning needs --policy ambiguity")
+    if policy == "ten":
         from .transfer import Transfer
         return Transfer(slots, args.bands, tolerance, reference,
                         .25 if args.alpha is None else args.alpha)
     if getattr(args, "alpha", None) is not None:
         raise ValueError("--alpha needs --policy ten")
+    if policy == "split":
+        from .scales import Split
+        return Split(slots, args.bands, tolerance, reference)
+    if policy == "ambiguity":
+        from .ambiguity import Ambiguity
+        from .engine import Engine
+        return Ambiguity(slots, args.bands, tolerance, reference, Engine(args.re2) if args.re2 else None)
     return Planner(slots, args.bands, tolerance, reference)
 
 
