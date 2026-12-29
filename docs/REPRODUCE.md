@@ -14,7 +14,11 @@ python -m pip install -r capture/requirements.txt
 python tools/reproduce.py
 ```
 
-The first command works without third-party dependencies and checks the exact ZIP, 368 ordered WAVs, both inventories and the 24 grid paths. The last command runs all six stages below. It uses the bundled JavaScript verifier, sets numerical thread counts to one and stops if a check fails. Allow several minutes for the exhaustive pilot. Temporary output is removed automatically. The archive checks restore the derived WAVs under `pilot/IRs/` and `virt/examples/`, both ignored by Git. Existing differing WAVs stop restoration.
+The first command needs only Python. It checks the ZIP, 368 WAVs in study order, both inventories and the 24 grid paths. The last command runs all six stages below with the bundled JavaScript verifier. Allow several minutes for the exhaustive pilot.
+
+A successful default run prints `Completed Soundwoofer stages: checks, capture, live, roadmap, witnesses, pilot`. Messages about omitted native RE2, Lean and real browser checks are expected with the default command.
+
+The runner stops at the first failure and removes temporary output. It restores the derived WAVs under `pilot/IRs/` and `virt/examples/`, both ignored by Git. If an existing WAV differs, the unpacker stops so you can inspect the local file.
 
 | Stage | What the runner does |
 | --- | --- |
@@ -25,14 +29,28 @@ The first command works without third-party dependencies and checks the exact ZI
 | `witnesses` | Rebuild and check the palette and waveform certificates from [saved search candidates](../research/README.md). Solver-dependent byte differences are reported separately. |
 | `pilot` | Recompute the Gram matrix, proposals, all 24,715,248 pair optima, exclusion proofs, tables and 736 stereo WAVs in an empty work directory. Check all 749 generated files against the pinned pilot manifest. |
 
-Use `--only` to select one or more stages. Only the pilot uses `--workers`. Use `--pack PATH` on the runner to check an identical copy elsewhere. An explicit missing or changed ZIP fails. To work with different recordings, use [import and simulation](PLANNER.md#bring-another-ir-library).
+Use `--only` to select one or more stages. Each invocation verifies the archive first. Only the pilot uses `--workers`, which defaults to three.
 
 ```sh
 python tools/reproduce.py --only capture live
 python tools/reproduce.py --only pilot --workers 4
 ```
 
-Add `--re2 DIR` for [native RE2](EXPERIMENTS.md#native-re2-replay), `--lean EXE` for the eight formal handoffs and `--browser` for the [real browser checks](#check-the-witnesses-and-browser-tools). After setting up all three dependencies, run
+### Which ZIP does each command read?
+
+| Command | With no pack argument | To select another copy of the exact ZIP |
+| --- | --- | --- |
+| `python tools/reproduce.py` | Bundled ZIP | `--pack PATH` |
+| `python tools/check_live.py` | Bundled ZIP | Positional `PATH` |
+| `python tools/check.py` | Saved results. Add `--pack` for the bundled ZIP. | `--pack PATH` |
+| `python -m capture.validation` | Bundled ZIP | `--pack PATH` |
+| Other [capture modules](#which-replay-should-i-run) that accept `--pack` | Saved profiles. Add `--pack` for the bundled ZIP. | `--pack PATH` |
+
+The main runner requires a path after `--pack`. An explicit missing or changed ZIP fails. Keep the bundled copy in place for the documentation and checkout tests. For other recordings, use [import and simulation](PLANNER.md#bring-another-ir-library).
+
+### Optional checks
+
+Add `--re2 DIR` for [native RE2](EXPERIMENTS.md#native-re2-replay) and `--lean EXE` alongside it for the eight formal handoffs. If you select stages with `--only`, include `capture` for either option. The `--browser` flag adds the [real browser checks](#check-the-witnesses-and-browser-tools) after the selected stages. After setting up all three dependencies, run
 
 ```sh
 python tools/reproduce.py --re2 work/re2 --lean /path/to/lean --browser
@@ -56,7 +74,7 @@ Use the [capture requirements](../capture/requirements.txt) for the module comma
 | `python -m capture.formal --re2 DIR --lean EXE` | Eight first-band systems and finite proof obligations | Native RE2 and Lean 4.37.1 |
 | `python -m capture.study` | Runs the first six rows together | Node. `--pack` adds validation. `--re2 DIR` enables the native checks. `--lean EXE` with RE2 adds formal checks. |
 
-In these module commands, `--pack` alone selects the [bundled measurements](HANDOVER.md#inputs-and-rights). Use `--pack PATH` for a byte-identical copy. Omitting the flag keeps the lighter profile replay where available. Replace `DIR` with a [built checkout at the supported pin](EXPERIMENTS.md#native-re2-replay) and `EXE` with the Lean executable. Check the [combined invocation](EXPERIMENTS.md#integrated-replay) before comparing results. `capture.validation` reproduces a study. The CLI command [capture validate](CLI.md#choose-a-command) scores your own sealed trial.
+See [ZIP selection](#which-zip-does-each-command-read) for the module defaults. Replace `DIR` with a [built checkout at the supported pin](EXPERIMENTS.md#native-re2-replay) and `EXE` with the Lean executable. Check the [combined invocation](EXPERIMENTS.md#integrated-replay) before comparing results. `capture.validation` reproduces a study. The CLI command [capture validate](CLI.md#choose-a-command) scores your own sealed trial.
 
 For new output use `--out` instead of comparing. `capture.control` takes a new CSV filename. `capture.replay` creates a new directory. The six individual JSON runners take a directory and refuse to replace report files. The library runner writes `library.json` when run without native geometry. `capture.study` only checks existing results. The [roadmap experiments](../Roadmap/replay/README.md), original archives, pair search and browser tests run separately.
 
@@ -92,7 +110,7 @@ This reconstructs the waveform witnesses, all 12 palettes, integer directions, m
 
 ## 4. Replay from the original measurements
 
-The following checks use the bundled ZIP. The virtual run checks the archive digest, reconstructs the integer PCM Gram matrix, verifies full rank and spectral features, replays both grid searches, renders 1,072 files and repeats the session tests with the withheld inputs removed. The following command operates in a temporary directory.
+Use Python 3.12 with NumPy from `requirements.txt` and Node.js 24 for both commands. The virtual run restores the reference WAVs, then regenerates results in a temporary directory. It checks the archive digest, reconstructs the integer PCM Gram matrix, verifies full rank and spectral features, replays both grid searches, renders 1,072 files and repeats the session tests with the withheld inputs removed.
 
 ```sh
 python tools/check.py --pack
@@ -146,10 +164,12 @@ This studio replay defaults to the bundled ZIP. It also accepts a path as a posi
 
 The pair verifier repeats all 24,715,248 quadratic optimizations from the integer Gram table in temporary files and compares every result with the archived witnesses. It requires no archive, solver package or write access to the studies. The ablation in `capture.control` is exploratory and separate from the frozen sequential plan.
 
-The [capture replay builder](../lab/replay.py) compares the generated HTML and SVG with the checked-in copies, checking all 90 steps against the trajectory. The browser checks below use `google-chrome` on PATH or the Chromium build installed for Playwright. If needed, install Chromium with `python -m playwright install chromium` after installing Playwright.
+The [capture replay builder](../lab/replay.py) checks the generated HTML and SVG against the saved copies and all 90 steps against the trajectory. For browser tests, use a working `google-chrome` on PATH or install Chromium with Playwright as shown below. The scripts prefer `google-chrome` when present. If a broken launcher shadows Playwright’s browser, remove that launcher from PATH for the test.
 
 ```sh
-python -m pip install playwright==1.56.0
+python -m pip install -r requirements.txt playwright==1.56.0
+# Skip this step if google-chrome is already available.
+python -m playwright install chromium
 python tools/test_replay_browser.py
 python tools/test_abx_browser.py
 ```

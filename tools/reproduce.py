@@ -1,4 +1,4 @@
-"""Reproduce the Soundwoofer studies from a checkout. No network or extraction of source WAVs."""
+"""Replay the Soundwoofer studies offline. Leave the bundled source ZIP intact."""
 import argparse
 import hashlib
 import json
@@ -93,13 +93,14 @@ def checks(pack, tmp):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path, default=BUNDLED_PACK, help="Override the bundled ZIP path")
+    parser.add_argument("--pack", type=Path, default=BUNDLED_PACK, metavar="PATH",
+                        help="Use a byte-identical copy of the bundled Soundwoofer ZIP")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--verify-only", action="store_true", help="Only check the ZIP, inventories and slots")
     group.add_argument("--only", nargs="+", choices=STAGES, help="Run selected stages after verification")
     parser.add_argument("--workers", type=int, default=3, help="Concurrent pilot pair searches")
-    parser.add_argument("--re2", type=Path, help="Include native checks using the pinned RE2 build")
-    parser.add_argument("--lean", type=Path, help="Add Lean 4.37.1 checks with --re2")
+    parser.add_argument("--re2", type=Path, metavar="DIR", help="Include native RE2 checks in the capture stage")
+    parser.add_argument("--lean", type=Path, metavar="EXE", help="Add Lean 4.37.1 checks with --re2")
     parser.add_argument("--browser", action="store_true", help="Also test Chrome with Playwright")
     args = parser.parse_args()
     stages = args.only or STAGES

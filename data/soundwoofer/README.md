@@ -14,13 +14,13 @@
 
 ## Verify or use the recordings
 
-Run from the repository root with Python 3.12. This check uses the standard library. It checks the archive digest before reading any WAV, checks the ordered filenames and per-file hashes against both inventories, and verifies the paths used by both slot sheets.
+Run from the repository root with Python 3.12. The standard-library verifier checks the ZIP digest first, then matches every filename and SHA-256 hash in study order against both inventories. It also checks the 24 paths on the two slot sheets.
 
 ```sh
 python tools/reproduce.py --verify-only
 ```
 
-To index all 368 files, choose a fresh output directory. To try the classic planner, give it the Marshall target and the Peavey reference.
+To index the pack and try the classic planner, use fresh output directories. The two commands read the ZIP independently. You can skip the import if you only want the simulation.
 
 ```sh
 python -m pip install -r capture/requirements.txt
@@ -29,9 +29,9 @@ PACK="data/soundwoofer/early-access.zip"
 python -m capture simulate benchmarks/slots/Marshall.csv --source "$PACK" --reference benchmarks/slots/Peavey.csv --reference-source "$PACK" --out work/marshall
 ```
 
-The simulation should request nine target recordings and predict the remaining three. Open `work/marshall/model.json` to inspect the model. For the reverse direction and scoring, see [both cabinet runs](../../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets).
+Open `work/marshall/decision.json`. Expect `provisional_stop` after nine Marshall takes, three predictions and a maximum held-out error of **1.648 dB** at 25 bands. This run also uses all twelve Peavey recordings as its reference. The [cabinet walkthrough](../../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) shows how to reverse direction and score the saved model.
 
-The historical study IDs start at 1 in ZIP order. The import command assigns indices from 0 in sorted path order. Match by WAV hash using the [ID mapping example](../../docs/HANDOVER.md). Preserve names, directory prefixes and order when working with the original. Repacking identical audio changes the archive digest.
+The historical study IDs start at 1 in ZIP order. The import command assigns indices from 0 in sorted path order. Match by WAV hash using the [ID mapping example](../../docs/HANDOVER.md#match-the-right-recording). Preserve names, directory prefixes and order when working with the original. Repacking identical audio changes the archive digest.
 
 ## Scope and attribution
 

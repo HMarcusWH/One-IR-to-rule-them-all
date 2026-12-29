@@ -39,7 +39,7 @@ Use the [runner table](../docs/REPRODUCE.md#which-replay-should-i-run) for depen
 
 ## Adaptive replay
 
-[Step through all eight runs offline](../lab/Capture-Replay.html) or run `python -m capture demo --out work/demo` after installing [the dependencies](../capture/requirements.txt). The demo exports the three omitted Marshall filters from public measurements. [Score them against the original WAVs](../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) if you have the pack.
+[Step through all eight runs offline](../lab/Capture-Replay.html) or run `python -m capture demo --out work/demo` after installing [the dependencies](../capture/requirements.txt). The demo uses saved profiles to predict three Marshall filters. [Replay both cabinets and score the model](../docs/PLANNER.md#replay-the-two-soundwoofer-cabinets) with the bundled WAVs.
 
 [Protocol frozen before replay](https://github.com/HMarcusWH/One-IR-to-rule-them-all/commit/346cbd0d68cd084db7b11c5e373aba4e85ee84dc) · [Session guide](../docs/PLANNER.md) · [Source](../capture/replay.py)
 

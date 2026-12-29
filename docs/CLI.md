@@ -6,7 +6,7 @@ Use Python 3.12 from the repository root. Install with `python -m pip install -r
 
 ## Quick run with public data
 
-This run exercises the actual file formats without a source pack. The three filters used for the dictionary are **predictions from the demo**. This is a software check. To evaluate reconstruction, use measured files.
+The three filters used for the dictionary are **predictions from the demo**. This example checks the file formats and processing steps. To measure reconstruction error, [repeat the experiment with the bundled recordings](PLANNER.md#replay-the-two-soundwoofer-cabinets).
 
 ```sh
 python -m capture demo --out work/example

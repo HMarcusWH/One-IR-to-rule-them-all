@@ -13,14 +13,14 @@ The Marshall and Peavey recordings were known during development. Treat all choi
 | Try a policy, render, build a dictionary or seal a trial | Python 3.12 and `python -m pip install -r capture/requirements.txt`. Demos use public profiles. Real sessions require your own WAVs. |
 | Check saved fits and numerical searches | See the [runner table](REPRODUCE.md#which-replay-should-i-run). Add Node.js 24 for the bundled JavaScript verifier. |
 | Run a command with `--re2` | Use the [pinned native build](#native-re2-replay). A separate checkout is unnecessary for ordinary capture. |
-| Run a study with `--pack` | The flag selects the [bundled Soundwoofer ZIP](../data/soundwoofer/README.md). Add a path to use an identical copy. Import, planning and scoring can use other libraries. |
+| Run a capture module with `--pack` | The flag selects the [bundled Soundwoofer ZIP](../data/soundwoofer/README.md). Add a path to use an identical copy. Import, planning and scoring can use other libraries. |
 | Check formal handoffs | Add the Lean 4.37.1 executable. See [integrated replay](#integrated-replay). |
 
 Run from the root, using fresh output paths. `--bands` selects analysis resolution. It does not set the WAV sample rate.
 
 ## Ten-take transfer
 
-The first two commands use the [capture package](CLI.md). The last command also requires Node.js and writes a new ledger into the directory created by the demo.
+The first two commands use the [capture package](CLI.md). The last command also requires Node.js and writes the layout ledger to `work/layouts.jsonl`.
 
 ```sh
 python -m capture demo --policy ten --bands 100 --out work/ten
@@ -40,15 +40,15 @@ Each ledger line contains the measured zero-based indices, a positive inverse de
 
 ## Native RE2 replay
 
-The adapter loads the Python MCP handler and the matching release-mode Rust worker from a clean Git checkout. Use Git, Cargo, Node.js 24 and the Python dependencies above. The six historical JavaScript modules must match the bundled copies byte for byte. The [planning preview](../Roadmap/replay/planning/README.md#pinned-re2-preview) is a separate build. The public run works without the original audio. Append `--pack /path/to/pack.zip` to remeasure the private archive.
+The adapter loads the Python MCP handler and the matching release-mode Rust worker from a clean Git checkout. Use Git, Cargo, Node.js 24 and the Python dependencies above. The six historical JavaScript modules must match the bundled copies byte for byte. The [planning preview](../Roadmap/replay/planning/README.md#pinned-re2-preview) is a separate build. The command below remeasures the [bundled WAVs](../data/soundwoofer/README.md). Omit `--pack` to use the saved profiles.
 
 ```sh
 mkdir -p work
 git clone https://github.com/HMarcusWH/Riemann-Encabulator-2.git work/re2
 git -C work/re2 checkout a699fe0810e45447ef43ecaf43ae1c18bb50af14
 (cd work/re2 && cargo build --locked --release --manifest-path companions/mcp/native/Cargo.toml)
-python -m pip install 'pydantic>=2.11,<3'
-python -m capture.audit --re2 work/re2
+python -m pip install -r capture/requirements.txt 'pydantic>=2.11,<3'
+python -m capture.audit --re2 work/re2 --pack
 ```
 
 The MCP handler calls Rust and independently replays the evidence in Python. Its [four diagnostics](../benchmarks/normal_blocks.json) use the measured normal matrix and the first corrected band RHS of each fold. A unit pivot cancels one pair in the two-term integral complex. Other output rows receive grade one. The translated copies have step four. Condition discovery checks the chain bound before and after cancellation. None of these RHS vectors belongs to the integer image in the chosen units. The audio fits use rational coefficients. Boardman theorem 8.2 remains an obligation for this translated construction. These diagnostics make no claim of acoustic convergence, perceptual identity or a Lean proof of the capture algorithm.
@@ -106,13 +106,13 @@ The [geometry experiment](../capture/geometry.py) constructs exact RE2 jet panel
 
 ## Tone dictionary
 
-For any WAV library, run the first three commands with at least two files. The fourth command specifically verifies the original Soundwoofer pack with native RE2. A [three-file public example](CLI.md#quick-run-with-public-data) is available without either.
+The first three commands import the pack, build a dictionary and blend two rows. If you already created `work/bank` from this ZIP, start at the dictionary command. To use your own library, replace the ZIP path with a folder or archive containing at least two WAVs. The last command always checks the bundled Soundwoofer study. Add `--re2 work/re2` after the [native build](#native-re2-replay) to include geometry and jet checks.
 
 ```sh
 python -m capture import data/soundwoofer/early-access.zip work/bank
 python -m capture dictionary work/bank/profiles.npz --bands 100 --tolerance 2 --out work/tones.npz
 python -m capture blend work/tones.npz --indices 0 1 --weights 0.3 0.7 --out work/blend.wav
-python -m capture.library_study --re2 work/re2 --pack
+python -m capture.library_study --pack
 ```
 
 Keep the original `inventory.csv` with the dictionary. Use zero-based indices from that import, in sorted relative-path order. Historical pack IDs in [virt/inventory.csv](../virt/inventory.csv) start at 1 and use a separate ordering. Use the [digest lookup example](HANDOVER.md#match-the-right-recording) to relate the two. The dictionary stores level-normalized tone curves only. The error limit compares decoded curves to the quantized input at the requested resolution. It does not bound individual bands, synthesis, timing, stereo or waveform error. Convex blends of corresponding profiles retain the RMS bound by the triangle inequality.

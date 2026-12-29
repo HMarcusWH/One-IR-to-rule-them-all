@@ -7,7 +7,7 @@ Run these commands from the repository root. Start with [Python and Node setup](
 | Task | Command | Inputs and effects |
 | --- | --- | --- |
 | Check the source ZIP | `python tools/reproduce.py --verify-only` | Standard library only. Check both inventories, 368 WAV hashes in study order and both grid sheets. |
-| Reproduce the studies | `python tools/reproduce.py` | [Six stages](../docs/REPRODUCE.md#run-from-a-clean-checkout). Use `--only` to select stages. Add `--re2`, `--lean` or `--browser` for the optional checks. |
+| Reproduce the studies | `python tools/reproduce.py` | [Six stages](../docs/REPRODUCE.md#run-from-a-clean-checkout). Use `--only` to select stages. Add `--re2 DIR` for native checks, `--re2 DIR --lean EXE` for formal review or `--browser` for Playwright. |
 | Check documentation | `python tools/check_docs.py` | Checks local paths and Markdown sections, then follows links from the project README to find unreachable guides. External URLs are skipped. |
 | Check documented commands and results | `python -m unittest discover -s tests -p test_docs.py -v` | Cross-checks the [reference](../docs/CLI.md), runner table, examples and selected benchmark values. |
 | Restore examples | `python tools/unpack.py --only positions-7` | Extracts one [archive](../audio/README.md) into its original study location. Omit the option for all six. |
