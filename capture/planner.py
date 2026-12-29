@@ -96,7 +96,10 @@ class Planner:
         if self.reference is not None and (self.reference.shape != (len(slots), bands)
                                            or not np.isfinite(self.reference).all()):
             raise ValueError("Reference must be a complete matching calibration grid")
-        self.seed = seed_layout(self.X, self.reference)
+        self.seed = self.initial_layout()
+
+    def initial_layout(self):
+        return seed_layout(self.X, self.reference)
 
     def estimate(self, ids, y):
         """Residual scale, locally shrunk by two global residual degrees of freedom."""

@@ -19,11 +19,17 @@ def parser():
         p.add_argument("--bands", type=int, choices=[25, 100], default=25,
                        help="Number of level-normalized frequency bands (default 25)")
 
+    def policy(p):
+        p.add_argument("--policy", choices=["classic", "ten"], default="classic",
+                       help="Historical planner or experimental ten-take reference correction")
+        p.add_argument("--alpha", type=float, help="ten correction in [0,1], default 0.25")
+
     demo = command("demo", "Replay a Soundwoofer session using public curves and export filters")
     demo.add_argument("--cab", choices=["Marshall", "Peavey"], default="Marshall",
                       help="Target cabinet (default Marshall)")
     demo.add_argument("--cold", action="store_true", help="Omit the other cabinet as a reference")
     resolution(demo)
+    policy(demo)
     demo.add_argument("--out", type=Path, required=True, help="New session directory")
 
     index = command("import", "Index a WAV, folder or ZIP without guessing mic positions")
@@ -39,6 +45,7 @@ def parser():
         p.add_argument("--reference", type=Path, help="Complete calibration CSV with matching slots")
         p.add_argument("--reference-source", type=Path, help="Calibration WAV directory or ZIP")
         resolution(p)
+        policy(p)
         p.add_argument("--tolerance", type=float, default=2., help="Per-slot RMS limit in dB (default 2)")
         p.add_argument("--out", type=Path, help="New directory for the decision, model and predictions")
 

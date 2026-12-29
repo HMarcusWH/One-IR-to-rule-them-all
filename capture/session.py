@@ -144,6 +144,10 @@ def finish(planner, measured, decision, out, evaluation=None, rows=None, study=N
                   next_slot=planner.slots[j] if j is not None else None,
                   risk_estimate_db=decision.worst, guard_error_db=decision.guard_error,
                   note="Heuristic only. A complete grid has no withheld test positions.")
+    if hasattr(planner, "policy"):
+        result.update(policy=planner.policy, note=planner.note)
+        if hasattr(planner, "alpha"):
+            result["alpha"] = planner.alpha
     if study is not None:
         result["study"] = study
     if j is not None and rows is not None:
@@ -155,9 +159,19 @@ def finish(planner, measured, decision, out, evaluation=None, rows=None, study=N
     print(json_text(result), end="")
 
 
+def make_planner(args, slots, tolerance, reference):
+    if getattr(args, "policy", "classic") == "ten":
+        from .transfer import Transfer
+        return Transfer(slots, args.bands, tolerance, reference,
+                        .25 if args.alpha is None else args.alpha)
+    if getattr(args, "alpha", None) is not None:
+        raise ValueError("--alpha needs --policy ten")
+    return Planner(slots, args.bands, tolerance, reference)
+
+
 def plan(args):
     slots, rows = sheet(args.sheet)
-    planner = Planner(slots, args.bands, args.tolerance, calibration(args, slots, rows))
+    planner = make_planner(args, slots, args.tolerance, calibration(args, slots, rows))
     if args.action == "plan":
         measured, decision = live(args, planner, rows)
         finish(planner, measured, decision, args.out, rows=rows)
@@ -179,7 +193,7 @@ def demo(args):
     grids = dataset(None)[0][args.bands]
     k = cab.index(args.cab)
     prior = None if args.cold else grids[1-k]
-    planner = Planner(SLOTS, args.bands, LIMIT, prior)
+    planner = make_planner(args, SLOTS, LIMIT, prior)
     read = grids[k].__getitem__
     measured, steps = acquire(planner, read)
     decision = steps[-1][1]
