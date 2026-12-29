@@ -171,9 +171,10 @@ def make_planner(args, slots, tolerance, reference):
                         .25 if args.alpha is None else args.alpha)
     if getattr(args, "alpha", None) is not None:
         raise ValueError("--alpha needs --policy ten")
-    if policy == "split":
-        from .scales import Split
-        return Split(slots, args.bands, tolerance, reference)
+    if policy in ("split", "detail"):
+        from .scales import Detail, Split
+        cls = Detail if policy == "detail" else Split
+        return cls(slots, args.bands, tolerance, reference)
     if policy == "ambiguity":
         from .ambiguity import Ambiguity
         from .engine import Engine
